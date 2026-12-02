@@ -2,8 +2,11 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"strings"
 	"testing"
+
+	"github.com/lanej/charmed/tui"
 )
 
 func TestWorkbenchCommandPresentation(t *testing.T) {
@@ -34,5 +37,28 @@ func TestWorkbenchCommandPresentation(t *testing.T) {
 				t.Errorf("missing %q in output:\n%s", tc.want, output.String())
 			}
 		})
+	}
+}
+
+func TestWorkbenchNativeInspectionCapture(t *testing.T) {
+	t.Setenv("NO_COLOR", "")
+
+	var output bytes.Buffer
+
+	root := command()
+	root.SetOut(&output)
+	root.SetArgs([]string{"capture", "git/browser", "--inspect", "--columns", "80", "--rows", "24"})
+
+	if err := root.ExecuteContext(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+
+	var captured tui.Inspection
+	if err := json.Unmarshal(output.Bytes(), &captured); err != nil {
+		t.Fatal(err)
+	}
+
+	if captured.Format != "charmed-inspection/v1" || captured.Render.Status != tui.InspectionAccepted || len(captured.Registered) != 6 || len(captured.Hidden) != 2 {
+		t.Fatalf("CLI lost native inspection evidence: %+v", captured)
 	}
 }

@@ -369,6 +369,32 @@ func (m *gitBrowserScene) View() string {
 		return m.screen.RegionMap(t)
 	}
 
+	frame, err := m.screen.RenderRetained(m.regionViews())
+	if err != nil {
+		return layout.Fit(t.Text().Foreground(t.Danger).Render(err.Error()), m.size)
+	}
+
+	return frame.Content
+}
+
+func (m *gitBrowserScene) inspectFrame() (tui.Inspection, error) {
+	if m.layoutErr != nil {
+		return tui.Inspection{}, m.layoutErr
+	}
+
+	views := map[string]string{}
+
+	for id, input := range m.regionViews() {
+		bounds, _ := m.screen.Region(id)
+		views[id] = input.Render(layout.Size{Width: bounds.Dx(), Height: bounds.Dy()})
+	}
+
+	return m.screen.InspectFrame(views)
+}
+
+// regionViews is the application's composition for both presentation and export.
+func (m *gitBrowserScene) regionViews() map[string]tui.RegionView {
+	t := m.environment.Config.Palette()
 	names := []string{"Status", "History", "Branches", "Stashes", "Worktrees"}
 	m.tabs.Select(names[m.page])
 
@@ -415,10 +441,5 @@ func (m *gitBrowserScene) View() string {
 		views["context"] = tui.RegionView{Revision: m.revision, Render: func(layout.Size) string { return layout.Panel("Context", content, size, t, false) }}
 	}
 
-	frame, err := m.screen.RenderRetained(views)
-	if err != nil {
-		return layout.Fit(t.Text().Foreground(t.Danger).Render(err.Error()), m.size)
-	}
-
-	return frame.Content
+	return views
 }

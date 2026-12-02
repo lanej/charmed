@@ -157,7 +157,6 @@
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if name == \"capture\" {", "count": 2},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if os.Getenv(\"NO_COLOR\") != \"\" {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if output != \"\" {", "count": 1},
-    {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if plain {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above range)", "source": "for _, name := range []string{\"run\", \"session\", \"capture\"} {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (never cuddle decl)", "source": "var events io.Writer", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (no shared variables above go)", "source": "go func() {", "count": 1},

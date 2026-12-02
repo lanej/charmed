@@ -7,7 +7,46 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/lanej/charmed/layout"
+	"github.com/lanej/charmed/tui"
 )
+
+func TestGitBrowserInspectionUsesNativeComposition(t *testing.T) {
+	config := DefaultConfig()
+	config.Columns, config.Rows = 80, 24
+
+	captured, err := Inspect("git/browser", config)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	frame, err := Frame("git/browser", config)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if captured.Content != frame || captured.Render.Status != tui.InspectionAccepted {
+		t.Fatal("inspection did not capture the actual git browser composition")
+	}
+
+	if len(captured.Registered) != 6 || len(captured.Regions) != 4 || len(captured.Hidden) != 2 {
+		t.Fatalf("focused native coverage changed: registered=%v regions=%v hidden=%v", captured.Registered, captured.Regions, captured.Hidden)
+	}
+
+	for _, hidden := range captured.Hidden {
+		if hidden.Reason == "" || (hidden.ID != "context" && hidden.ID != "details") {
+			t.Fatalf("unexpected native omission: %+v", hidden)
+		}
+	}
+
+	if _, err := Inspect("template/operations", config); err == nil {
+		t.Fatal("uninstrumented story returned purported native coverage")
+	}
+
+	config.Profile = "ansi16"
+	if _, err := Inspect("git/browser", config); err == nil {
+		t.Fatal("unmeasured profile conversion was accepted")
+	}
+}
 
 func TestGitBrowserWorktreeContextAndFocus(t *testing.T) {
 	config := DefaultConfig()

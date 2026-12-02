@@ -14,7 +14,6 @@ import (
 	"time"
 
 	tea "charm.land/bubbletea/v2"
-	"github.com/charmbracelet/x/ansi"
 	"github.com/lanej/charmed/cli"
 	"github.com/lanej/charmed/story"
 	"github.com/lanej/charmed/workbench"
@@ -49,6 +48,7 @@ func command() *cobra.Command {
 		encoded := ""
 		output := ""
 		plain := false
+		inspect := false
 		cmd := &cobra.Command{Use: name + " STORY", Short: map[string]string{"run": "Run a story in this terminal", "session": "Run an isolated preview session", "capture": "Render a deterministic ANSI frame"}[name], Hidden: name == "session", Args: cobra.ExactArgs(1)}
 		cmd.Flags().IntVar(&c.Columns, "columns", c.Columns, "Terminal columns")
 		cmd.Flags().IntVar(&c.Rows, "rows", c.Rows, "Terminal rows")
@@ -97,6 +97,7 @@ func command() *cobra.Command {
 		if name == "capture" {
 			cmd.Flags().StringVarP(&output, "output", "o", "", "Write a frame to a file")
 			cmd.Flags().BoolVar(&plain, "plain", false, "Strip ANSI styling")
+			cmd.Flags().BoolVar(&inspect, "inspect", false, "Export native cell and region evidence as JSON (instrumented stories)")
 		}
 		cmd.RunE = func(cmd *cobra.Command, args []string) error {
 			d, err := story.Find(args[0])
@@ -126,12 +127,9 @@ func command() *cobra.Command {
 				return err
 			}
 			if name == "capture" {
-				frame, err := story.Frame(args[0], c)
+				frame, err := captureContent(args[0], c, plain, inspect)
 				if err != nil {
 					return err
-				}
-				if plain {
-					frame = ansi.Strip(frame)
 				}
 				if output != "" {
 					return os.WriteFile(output, []byte(frame+"\n"), 0o600)
