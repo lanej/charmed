@@ -93,6 +93,7 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 	}
 
 	style.Link.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, link, stockLink))
+	style.Image.Color = style.Link.Color
 	style.LinkText.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, label, stockLabel))
 	style.LinkText.Bold = new(false)
 	style.LinkText.Underline = new(true)
@@ -102,7 +103,6 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 		style.Link.Underline = new(false)
 	}
 
-	style.Image.Color = style.LinkText.Color
 	style.ImageText.Color = markdownColor(t.Muted)
 	style.Table.Color = markdownColor(t.Foreground)
 	style.DefinitionTerm.Color = markdownColor(t.Accent)

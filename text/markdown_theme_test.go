@@ -249,4 +249,11 @@ func TestSageMarkdownUsesProseRoles(t *testing.T) {
 	if got := text.MarkdownStyles(palette).Link.Color; got == nil || *got != "#fedcba" {
 		t.Fatal("explicit destination role lost to a legacy link override")
 	}
+
+	palette = theme.New(theme.Dark)
+	palette.Info = lipgloss.Color("#123456")
+
+	if got := text.MarkdownStyles(palette).Image.Color; got == nil || *got != "#123456" {
+		t.Fatal("quiet text destinations changed the image's legacy color override")
+	}
 }
