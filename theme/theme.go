@@ -27,6 +27,7 @@ type Theme struct {
 	ReducedMotion                                                bool
 	Background, Surface, Foreground, Muted, Border, Accent       color.Color
 	GuideColor                                                   color.Color
+	PassiveBorderColor                                           color.Color
 	FocusBorder, SelectionForeground, SelectionBackground        color.Color
 	Link, DimLink                                                color.Color
 	HeadingColor, KeyHintColor, FocusBackground, FocusForeground color.Color
@@ -126,8 +127,8 @@ const InlinePadding = SpaceSmall
 func (t Theme) Text() lipgloss.Style   { return lipgloss.NewStyle().Foreground(t.Foreground) }
 func (t Theme) Subtle() lipgloss.Style { return lipgloss.NewStyle().Foreground(t.Muted) }
 
-// GuideStyle styles optional repeated ancestor rails, separately from branch
-// endings and state indicators. An unset GuideColor inherits Muted.
+// GuideStyle styles optional tree connectors, including rails and branch endings.
+// Labels and state indicators retain their own styles. An unset GuideColor inherits Muted.
 func (t Theme) GuideStyle() lipgloss.Style {
 	return lipgloss.NewStyle().Foreground(fallbackColor(t.GuideColor, t.Muted))
 }
@@ -152,6 +153,14 @@ func fallbackColor(value, fallback color.Color) color.Color {
 	}
 
 	return value
+}
+
+func sameColor(left, right color.Color) bool {
+	if left == nil || right == nil {
+		return left == nil && right == nil
+	}
+
+	return color.RGBA64Model.Convert(left) == color.RGBA64Model.Convert(right)
 }
 
 // Control reserves the same inset as Focus so selection does not move its label.

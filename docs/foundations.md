@@ -20,7 +20,11 @@ The default dark palette, [Sage Midnight](https://lanej.io/sage-midnight/), uses
 | Custom sequential fallback | Neutral black-to-white ramp when the theme has no scale |
 | Bright, normal, dim | Same label, glyph and allocation; dim uses explicit semantic shades rather than terminal faint |
 | Contrast | Built-in dim tokens target 4.5:1 against their background; profiles, fonts and terminal settings still affect presentation |
+| Decorative tree connectors | `GuideColor` gives rails and branch endings one quiet tone, targeting about 2:1 with a 1.5–2.5:1 advisory range. Labels, disclosure controls and status indicators keep their own readable styles. An unset guide color retains the theme's existing styling |
+| Passive borders and separators | `PassiveBorderColor` uses the same quiet target for panel frames and rules. `Border` retains meaningful connectors and quantitative tracks; `FocusBorder` keeps active frames distinct |
 | Monochrome | Keep labels, glyphs and bright weight; normal and dim may coincide |
+
+Native tree customization remains available through `SetStyles`. Custom enumerators that carry meaning, such as numbered steps or status marks, should supply readable `EnumeratorStyle` and `SelectedEnumeratorStyle` values.
 
 ## Display states
 
@@ -85,6 +89,7 @@ Spacing is measured in terminal cells. Apply horizontal and vertical gaps explic
 | PanelContentSize | Subtract panel borders and gutters; narrow panels reduce gutters to retain allocation |
 | PanelPlotSize | Also reserve the optional legacy legend row |
 | FocusBorder | Customize interaction boundaries independently of accent, with accent as fallback |
+| PassiveBorderColor | Explicit decorative ink always wins. When unset, Sage uses its quiet default if `Border` is unchanged; custom `Border` values and other themes retain `Border` |
 | TablePaddingWidth / DenseTablePaddingWidth | Budget native cell insets outside declared column-content widths; recalculate after customizing padding |
 
 Focus identifies the active control; selection identifies the chosen item on a quieter surface. Their native styles retain horizontal insets without double-padding tables. Changing a theme may reapply shared defaults, so the component lifecycle documents when native overrides need to be restored.

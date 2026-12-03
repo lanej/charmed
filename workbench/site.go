@@ -301,6 +301,7 @@ func writeSite(out, root string, entries []ManifestEntry) error {
 // The browser has no independent brand or data-series hex palette.
 type brandPalette struct {
 	Background, Surface, Text, Muted, Border, Accent string
+	ControlBorder                                    string
 	Focus, Selection, SelectionText                  string
 	Success, Info, Warning, Danger                   string
 	Syntax                                           theme.SyntaxColors
@@ -328,7 +329,7 @@ func newBrandPalette(t theme.Theme) brandPalette {
 	b := brandPalette{
 		Background: colorHex(t.Background), Surface: colorHex(t.Surface),
 		Text: colorHex(t.Foreground), Muted: colorHex(t.Muted),
-		Border: colorHex(t.Border), Accent: colorHex(t.Accent),
+		Border: colorHex(t.BorderStyle(false).GetForeground()), ControlBorder: colorHex(t.Border), Accent: colorHex(t.Accent),
 		Focus: colorHex(t.FocusBorder), Selection: colorHex(t.SelectionBackground),
 		Success: colorHex(t.Success), Info: colorHex(t.Info),
 		Warning: colorHex(t.Warning), Danger: colorHex(t.Danger),
@@ -348,6 +349,7 @@ func (b brandPalette) style() string {
 		";--text:" + b.Text +
 		";--muted:" + b.Muted +
 		";--line:" + b.Border +
+		";--control-line:" + b.ControlBorder +
 		";--accent:" + b.Accent +
 		";--focus:" + b.Focus +
 		";--selection:" + b.Selection +

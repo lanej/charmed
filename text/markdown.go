@@ -74,7 +74,14 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 	style.CodeBlock.Chroma = nil
 	style.BlockQuote.Color = markdownColor(markdownRole(t.Markup.Quote, stock.Markup.Quote, t.Muted, stock.Muted))
 	style.Strong.Color = markdownColor(markdownRole(t.Markup.Strong, stock.Markup.Strong, t.Foreground, stock.Foreground))
-	style.HorizontalRule.Color = markdownColor(t.Border)
+	style.HorizontalRule.Color = markdownColor(t.BorderStyle(false).GetForeground())
+
+	if t.Mode == theme.Dark || t.PassiveBorderColor != nil {
+		frame, ink := lipgloss.NormalBorder(), t.BorderStyle(false)
+		style.Table.RowSeparator = new(ink.Render(frame.Top))
+		style.Table.ColumnSeparator = new(ink.Render(frame.Left))
+		style.Table.CenterSeparator = new(ink.Render(frame.Middle))
+	}
 
 	if t.Markup.List != nil {
 		// Glamour renders BlockPrefix with the surrounding prose style. Move

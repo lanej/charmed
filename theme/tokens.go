@@ -23,9 +23,19 @@ func (t Theme) FrameBorder() lipgloss.Border {
 	return lipgloss.NormalBorder()
 }
 
-// BorderStyle distinguishes focus without changing the frame allocation.
+// BorderStyle distinguishes passive frames from focus without changing allocation.
+// PassiveBorderColor wins when set. Otherwise Sage's unchanged Border uses the
+// shared passive color, while other themes and custom Border values retain Border.
 func (t Theme) BorderStyle(focused bool) lipgloss.Style {
-	style := lipgloss.NewStyle().Foreground(t.Border)
+	foreground := t.PassiveBorderColor
+	if foreground == nil {
+		foreground = t.Border
+		if t.Mode == Dark && sameColor(t.Border, hex(roleBorder)) {
+			foreground = hex(roleBorderPassive)
+		}
+	}
+
+	style := lipgloss.NewStyle().Foreground(foreground)
 	if !focused {
 		return style
 	}

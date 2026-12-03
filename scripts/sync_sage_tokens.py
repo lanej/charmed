@@ -10,7 +10,7 @@ import tomllib
 import urllib.request
 
 
-REVISION = "b19d0b48b5de403cfc670e4f7eee4ac0c4b27c7f"
+REVISION = "87bac5f6a790dfc8457002c393dad082fb7e400f"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 FIXTURE = ROOT / "text/testdata/native-markdown.md"
@@ -18,7 +18,7 @@ FIXTURE = ROOT / "text/testdata/native-markdown.md"
 
 # Charmed consumes this subset of the shared design system. State roles resolve upstream.
 ROLES = """
-accent annotation.guide border diff.add diff.add.bg diff.add.emph.bg diff.delete diff.delete.bg
+accent annotation.guide border border.passive diff.add diff.add.bg diff.add.emph.bg diff.delete diff.delete.bg
 diff.delete.emph.bg file.executable focus git.file.ahead git.file.behind git.file.branch
 git.file.conflicted git.file.deleted git.file.modified git.file.renamed git.file.staged
 git.file.stashed git.file.typechanged git.file.untracked git.summary.added_lines

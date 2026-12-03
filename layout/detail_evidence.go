@@ -96,7 +96,7 @@ func stageSequence(items []StatusItem, width int, t theme.Theme) string {
 
 	available := width - (len(items)-1)*connection
 	headings, values, details := []string{}, []string{}, []string{}
-	arrow := t.BorderStyle(false).Render(" " + t.Glyph(theme.GlyphRight) + " ")
+	arrow := t.Text().Foreground(t.Border).Render(" " + t.Glyph(theme.GlyphRight) + " ")
 	gap := strings.Repeat(" ", connection)
 	hasDetail := false
 
@@ -218,16 +218,18 @@ func timelineEvent(event TimelineEvent, width, timeWidth int, continued bool, t 
 
 		if railWidth > 0 {
 			mark := " "
+			style := t.BorderStyle(false)
 
 			switch {
 			case i == 0:
 				mark = t.Glyph(theme.GlyphUnselected)
+				style = t.Text().Foreground(t.Border)
 			case continued:
 				mark = t.FrameBorder().Left
 			default:
 			}
 
-			prefix += t.BorderStyle(false).Render(mark) + " "
+			prefix += style.Render(mark) + " "
 		}
 
 		lines[i] = prefix + line
