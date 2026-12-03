@@ -10,7 +10,7 @@ import tomllib
 import urllib.request
 
 
-REVISION = "08f1c050288ab95dbc90e5d1ce2c1a8034dc979f"
+REVISION = "14145e133d663cdd12f4a4664ba232b8a5d2744b"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 FIXTURE = ROOT / "text/testdata/native-markdown.md"
@@ -24,7 +24,7 @@ git.file.conflicted git.file.deleted git.file.modified git.file.renamed git.file
 git.file.stashed git.file.typechanged git.file.untracked git.summary.added_lines
 git.summary.branch git.summary.changed_files git.summary.removed_lines
 git.summary.untracked_files heading keyhint link markup.code markup.heading markup.link
-markup.link.destination markup.list markup.quote markup.strong match selection.bg selection.fg
+markup.link.destination markup.list markup.quote markup.strong markup.table.header match selection.bg selection.fg
 status.error status.info status.success status.warning surface surface.raised
 syntax.boolean.false syntax.boolean.true syntax.comment syntax.constant syntax.function
 syntax.keyword syntax.member syntax.null syntax.number syntax.operator syntax.receiver

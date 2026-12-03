@@ -19,6 +19,7 @@ import (
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
+	astext "github.com/yuin/goldmark/extension/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer"
 	goldtext "github.com/yuin/goldmark/text"
@@ -28,6 +29,7 @@ import (
 // MarkdownOptions overrides native styles for one render. Nil fields use the
 // theme defaults. Syntax is a local Chroma style, never a global registration.
 // CodeBlock.Theme and CodeBlock.Chroma in Styles are ignored; use Syntax instead.
+// Native table color and weight overrides also apply to plain table headers.
 // Mono always strips ANSI, including caller-supplied colors.
 type MarkdownOptions struct {
 	Styles *glamour.StyleConfig
@@ -208,6 +210,7 @@ func Markdown(content string, width int, t theme.Theme, options ...MarkdownOptio
 // PrepareMarkdown parses and highlights once, independently of viewport size.
 func PrepareMarkdown(content string, t theme.Theme, options ...MarkdownOptions) (*MarkdownDocument, error) {
 	style := MarkdownStyles(t)
+	defaultTableColor := style.Table.Color
 
 	syntax, err := MarkdownSyntax(t)
 	if err != nil {
@@ -241,12 +244,38 @@ func PrepareMarkdown(content string, t theme.Theme, options ...MarkdownOptions) 
 		background = (ansi.Style{}).BackgroundColor(lipgloss.Color(*style.CodeBlock.BackgroundColor)).String()
 	}
 
-	source, err = highlightMarkdownSource(document, source, syntax, t.Mode == theme.Mono, background)
+	header := markdownTableHeaderStyle(t, style.Table, defaultTableColor)
+
+	source, err = highlightMarkdownSource(document, source, syntax, t.Mode == theme.Mono, background, header)
 	if err != nil {
 		return nil, err
 	}
 
 	return &MarkdownDocument{source: source, document: document, style: style, mono: t.Mode == theme.Mono}, nil
+}
+
+func markdownTableHeaderStyle(t theme.Theme, table glamour.StyleTable, defaultColor *string) ansi.Style {
+	if t.Mode == theme.Mono || t.Markup.TableHeader == nil {
+		return nil
+	}
+
+	stock := theme.New(t.Mode)
+	ink := markdownRole(t.Markup.TableHeader, stock.Markup.TableHeader, t.Foreground, stock.Foreground)
+
+	if !reflect.DeepEqual(table.Color, defaultColor) {
+		if table.Color == nil {
+			return nil
+		}
+
+		ink = lipgloss.Color(*table.Color)
+	}
+
+	style := (ansi.Style{}).ForegroundColor(ink)
+	if table.Bold == nil || *table.Bold {
+		style = style.Bold()
+	}
+
+	return style
 }
 
 // MarkdownDocument owns prepared source and the latest width result. Render calls
@@ -285,10 +314,23 @@ func (d *MarkdownDocument) Render(width int) (string, error) {
 	return d.rendered, nil
 }
 
-func highlightMarkdownSource(document ast.Node, source []byte, syntax *chroma.Style, mono bool, background string) ([]byte, error) {
+func highlightMarkdownSource(document ast.Node, source []byte, syntax *chroma.Style, mono bool, background string, header ansi.Style) ([]byte, error) {
 	err := ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
 			return ast.WalkContinue, nil
+		}
+
+		if part, ok := node.(*ast.Text); ok && len(header) > 0 {
+			cell := part.Parent()
+			if cell != nil && cell.Kind() == astext.KindTableCell && cell.Parent() != nil && cell.Parent().Kind() == astext.KindTableHeader {
+				// Glamour exposes one table style for all rows. Style only plain
+				// header text in the parsed AST; nested semantics and table
+				// geometry still pass through the native renderer unchanged.
+				value := header.Styled(string(part.Segment.Value(source)))
+				start := len(source)
+				source = append(source, value...)
+				part.Segment = goldtext.NewSegment(start, len(source))
+			}
 		}
 
 		if span, ok := node.(*ast.CodeSpan); ok {

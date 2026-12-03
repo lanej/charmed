@@ -18,7 +18,7 @@ const (
 
 // MarkupColors separates document structure and references from UI and status colors.
 // Zero values inherit the renderer's legacy theme roles.
-type MarkupColors struct{ Heading, Link, LinkDestination, Strong, Code, List, Quote color.Color }
+type MarkupColors struct{ Heading, Link, LinkDestination, Strong, Code, List, Quote, TableHeader color.Color }
 
 // Theme is a value: a preview can change its theme without mutating other sessions.
 type Theme struct {
