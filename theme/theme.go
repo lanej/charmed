@@ -26,6 +26,7 @@ type Theme struct {
 	ASCII                                                        bool
 	ReducedMotion                                                bool
 	Background, Surface, Foreground, Muted, Border, Accent       color.Color
+	GuideColor                                                   color.Color
 	FocusBorder, SelectionForeground, SelectionBackground        color.Color
 	Link, DimLink                                                color.Color
 	HeadingColor, KeyHintColor, FocusBackground, FocusForeground color.Color
@@ -124,6 +125,13 @@ const InlinePadding = SpaceSmall
 
 func (t Theme) Text() lipgloss.Style   { return lipgloss.NewStyle().Foreground(t.Foreground) }
 func (t Theme) Subtle() lipgloss.Style { return lipgloss.NewStyle().Foreground(t.Muted) }
+
+// GuideStyle styles optional repeated ancestor rails, separately from branch
+// endings and state indicators. An unset GuideColor inherits Muted.
+func (t Theme) GuideStyle() lipgloss.Style {
+	return lipgloss.NewStyle().Foreground(fallbackColor(t.GuideColor, t.Muted))
+}
+
 func (t Theme) Heading() lipgloss.Style {
 	return lipgloss.NewStyle().Foreground(fallbackColor(t.HeadingColor, t.Accent)).Bold(true)
 }

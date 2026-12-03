@@ -85,7 +85,7 @@ func NewTree(root *tree.Node, width, height int, t theme.Theme) tree.Model {
 	s.RootNodeStyle = t.Heading().Padding(0, theme.InlinePadding)
 	s.CursorStyle = t.Heading()
 	s.EnumeratorStyle = t.Subtle()
-	s.IndenterStyle = t.Subtle()
+	s.IndenterStyle = t.GuideStyle()
 	m.SetStyles(s)
 	m.Help = feedback.NewHelp(width, t)
 	m.SetOpenCharacter(t.Glyph(theme.GlyphExpanded))

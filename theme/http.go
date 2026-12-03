@@ -20,8 +20,8 @@ type LexicalColors struct {
 	// Lifetime and Symbol distinguish known Rust builtin lifetimes and symbol literals.
 	// Nil retains the lexer's broader name or string role.
 	Lifetime, Symbol color.Color
-	// Exit marks lexed return, throw and raise keywords. Shell keywords retain
-	// their broader role; nil preserves ordinary keyword styling.
+	// Exit marks native return, throw and raise keywords in Go, Lua, Python,
+	// Ruby and Rust. Nil or other lexers preserve ordinary keyword styling.
 	Exit color.Color
 }
 

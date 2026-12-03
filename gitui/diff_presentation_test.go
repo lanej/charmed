@@ -197,6 +197,7 @@ func TestDiffSourceUsesSpecificLexicalRoles(t *testing.T) {
 		{"rust", "'outer: loop { break 'outer; }", "'outer", palette.Lexical.Variable},
 		{"rust", `format!("{value:#?}")`, "{value:#?}", palette.Syntax.String},
 		{"bash", "echo ${USER}", "${USER}", palette.Lexical.VariableReference},
+		{"example.js", "class Iterator { return = 1; }", "return", palette.Syntax.Keyword},
 	} {
 		hunk := gitui.Hunk{Lines: []gitui.DiffLine{{Kind: gitui.AddedLine, Text: example.source}}}
 		view := gitui.DiffHunk(hunk, palette, gitui.DiffOptions{Language: example.language})

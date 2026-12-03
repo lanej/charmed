@@ -88,7 +88,7 @@ func hunkSyntax(hunk Hunk, language string, old bool) []syntaxLine {
 			return nil, err
 		}
 
-		return lexical.Iterator(iterator, nil, language), nil
+		return lexical.Iterator(iterator, nil, lexer.Config().Name), nil
 	})
 	if !ok {
 		return lines

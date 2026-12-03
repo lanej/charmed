@@ -46,10 +46,10 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 		},
 		{
 			"javascript",
-			"function check(value) {\n  try { return (value); }\n  catch (error) { throw error; }\n  finally { value = 1; }\n}\nconst returnValue = \"return throw raise\";\n// return throw raise\nobject.return();\ngetObject().return();\nconst payload = {throw: 1};\nconst methods = { return() {}, throw(error) {} };\n",
+			"function check(value) {\n  try { return (value); }\n  catch (error) { throw error; }\n  finally { value = 1; }\n}\nconst returnValue = \"return throw raise\";\n// return throw raise\nobject.return();\ngetObject().return();\nconst payload = {throw: 1};\nconst methods = { return() {}, throw(error) {} };\nclass Iterator { return = 1; throw = () => {}; }\nclass Fields { return; throw; }\n",
 			[]struct{ anchor, token, foreground string }{
-				{"return (value)", "return", "dda783"},
-				{"throw error", "throw", "dda783"},
+				{"return (value)", "return", "acc8b7"},
+				{"throw error", "throw", "acc8b7"},
 				{"throw error", "error", "d7dfd9"},
 				{"try {", "try", "acc8b7"},
 				{"catch (error)", "catch", "acc8b7"},
@@ -62,6 +62,10 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 				{"getObject().return()", "return", "acc8b7"},
 				{"return() {}", "return", "acc8b7"},
 				{"throw(error) {}", "throw", "acc8b7"},
+				{"return = 1", "return", "acc8b7"},
+				{"throw = ()", "throw", "acc8b7"},
+				{"return; throw;", "return", "acc8b7"},
+				{"return; throw;", "throw", "acc8b7"},
 			},
 		},
 		{
@@ -106,7 +110,7 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 		},
 		{
 			"typescript",
-			"type Result = string | number;\nconst value = `retry in ${attempt}ms`;\n",
+			"type Result = string | number;\nconst value = `retry in ${attempt}ms`;\nclass Iterator { return<T>(value: T) { return value; } }\n",
 			[]struct{ anchor, token, foreground string }{
 				{"type Result", "type", "acc8b7"},
 				{"string | number", "string", "b7bde3"},
@@ -116,6 +120,8 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 				{"${attempt}", "attempt", "d7dfd9"},
 				{"${attempt}", "}", "e8c88b"},
 				{"${attempt}ms", "ms", "b7cb91"},
+				{"return<T>", "return", "acc8b7"},
+				{"return value", "return", "acc8b7"},
 			},
 		},
 		{
@@ -138,11 +144,26 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 			},
 		},
 		{
+			"mjs",
+			"class Iterator { return = 1; }\n",
+			[]struct{ anchor, token, foreground string }{
+				{"return = 1", "return", "acc8b7"},
+			},
+		},
+		{
+			"example.py",
+			"def value():\n    return 1\n",
+			[]struct{ anchor, token, foreground string }{
+				{"return 1", "return", "dda783"},
+			},
+		},
+		{
 			"html",
-			"<div data-label=\"@dataclass {value}\">return</div>\n",
+			"<div data-label=\"@dataclass {value}\">return</div>\n<script>class Iterator { return = 1; }</script>\n",
 			[]struct{ anchor, token, foreground string }{
 				{"data-label=", "data-label", "8fb9a8"},
 				{"@dataclass {value}", "@dataclass {value}", "b7cb91"},
+				{"return = 1", "return", "acc8b7"},
 			},
 		},
 	} {

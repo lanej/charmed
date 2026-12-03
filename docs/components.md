@@ -206,7 +206,7 @@ Use [inline code and source blocks](atoms-text.html#text/code) for literal input
 
 | Optional `Theme.Lexical` role | Native meaning and fallback |
 | --- | --- |
-| `Exit` | Lexed `return`, `throw` and `raise`; nil retains keyword styling. Shell keywords keep their ordinary role. |
+| `Exit` | Native Go, Lua, Python, Ruby and Rust `return`, `throw` and `raise`; nil or other lexers retain keyword styling. |
 | `Escape`, `Interpolation` | Native escapes and separate interpolation delimiters; nil retains `Special`. Shell expansion prefers `VariableReference`; coarse interpolation spans retain string styling. |
 | `Annotation` | Native decorator names; nil retains `Special`. Coarse Rust attribute regions use `Special` directly. |
 | `Lifetime`, `Symbol` | Proven builtin Rust lifetimes and symbol literals; nil retains the native name or string category. |
