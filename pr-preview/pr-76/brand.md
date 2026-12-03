@@ -56,7 +56,7 @@ The primary lockup pairs the terminal talisman with the lowercase **charmed** wo
 
 Charmed uses [**Sage Midnight**](https://lanej.io/sage-midnight/) for its native dark theme and this guide. The talisman takes the sage accent, keyboard focus uses lavender, and selected items use a deeper green surface. The swatches show the values used in the terminal.
 
-Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/theme/theme.go) for the same palette in a native widget. The guide takes its syntax colors from `Theme.Syntax` and `Theme.Lexical`, tab colors from `Theme.Tabs` and chart colors from `Theme.Series`. Markdown uses independent `Theme.Markup` roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets and muted quotes. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.
+Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/58e944e7368bc7a1f5d82eea4539a2f04dabaad2/theme/theme.go) for the same palette in a native widget. The guide takes its syntax colors from `Theme.Syntax` and `Theme.Lexical`, tab colors from `Theme.Tabs` and chart colors from `Theme.Series`. Markdown uses independent `Theme.Markup` roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.
 
 ## [Typography and code](https://lanej.io/charmed/brand.html#typography-and-code)
 
