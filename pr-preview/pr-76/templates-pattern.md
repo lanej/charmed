@@ -153,7 +153,7 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog template/application
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/docs/snippets/template_application.go) · [Implementation](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/story/chrome.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/docs/snippets/template_application.go) · [Implementation](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/story/chrome.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [layout/header](https://lanej.io/charmed/molecules-layout.html#layout/header) [navigation/tabs](https://lanej.io/charmed/molecules-navigation.html#navigation/tabs) [layout/footer](https://lanej.io/charmed/molecules-layout.html#layout/footer) [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout) [feedback/status](https://lanej.io/charmed/atoms-feedback.html#feedback/status)
 
@@ -297,7 +297,7 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog template/report-page
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/docs/snippets/template_report_page.go) · [Implementation](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/pattern/report.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/docs/snippets/template_report_page.go) · [Implementation](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/pattern/report.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [layout/header](https://lanej.io/charmed/molecules-layout.html#layout/header) [feedback/evidence-summary](https://lanej.io/charmed/molecules-feedback.html#feedback/evidence-summary) [feedback/evidence-footer](https://lanej.io/charmed/molecules-feedback.html#feedback/evidence-footer) [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout) [feedback/evidence](https://lanej.io/charmed/atoms-feedback.html#feedback/evidence)
 
@@ -640,6 +640,6 @@ Forward Update only while focused and return its command. Resize and SetSnapshot
 go run ./examples/catalog template/operations
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/docs/snippets/template_operations.go) · [Implementation](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/pattern/operational.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/docs/snippets/template_operations.go) · [Implementation](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/pattern/operational.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [layout/text-row](https://lanej.io/charmed/molecules-layout.html#layout/text-row) [layout/key-value](https://lanej.io/charmed/molecules-layout.html#layout/key-value) [collection/viewport](https://lanej.io/charmed/atoms-collection.html#collection/viewport) [text/key-hint](https://lanej.io/charmed/atoms-text.html#text/key-hint)
