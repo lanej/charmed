@@ -26,7 +26,7 @@ jobs:
       - name: Check documentation content contract
         run: just docs-check
       - name: Verify native Markdown roles and retain terminal cells
-        run: CHARMED_MARKDOWN_REVIEW=1 go test ./text -run '^TestSageMarkdownNative$' -count=1 -v
+        run: CHARMED_MARKDOWN_REVIEW=1 go test ./text -run '^(TestSageMarkdownNative|TestMarkdownReferenceRetainsLabelEmphasis)$' -count=1 -v
       - uses: actions/upload-artifact@v4
         if: always()
         with:

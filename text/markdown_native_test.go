@@ -84,6 +84,28 @@ func TestSageMarkdownNative(t *testing.T) {
 	}
 }
 
+func TestMarkdownReferenceRetainsLabelEmphasis(t *testing.T) {
+	for _, example := range []struct {
+		source string
+		attrs  uint8
+	}{
+		{"[**runbook**](https://example.com)", uv.AttrBold},
+		{"[*runbook*](https://example.com)", uv.AttrItalic},
+	} {
+		out, err := text.Markdown(example.source, 80, theme.New(theme.Dark))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		rows := uv.NewStyledString(out).Lines(ansi.GraphemeWidth)
+		for _, cell := range markdownSpan(t, rows, "runbook", "runbook") {
+			if cell.Style.Attrs&example.attrs == 0 || cell.Style.Underline == uv.UnderlineNone || markdownRGB(cell.Style.Fg) != "95b5d3" {
+				t.Fatalf("%s lost the reference color, underline or explicit label emphasis", example.source)
+			}
+		}
+	}
+}
+
 func markdownSpan(t *testing.T, rows []uv.Line, anchor, token string) []uv.Cell {
 	t.Helper()
 

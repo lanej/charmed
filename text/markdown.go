@@ -95,7 +95,8 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 	style.Link.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, link, stockLink))
 	style.Image.Color = style.Link.Color
 	style.LinkText.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, label, stockLabel))
-	style.LinkText.Bold = new(false)
+	// Inherit explicit emphasis inside labels without making every link bold.
+	style.LinkText.Bold = nil
 	style.LinkText.Underline = new(true)
 
 	if t.Markup.LinkDestination != nil {
