@@ -16,6 +16,10 @@ const (
 	Mono     Mode = "mono"
 )
 
+// MarkupColors separates document structure and references from UI and status colors.
+// Zero values inherit the renderer's legacy theme roles.
+type MarkupColors struct{ Heading, Link, LinkDestination, Strong, Code, List, Quote, TableHeader color.Color }
+
 // Theme is a value: a preview can change its theme without mutating other sessions.
 type Theme struct {
 	Mode                                                         Mode
@@ -44,6 +48,7 @@ type Theme struct {
 	Permissions                                                  PermissionColors
 	HTTP                                                         HTTPColors
 	Syntax                                                       SyntaxColors
+	Markup                                                       MarkupColors
 	Diff                                                         DiffColors
 }
 

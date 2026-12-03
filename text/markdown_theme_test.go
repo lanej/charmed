@@ -196,3 +196,64 @@ func TestMarkdownExtensionsUseTerminalRenderer(t *testing.T) {
 		}
 	}
 }
+
+func TestSageMarkdownUsesProseRoles(t *testing.T) {
+	palette := theme.New(theme.Dark)
+	style := text.MarkdownStyles(palette)
+
+	for name, check := range map[string]struct {
+		got  *string
+		want string
+	}{
+		"heading": {style.Heading.Color, "#acc8b7"},
+		"link":    {style.Link.Color, "#a3b1a7"},
+		"label":   {style.LinkText.Color, "#95b5d3"},
+		"strong":  {style.Strong.Color, "#d89dae"},
+		"code":    {style.Code.Color, "#b7cb91"},
+		"quote":   {style.BlockQuote.Color, "#9cab9f"},
+		"list":    {style.Item.Color, "#e8c88b"},
+	} {
+		if check.got == nil || *check.got != check.want {
+			t.Errorf("%s = %v, want %s", name, check.got, check.want)
+		}
+	}
+
+	if style.Strong.Bold == nil || !*style.Strong.Bold {
+		t.Fatal("strong emphasis lost its weight")
+	}
+
+	out, err := text.Markdown("# Heading\n\n**Decision**: see [runbook](https://example.com) and `retry()`.", 80, palette)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, rgb := range []string{"38;2;216;157;174", "38;2;149;181;211", "38;2;183;203;145"} {
+		if !strings.Contains(out, rgb) {
+			t.Errorf("native Markdown missing %s in %q", rgb, out)
+		}
+	}
+
+	palette.Accent = lipgloss.Color("#123456")
+	palette.Markup.Link = lipgloss.Color("#abcdef")
+
+	if got := text.MarkdownStyles(palette).LinkText.Color; got == nil || *got != "#abcdef" {
+		t.Fatal("explicit markup role lost to a legacy accent override")
+	}
+
+	palette.Link = lipgloss.Color("#123456")
+	if got := text.MarkdownStyles(palette).Link.Color; got == nil || *got != "#123456" {
+		t.Fatal("explicit legacy link color lost to the stock destination role")
+	}
+
+	palette.Markup.LinkDestination = lipgloss.Color("#fedcba")
+	if got := text.MarkdownStyles(palette).Link.Color; got == nil || *got != "#fedcba" {
+		t.Fatal("explicit destination role lost to a legacy link override")
+	}
+
+	palette = theme.New(theme.Dark)
+	palette.Info = lipgloss.Color("#123456")
+
+	if got := text.MarkdownStyles(palette).Image.Color; got == nil || *got != "#123456" {
+		t.Fatal("quiet text destinations changed the image's legacy color override")
+	}
+}

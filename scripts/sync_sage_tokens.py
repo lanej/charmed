@@ -10,9 +10,10 @@ import tomllib
 import urllib.request
 
 
-REVISION = "eda3659b1aec1fd3b51e4c17f36a62c2479a58df"
+REVISION = "14145e133d663cdd12f4a4664ba232b8a5d2744b"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
+FIXTURE = ROOT / "text/testdata/native-markdown.md"
 
 
 # Charmed consumes this subset of the shared design system. State roles resolve upstream.
@@ -22,7 +23,8 @@ diff.delete.emph.bg file.executable focus git.file.ahead git.file.behind git.fil
 git.file.conflicted git.file.deleted git.file.modified git.file.renamed git.file.staged
 git.file.stashed git.file.typechanged git.file.untracked git.summary.added_lines
 git.summary.branch git.summary.changed_files git.summary.removed_lines
-git.summary.untracked_files heading keyhint link match selection.bg selection.fg
+git.summary.untracked_files heading keyhint link markup.code markup.heading markup.link
+markup.link.destination markup.list markup.quote markup.strong markup.table.header match selection.bg selection.fg
 status.error status.info status.success status.warning surface surface.raised
 syntax.boolean.false syntax.boolean.true syntax.comment syntax.constant syntax.function
 syntax.keyword syntax.member syntax.null syntax.number syntax.operator syntax.receiver
@@ -103,11 +105,16 @@ def main():
     result = render(json.loads(upstream("generated/colors.json", args.dotfiles)),
                     json.loads(upstream("generated/tokens.json", args.dotfiles)),
                     tomllib.loads(upstream("themes/sage.toml", args.dotfiles).decode()))
+    fixture = upstream("fixtures/languages/review.md", args.dotfiles)
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text() != result:
             parser.exit(1, "Sage token bindings are stale. Run scripts/sync_sage_tokens.py.\n")
+        if not FIXTURE.exists() or FIXTURE.read_bytes() != fixture:
+            parser.exit(1, "Native Markdown specimen differs from the pinned shared fixture. Run scripts/sync_sage_tokens.py.\n")
     else:
         OUTPUT.write_text(result)
+        FIXTURE.parent.mkdir(parents=True, exist_ok=True)
+        FIXTURE.write_bytes(fixture)
 
 
 if __name__ == "__main__":

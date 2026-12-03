@@ -25,6 +25,16 @@ jobs:
         run: python3 scripts/sync_sage_tokens.py --check
       - name: Check documentation content contract
         run: just docs-check
+      - name: Verify native Markdown roles and retain terminal cells
+        run: CHARMED_MARKDOWN_REVIEW=1 go test ./text -run '^(TestSageMarkdownNative|TestMarkdownReferenceRetainsLabelEmphasis|TestMarkdownTableHeader.*)$' -count=1 -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-markdown-review
+          path: text/.cache/markdown-review
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: error
       - run: just docs
       - run: python3 scripts/test_preview_pr.py
       - uses: actions/upload-artifact@v4

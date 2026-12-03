@@ -19,6 +19,7 @@ import (
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
 	"github.com/yuin/goldmark/extension"
+	astext "github.com/yuin/goldmark/extension/ast"
 	"github.com/yuin/goldmark/parser"
 	"github.com/yuin/goldmark/renderer"
 	goldtext "github.com/yuin/goldmark/text"
@@ -28,6 +29,7 @@ import (
 // MarkdownOptions overrides native styles for one render. Nil fields use the
 // theme defaults. Syntax is a local Chroma style, never a global registration.
 // CodeBlock.Theme and CodeBlock.Chroma in Styles are ignored; use Syntax instead.
+// Native table color and weight overrides also apply to plain table headers.
 // Mono always strips ANSI, including caller-supplied colors.
 type MarkdownOptions struct {
 	Styles *glamour.StyleConfig
@@ -46,34 +48,64 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 		style = styles.NoTTYStyleConfig
 	}
 
-	heading := markdownColor(t.Accent)
+	stock := theme.New(t.Mode)
+	headingColor, stockHeading := t.Accent, stock.Accent
+
 	if t.HeadingColor != nil {
-		heading = markdownColor(t.HeadingColor)
+		headingColor = t.HeadingColor
 	}
+
+	if stock.HeadingColor != nil {
+		stockHeading = stock.HeadingColor
+	}
+
+	heading := markdownColor(markdownRole(t.Markup.Heading, stock.Markup.Heading, headingColor, stockHeading))
 
 	style.Document.Color = markdownColor(t.Foreground)
 	style.Heading.Color = heading
 	style.H1.BackgroundColor = nil
 	style.H1.Color = heading
 	style.H6.Color = heading
-	style.Code.Color = markdownColor(t.Accent)
+	style.Code.Color = markdownColor(markdownRole(t.Markup.Code, stock.Markup.Code, t.Accent, stock.Accent))
 	style.Code.BackgroundColor = markdownColor(t.Surface)
 	style.CodeBlock.Color = markdownColor(t.Foreground)
 	style.CodeBlock.BackgroundColor = markdownColor(t.Surface)
 	style.CodeBlock.Theme = ""
 	style.CodeBlock.Chroma = nil
-	style.BlockQuote.Color = markdownColor(t.Muted)
+	style.BlockQuote.Color = markdownColor(markdownRole(t.Markup.Quote, stock.Markup.Quote, t.Muted, stock.Muted))
+	style.Strong.Color = markdownColor(markdownRole(t.Markup.Strong, stock.Markup.Strong, t.Foreground, stock.Foreground))
 	style.HorizontalRule.Color = markdownColor(t.Border)
-	style.Link.Color = markdownColor(t.Info)
-	style.LinkText.Color = markdownColor(t.Accent)
 
-	if t.Mode == theme.Dark && t.Link != nil {
-		stock := theme.New(theme.Dark)
-		style.Link.Color = markdownColor(markdownRole(t.Link, stock.Link, t.Info, stock.Info))
-		style.LinkText.Color = markdownColor(markdownRole(t.Link, stock.Link, t.Accent, stock.Accent))
+	if t.Markup.List != nil {
+		// Glamour renders BlockPrefix with the surrounding prose style. Move
+		// only the bullet to the styled prefix; list text retains its own color.
+		style.Item.Prefix, style.Item.BlockPrefix = style.Item.BlockPrefix, ""
+		style.Item.Color = markdownColor(t.Markup.List)
 	}
 
+	link, label := t.Info, t.Accent
+	stockLink, stockLabel := stock.Info, stock.Accent
+
+	if t.Mode == theme.Dark && t.Link != nil {
+		// Preserve explicit legacy color overrides, unless the caller has
+		// provided a more specific document role.
+		link = markdownRole(t.Link, stock.Link, t.Info, stock.Info)
+		label = markdownRole(t.Link, stock.Link, t.Accent, stock.Accent)
+		stockLink, stockLabel = stock.Link, stock.Link
+	}
+
+	style.Link.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, link, stockLink))
 	style.Image.Color = style.Link.Color
+	style.LinkText.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, label, stockLabel))
+	// Inherit explicit emphasis inside labels without making every link bold.
+	style.LinkText.Bold = nil
+	style.LinkText.Underline = new(true)
+
+	if t.Markup.LinkDestination != nil {
+		style.Link.Color = markdownColor(markdownRole(t.Markup.LinkDestination, stock.Markup.LinkDestination, link, stockLink))
+		style.Link.Underline = new(false)
+	}
+
 	style.ImageText.Color = markdownColor(t.Muted)
 	style.Table.Color = markdownColor(t.Foreground)
 	style.DefinitionTerm.Color = markdownColor(t.Accent)
@@ -178,6 +210,7 @@ func Markdown(content string, width int, t theme.Theme, options ...MarkdownOptio
 // PrepareMarkdown parses and highlights once, independently of viewport size.
 func PrepareMarkdown(content string, t theme.Theme, options ...MarkdownOptions) (*MarkdownDocument, error) {
 	style := MarkdownStyles(t)
+	defaultTableColor := style.Table.Color
 
 	syntax, err := MarkdownSyntax(t)
 	if err != nil {
@@ -211,12 +244,38 @@ func PrepareMarkdown(content string, t theme.Theme, options ...MarkdownOptions) 
 		background = (ansi.Style{}).BackgroundColor(lipgloss.Color(*style.CodeBlock.BackgroundColor)).String()
 	}
 
-	source, err = highlightMarkdownSource(document, source, syntax, t.Mode == theme.Mono, background)
+	header := markdownTableHeaderStyle(t, style.Table, defaultTableColor)
+
+	source, err = highlightMarkdownSource(document, source, syntax, t.Mode == theme.Mono, background, header)
 	if err != nil {
 		return nil, err
 	}
 
 	return &MarkdownDocument{source: source, document: document, style: style, mono: t.Mode == theme.Mono}, nil
+}
+
+func markdownTableHeaderStyle(t theme.Theme, table glamour.StyleTable, defaultColor *string) ansi.Style {
+	if t.Mode == theme.Mono || t.Markup.TableHeader == nil {
+		return nil
+	}
+
+	stock := theme.New(t.Mode)
+	ink := markdownRole(t.Markup.TableHeader, stock.Markup.TableHeader, t.Foreground, stock.Foreground)
+
+	if !reflect.DeepEqual(table.Color, defaultColor) {
+		if table.Color == nil {
+			return nil
+		}
+
+		ink = lipgloss.Color(*table.Color)
+	}
+
+	style := (ansi.Style{}).ForegroundColor(ink)
+	if table.Bold == nil || *table.Bold {
+		style = style.Bold()
+	}
+
+	return style
 }
 
 // MarkdownDocument owns prepared source and the latest width result. Render calls
@@ -255,10 +314,23 @@ func (d *MarkdownDocument) Render(width int) (string, error) {
 	return d.rendered, nil
 }
 
-func highlightMarkdownSource(document ast.Node, source []byte, syntax *chroma.Style, mono bool, background string) ([]byte, error) {
+func highlightMarkdownSource(document ast.Node, source []byte, syntax *chroma.Style, mono bool, background string, header ansi.Style) ([]byte, error) {
 	err := ast.Walk(document, func(node ast.Node, entering bool) (ast.WalkStatus, error) {
 		if !entering {
 			return ast.WalkContinue, nil
+		}
+
+		if part, ok := node.(*ast.Text); ok && len(header) > 0 {
+			cell := part.Parent()
+			if cell != nil && cell.Kind() == astext.KindTableCell && cell.Parent() != nil && cell.Parent().Kind() == astext.KindTableHeader {
+				// Glamour exposes one table style for all rows. Style only plain
+				// header text in the parsed AST; nested semantics and table
+				// geometry still pass through the native renderer unchanged.
+				value := header.Styled(string(part.Segment.Value(source)))
+				start := len(source)
+				source = append(source, value...)
+				part.Segment = goldtext.NewSegment(start, len(source))
+			}
 		}
 
 		if span, ok := node.(*ast.CodeSpan); ok {
