@@ -599,7 +599,34 @@
 </table>
 <h2 id="markdown-and-source-code"><a class="heading-permalink" href="#markdown-and-source-code"><span>Markdown and source code</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
 <p>Use <a href="atoms-text.html#text/code">inline code and source blocks</a> for literal input. <code class="inline-code">text.<span class="syn-member">InlineCode</span></code> preserves Markdown delimiters, and <code class="inline-code">text.<span class="syn-member">CodeBlock</span></code> highlights a supplied language or falls back to plain text. <a href="organisms-text.html#text/markdown">Rich Markdown</a> supports headings, links, quotes, lists, tables and code fences. Prose wraps to the requested width. Long source lines can extend beyond it, so place them in a viewport when readers need the whole line.</p>
-<p><code class="inline-code">text.<span class="syn-member">MarkdownStyles</span></code> returns an owned Glamour configuration; <code class="inline-code">text.<span class="syn-member">MarkdownSyntax</span></code> returns a local Chroma style. Pass either through <code class="inline-code">text.<span class="syn-member">MarkdownOptions</span></code> to <code class="inline-code">Markdown</code> or <code class="inline-code">CodeBlock</code>. Sage Midnight uses green structure and normal-weight copper <code class="inline-code"><span class="syn-exit">return</span></code>, <code class="inline-code">throw</code> and <code class="inline-code">raise</code> keywords. Shell keywords retain their ordinary color. Functions, types, literals and comments have distinct roles. <code class="inline-code">Theme.<span class="syn-member">Lexical</span>.<span class="syn-member">Exit</span></code> controls exit keywords; nil preserves their ordinary style. Set the <code class="inline-code">Syntax</code> option to supply a different Chroma palette. Reapply options when rendering after a resize. Monochrome output strips ANSI styling.</p>
+<p><code class="inline-code">text.<span class="syn-member">MarkdownStyles</span></code> returns an owned Glamour configuration; <code class="inline-code">text.<span class="syn-member">MarkdownSyntax</span></code> returns a local Chroma style. Pass either through <code class="inline-code">text.<span class="syn-member">MarkdownOptions</span></code> to <code class="inline-code">Markdown</code> or <code class="inline-code">CodeBlock</code>. Sage Midnight follows the <a href="brand.html#typography-and-code">coding palette</a> with regular, roman source. Native syntax rendering, Markdown code blocks and diff fragments share its lexical mappings. Set the <code class="inline-code">Syntax</code> option to supply a different Chroma palette, including its own emphasis. Reapply options when rendering after a resize. Monochrome output strips ANSI styling.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Optional <code class="inline-code">Theme.<span class="syn-member">Lexical</span></code> role</th>
+<th>Native meaning and fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="inline-code">Exit</code></td>
+<td>Lexed <code class="inline-code"><span class="syn-exit">return</span></code>, <code class="inline-code">throw</code> and <code class="inline-code">raise</code>; nil retains keyword styling. Shell keywords keep their ordinary role.</td>
+</tr>
+<tr>
+<td><code class="inline-code">Escape</code>, <code class="inline-code">Interpolation</code></td>
+<td>Native escapes and separate interpolation delimiters; nil retains <code class="inline-code">Special</code>. Shell expansion prefers <code class="inline-code">VariableReference</code>; coarse interpolation spans retain string styling.</td>
+</tr>
+<tr>
+<td><code class="inline-code">Annotation</code></td>
+<td>Native decorator names; nil retains <code class="inline-code">Special</code>. Coarse Rust attribute regions use <code class="inline-code">Special</code> directly.</td>
+</tr>
+<tr>
+<td><code class="inline-code">Lifetime</code>, <code class="inline-code">Symbol</code></td>
+<td>Proven builtin Rust lifetimes and symbol literals; nil retains the native name or string category.</td>
+</tr>
+</tbody>
+</table>
+<p>Native classifications bound the result. Rust named lifetimes and loop labels share one Chroma token, so Sage keeps them neutral. Strings and comments containing keyword spellings retain their literal or comment role. Light and Contrast retain their established Markdown emphasis, and supplied native Chroma styles retain their exact token choices.</p>
 <h2 id="data-grids-and-status-matrices"><a class="heading-permalink" href="#data-grids-and-status-matrices"><span>Data grids and status matrices</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
 <p><code class="inline-code">collection.<span class="syn-member">DataGrid</span>[T]</code> owns ordered axes, sparse typed values, pinned headers and two-axis keyboard navigation. A present zero remains distinct from an absent value. Plain values render directly; a custom renderer receives the entry, presence, selection, current theme and one-line width allocation.</p>
 <table tabindex="0">

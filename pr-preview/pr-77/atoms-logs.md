@@ -162,7 +162,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog text/pending
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/docs/snippets/text_pending.go) · [Implementation](https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/text/observability.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/docs/snippets/text_pending.go) · [Implementation](https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/text/observability.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -331,7 +331,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog text/observation
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/docs/snippets/text_observation.go) · [Implementation](https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/text/observability.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/docs/snippets/text_observation.go) · [Implementation](https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/text/observability.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -496,6 +496,6 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog text/time
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/docs/snippets/text_time.go) · [Implementation](https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/text/observability.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/docs/snippets/text_time.go) · [Implementation](https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/text/observability.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.

@@ -219,9 +219,46 @@
 </table>
 <h2 id="tokens-and-roles"><a class="heading-permalink" href="#tokens-and-roles"><span>Tokens and roles</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
 <p>Charmed uses <strong><a href="https://lanej.io/sage-midnight/">Sage Midnight</a></strong> for its native dark theme and this guide. The talisman takes the sage accent, keyboard focus uses lavender, and selected items use a deeper green surface. The swatches show the values used in the terminal.</p>
-<p>Use <a href="https://github.com/lanej/charmed/blob/c25c6c4d41db023149c247f10c22a205fd58c64f/theme/theme.go"><code class="inline-code">theme.<span class="syn-function">New</span>(theme.<span class="syn-member">Dark</span>)</code></a> for the same palette in a native widget. The guide takes its syntax colors from <code class="inline-code">Theme.<span class="syn-member">Syntax</span></code> and <code class="inline-code">Theme.<span class="syn-member">Lexical</span></code>, tab colors from <code class="inline-code">Theme.<span class="syn-member">Tabs</span></code> and chart colors from <code class="inline-code">Theme.<span class="syn-member">Series</span></code>. Markdown uses independent <code class="inline-code">Theme.<span class="syn-member">Markup</span></code> roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.</p>
+<p>Use <a href="https://github.com/lanej/charmed/blob/031e056844ddde97515dffc1b47a390993576fa4/theme/theme.go"><code class="inline-code">theme.<span class="syn-function">New</span>(theme.<span class="syn-member">Dark</span>)</code></a> for the same palette in a native widget. The guide takes its syntax colors from <code class="inline-code">Theme.<span class="syn-member">Syntax</span></code> and <code class="inline-code">Theme.<span class="syn-member">Lexical</span></code>, tab colors from <code class="inline-code">Theme.<span class="syn-member">Tabs</span></code> and chart colors from <code class="inline-code">Theme.<span class="syn-member">Series</span></code>. Markdown uses independent <code class="inline-code">Theme.<span class="syn-member">Markup</span></code> roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.</p>
 <h2 id="typography-and-code"><a class="heading-permalink" href="#typography-and-code"><span>Typography and code</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
 <p>Use system sans-serif for documentation and labels. Use bundled JuliaMono for terminal snapshots, source listings, and short inline references. Source examples should use lexical highlighting, while terminal snapshots should retain the ANSI colors emitted by the native fixtures.</p>
+<p>Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared <a href="https://github.com/lanej/dotfiles/tree/master/design-system">Sage source</a> owns the roles, and Charmed binds them to native lexer evidence.</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Reading question</th>
+<th>Source role and presentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where is the language structure?</td>
+<td>Keywords use sage. Ordinary variables, operators, punctuation and generic special tokens stay neutral.</td>
+</tr>
+<tr>
+<td>Where are <code class="inline-code"><span class="syn-exit">return</span></code>, <code class="inline-code">throw</code> and <code class="inline-code">raise</code> sites?</td>
+<td>These native keywords use copper. Shell keywords retain their broader classification.</td>
+</tr>
+<tr>
+<td>Which names are callable or describe types?</td>
+<td>Functions and native annotation names use cyan; proven types and builtin Rust lifetimes use periwinkle.</td>
+</tr>
+<tr>
+<td>Which values are literals?</td>
+<td>Strings and Ruby symbols use lichen; numbers and false use lavender, true uses blue, and null uses dusty rose.</td>
+</tr>
+<tr>
+<td>Where does a string encode or interpolate content?</td>
+<td>Native escapes and separate interpolation delimiters use amber; separately classified expressions keep their own roles.</td>
+</tr>
+<tr>
+<td>Where does a command expand a variable?</td>
+<td>Shell variable names and <code class="inline-code">${…}</code> boundaries use the teal reference role.</td>
+</tr>
+</tbody>
+</table>
+<p>Native rendering tests can contradict this contract: a decorator, symbol, ordinary keyword, comment or ambiguous lifetime colored amber is a failure, as is a bold Sage keyword or italic Sage comment. Source bytes and caller-supplied Chroma styles must survive. These checks establish the mappings for the exercised lexers; improved reading speed remains a hypothesis requiring comparison on representative code tasks.</p>
+<p>Chroma shares Rust <code class="inline-code">NameAttribute</code> between named lifetimes and loop-label declarations, so both remain neutral; explicit <code class="inline-code"><span class="syn-string">&#39;static</span></code> and <code class="inline-code"><span class="syn-string">&#39;_</span></code> builtin tokens receive the lifetime color. Rust attribute regions use neutral <code class="inline-code">Special</code>, preserving separately tokenized strings. Whole interpolation spans remain strings, including Rust format fields, Python format-like literals and Ruby shorthand references. Only separate native delimiters receive interpolation amber. The guide's Go scanner colors whole string literals without inventing escape spans. Unknown languages remain plain source.</p>
 <h2 id="composition"><a class="heading-permalink" href="#composition"><span>Composition</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
 <p>Lead with the terminal output. Show alternate states in adjacent variant tabs and a short consumer-API snippet immediately afterward. Display the consumer body without its package or outer function, link required imports and complete source, and include the exact catalog-render command. The same example produces the native output; interactive workbench fixture commands belong in the contributor guide.</p>
 

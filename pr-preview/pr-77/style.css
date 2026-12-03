@@ -11,7 +11,7 @@
 
 /* Charmed source grammar: highlighted at build time; never applied to ANSI frames. */
 .code-block { border-left: 2px solid var(--accent); }
-.code-block code { background: transparent; border: 0; padding: 0; white-space: pre; }
+.code-block code { background: transparent; border: 0; padding: 0; white-space: pre; font-weight: 400; font-style: normal; }
 main :not(pre) > code, .inline-code {
   color: var(--accent);
   background: var(--surface);
@@ -33,7 +33,7 @@ main :not(pre) > code, .inline-code {
 .syn-constant { color: var(--syntax-constant); }
 .syn-string { color: var(--syntax-string); }
 .syn-number { color: var(--syntax-number); }
-.syn-comment { color: var(--syntax-comment); font-style: italic; }
+.syn-comment { color: var(--syntax-comment); }
 .syn-operator { color: var(--syntax-operator); }
 .syn-flag { color: var(--syntax-special); }
 
@@ -307,4 +307,4 @@ main > h2,main > h3 { max-width: 60ch; }
  .graph-examples li span { display:block; margin-left:0; }
 }
 
-:root{--bg:#0d1513;--surface:#17231e;--text:#d7dfd9;--muted:#a3b1a7;--line:#6b8575;--accent:#acc8b7;--focus:#c4b2d9;--selection:#26352d;--selection-text:#eef1ee;--success:#a6cd82;--info:#8cc5cc;--warning:#e8c88b;--danger:#f18c96;--syntax-keyword:#acc8b7;--syntax-exit:#dda783;--syntax-name:#8fb9a8;--syntax-string:#b7cb91;--syntax-number:#c4b2d9;--syntax-comment:#9cab9f;--syntax-function:#8cc5cc;--syntax-type:#b7bde3;--syntax-operator:#d7dfd9;--syntax-true:#95b5d3;--syntax-false:#c4b2d9;--syntax-null:#d89dae;--syntax-constant:#d7dfd9;--syntax-special:#e8c88b;--syntax-variable-reference:#8fb9a8;--tab-active-fg:#0d1513;--tab-active-bg:#c4b2d9;--tab-inactive-fg:#a3b1a7;--tab-inactive-bg:#0d1513;--series-0:#a798c9;--series-1:#95b5d3;--series-2:#d89dae;--series-3:#dda783;--series-4:#b7cb91;}
+:root{--bg:#0d1513;--surface:#17231e;--text:#d7dfd9;--muted:#a3b1a7;--line:#6b8575;--accent:#acc8b7;--focus:#c4b2d9;--selection:#26352d;--selection-text:#eef1ee;--success:#a6cd82;--info:#8cc5cc;--warning:#e8c88b;--danger:#f18c96;--syntax-keyword:#acc8b7;--syntax-exit:#dda783;--syntax-name:#8fb9a8;--syntax-string:#b7cb91;--syntax-number:#c4b2d9;--syntax-comment:#9cab9f;--syntax-function:#8cc5cc;--syntax-type:#b7bde3;--syntax-operator:#d7dfd9;--syntax-true:#95b5d3;--syntax-false:#c4b2d9;--syntax-null:#d89dae;--syntax-constant:#d7dfd9;--syntax-special:#d7dfd9;--syntax-variable-reference:#8fb9a8;--tab-active-fg:#0d1513;--tab-active-bg:#c4b2d9;--tab-inactive-fg:#a3b1a7;--tab-inactive-bg:#0d1513;--series-0:#a798c9;--series-1:#95b5d3;--series-2:#d89dae;--series-3:#dda783;--series-4:#b7cb91;}
