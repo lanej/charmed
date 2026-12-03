@@ -10,7 +10,7 @@ import tomllib
 import urllib.request
 
 
-REVISION = "eda3659b1aec1fd3b51e4c17f36a62c2479a58df"
+REVISION = "8bec431a24f1e4227de32d8bcc52260ae1c25e04"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 
@@ -22,7 +22,8 @@ diff.delete.emph.bg file.executable focus git.file.ahead git.file.behind git.fil
 git.file.conflicted git.file.deleted git.file.modified git.file.renamed git.file.staged
 git.file.stashed git.file.typechanged git.file.untracked git.summary.added_lines
 git.summary.branch git.summary.changed_files git.summary.removed_lines
-git.summary.untracked_files heading keyhint link match selection.bg selection.fg
+git.summary.untracked_files heading keyhint link markup.code markup.heading markup.link
+markup.list markup.quote markup.strong match selection.bg selection.fg
 status.error status.info status.success status.warning surface surface.raised
 syntax.boolean.false syntax.boolean.true syntax.comment syntax.constant syntax.function
 syntax.keyword syntax.member syntax.null syntax.number syntax.operator syntax.receiver

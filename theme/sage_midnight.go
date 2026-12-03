@@ -78,6 +78,10 @@ func sageMidnight() Theme {
 		Diff:                diffColors(Dark),
 		Git:                 sageGitColors(),
 		Tabs:                sageTabs(),
+		Markup: MarkupColors{
+			Heading: hex(roleMarkupHeading), Link: hex(roleMarkupLink), Strong: hex(roleMarkupStrong),
+			Code: hex(roleMarkupCode), List: hex(roleMarkupList), Quote: hex(roleMarkupQuote),
+		},
 		Lexical: LexicalColors{
 			Function: hex(roleSyntaxFunction), Type: hex(roleSyntaxType), Operator: hex(roleSyntaxOperator),
 			BooleanTrue: hex(roleSyntaxBooleanTrue), BooleanFalse: hex(roleSyntaxBooleanFalse), Null: hex(roleSyntaxNull),
