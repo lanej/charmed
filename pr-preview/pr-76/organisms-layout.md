@@ -269,6 +269,6 @@ Set Summary.Next and optional ActionDetail for the action region. Supply stable 
 go run ./examples/catalog layout/detail-document
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/layout_detail_document.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/layout/detail_document.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/docs/snippets/layout_detail_document.go) · [Implementation](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/layout/detail_document.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [layout/identity-header](https://lanej.io/charmed/molecules-layout.html#layout/identity-header) [layout/record-summary](https://lanej.io/charmed/molecules-layout.html#layout/record-summary) [layout/key-value](https://lanej.io/charmed/molecules-layout.html#layout/key-value)

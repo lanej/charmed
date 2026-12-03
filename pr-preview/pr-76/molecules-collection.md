@@ -124,7 +124,7 @@ Retain the native model and any command returned by Update, and route keyboard i
 go run ./examples/catalog collection/static-table
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/collection_static_table.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/collection/static_table.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/docs/snippets/collection_static_table.go) · [Implementation](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/collection/static_table.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [feedback/evidence](https://lanej.io/charmed/atoms-feedback.html#feedback/evidence) [text/value-state](https://lanej.io/charmed/atoms-text.html#text/value-state) [text/omission](https://lanej.io/charmed/atoms-text.html#text/omission) [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout)
 
@@ -334,11 +334,11 @@ Pass a non-nil native viewport pointer and resize the pane from its full allocat
 go run ./examples/catalog collection/scroll-pane
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/collection_scroll_pane.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/collection/scroll_pane.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/docs/snippets/collection_scroll_pane.go) · [Implementation](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/collection/scroll_pane.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 ### Reusable component
 
-[Scroll pane dependency graph](https://lanej.io/charmed/dependencies.html#component-collection%2Fscroll-pane) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/collection/scroll_pane.go#L14)
+[Scroll pane dependency graph](https://lanej.io/charmed/dependencies.html#component-collection%2Fscroll-pane) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/collection/scroll_pane.go#L14)
 
 - [Viewport](https://lanej.io/charmed/dependencies.html#component-collection%2Fviewport) · composes · content viewport
 - [Scrollbar](https://lanej.io/charmed/dependencies.html#component-feedback%2Fscrollbar) · composes · scroll position
@@ -347,4 +347,4 @@ Consumer usage uses
 
 - [Scroll pane](https://lanej.io/charmed/dependencies.html#component-collection%2Fscroll-pane) · primary demonstration
 
-[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/collection_scroll_pane.go#L11)
+[Example source](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/docs/snippets/collection_scroll_pane.go#L11)

@@ -162,7 +162,7 @@ return viewport.View(), nil
 
 ### [Updates, focus & sizing](https://lanej.io/charmed/organisms-text.html#text%2fmarkdown-integration)
 
-Render trusted application content with the shared theme, then place long output in a native viewport. Route scrolling only to the active viewport and retain its returned model and command. Re-render at the new column allocation on resize; the application owns content replacement and link handling.
+Render trusted application content with the shared theme, then place long output in a native viewport. Route scrolling only to the active viewport and retain its returned model and command. Re-render at the new column allocation on resize; the application owns content replacement and link handling. Place bold and italic markup inside a link label; native rendering does not apply emphasis surrounding the entire link.
 
 ### [Run this example](https://lanej.io/charmed/organisms-text.html#text%2fmarkdown-run)
 
@@ -170,6 +170,6 @@ Render trusted application content with the shared theme, then place long output
 go run ./examples/catalog text/markdown
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/text_markdown.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/docs/snippets/text_markdown.go) · [Implementation](https://github.com/lanej/charmed/blob/2e3ee774592466fade70f6c1fe63fbe7678e7f77/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [collection/viewport](https://lanej.io/charmed/atoms-collection.html#collection/viewport)
