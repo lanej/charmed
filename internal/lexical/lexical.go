@@ -10,12 +10,13 @@ import (
 	"github.com/lanej/charmed/theme"
 )
 
-// Chroma groups these literals as KeywordConstant. Keep their private token
-// types in the keyword category so ordinary keyword styling still inherits.
+// These private refinements remain in Chroma's keyword category so ordinary
+// keyword styling still inherits when a theme does not configure the finer role.
 const (
 	True chroma.TokenType = 1090 + iota
 	False
 	Null
+	Exit
 )
 
 // These refinements stay in their original Chroma categories for profiles that
@@ -27,8 +28,16 @@ const (
 	goOperator chroma.TokenType = 5090
 )
 
-// Kind refines constant literals and Go operators, builtin calls and conversions.
+// Kind refines exit keywords, constant literals and Go operators, builtin calls and conversions.
 func Kind(token chroma.Token, language string) chroma.TokenType {
+	// Shell lexers also mark unquoted arguments such as `echo return` as keywords.
+	if token.Type.InCategory(chroma.Keyword) && !shell(language) {
+		switch strings.ToLower(token.Value) {
+		case "return", "throw", "raise":
+			return Exit
+		}
+	}
+
 	if token.Type == chroma.KeywordConstant {
 		switch token.Value {
 		case "true", "True":
@@ -72,15 +81,129 @@ func GoType(name string) bool {
 	}
 }
 
-// Iterator preserves the original types for a caller-supplied Chroma style.
+// Iterator preserves original types for a caller-supplied Chroma style that
+// omits finer roles. A nil style refines every supported token category.
 func Iterator(tokens chroma.Iterator, style *chroma.Style, language string) chroma.Iterator {
+	var (
+		previous chroma.Token
+		pending  []chroma.Token
+	)
+
+	next := func() chroma.Token {
+		if len(pending) == 0 {
+			return tokens()
+		}
+
+		token := pending[0]
+		pending = pending[1:]
+
+		return token
+	}
+	peek := func(index int) chroma.Token {
+		for len(pending) <= index {
+			token := tokens()
+			pending = append(pending, token)
+		}
+
+		return pending[index]
+	}
+
 	return func() chroma.Token {
-		token := tokens()
-		if kind := Kind(token, language); kind != token.Type && style.Has(kind) {
+		token := next()
+		kind := Kind(token, language)
+
+		if kind == Exit && javascript(language) && javascriptProperty(previous, peek) {
+			// Chroma also labels reserved property names as keywords.
+			kind = token.Type
+		}
+
+		if !trivia(token) {
+			previous = token
+		}
+
+		if kind != token.Type && (style == nil || style.Has(kind)) {
 			token.Type = kind
 		}
 
 		return token
+	}
+}
+
+func trivia(token chroma.Token) bool {
+	return token.Type.InCategory(chroma.Comment) || strings.TrimSpace(token.Value) == ""
+}
+
+func javascript(language string) bool {
+	switch strings.ToLower(language) {
+	case "javascript", "js", "javascriptreact", "jsx", "typescript", "ts", "typescriptreact", "tsx":
+		return true
+	default:
+		return false
+	}
+}
+
+func shell(language string) bool {
+	switch strings.ToLower(language) {
+	case "shell", "sh", "bash", "zsh", "ksh", "fish", "bash-session", "shellsession", "console":
+		return true
+	default:
+		return false
+	}
+}
+
+func javascriptProperty(previous chroma.Token, peek func(int) chroma.Token) bool {
+	if previous.Type.InCategory(chroma.Punctuation) && strings.HasSuffix(previous.Value, ".") {
+		return true
+	}
+
+	token, index := significant(peek, 0)
+	if token.Value == ":" {
+		return true
+	}
+
+	if !token.Type.InCategory(chroma.Punctuation) || !strings.HasPrefix(token.Value, "(") {
+		return false
+	}
+
+	// Reserved method names share the keyword token. Match only their parameter
+	// parentheses; strings and comments cannot supply structural punctuation.
+	depth := 0
+
+	for token != chroma.EOF {
+		if token.Type.InCategory(chroma.Punctuation) {
+			for offset, char := range token.Value {
+				switch char {
+				case '(':
+					depth++
+				case ')':
+					depth--
+					if depth == 0 {
+						if rest := token.Value[offset+1:]; rest != "" {
+							return strings.HasPrefix(rest, "{")
+						}
+
+						next, _ := significant(peek, index)
+
+						return strings.HasPrefix(next.Value, "{") || next.Value == ":"
+					}
+				}
+			}
+		}
+
+		token, index = significant(peek, index)
+	}
+
+	return false
+}
+
+func significant(peek func(int) chroma.Token, index int) (chroma.Token, int) {
+	for {
+		token := peek(index)
+		index++
+
+		if token == chroma.EOF || !trivia(token) {
+			return token, index
+		}
 	}
 }
 
@@ -100,6 +223,8 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 		return t.Lexical.BooleanFalse
 	case Null:
 		return t.Lexical.Null
+	case Exit:
+		return t.Lexical.Exit
 	case chroma.NameConstant, chroma.KeywordConstant:
 		return t.Lexical.Constant
 	case chroma.Name, chroma.NameOther, chroma.NameVariable:
@@ -126,6 +251,11 @@ func Entries(entries chroma.StyleEntries, t theme.Theme) {
 			}
 		}
 	}
+
+	if t.Lexical.Exit != nil {
+		entries[Exit] = "nobold noitalic " + hex(t.Lexical.Exit)
+	}
+
 	// Name is also Chroma's generic category. Restore the more specific key
 	// and member roles after assigning ordinary variables their own color.
 	if t.Lexical.Variable != nil && t.Syntax.Name != nil {

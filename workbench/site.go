@@ -320,6 +320,11 @@ func colorHex(c color.Color) string {
 }
 
 func newBrandPalette(t theme.Theme) brandPalette {
+	lexical := t.Lexical
+	if lexical.Exit == nil {
+		lexical.Exit = t.Syntax.Keyword
+	}
+
 	b := brandPalette{
 		Background: colorHex(t.Background), Surface: colorHex(t.Surface),
 		Text: colorHex(t.Foreground), Muted: colorHex(t.Muted),
@@ -328,7 +333,7 @@ func newBrandPalette(t theme.Theme) brandPalette {
 		Success: colorHex(t.Success), Info: colorHex(t.Info),
 		Warning: colorHex(t.Warning), Danger: colorHex(t.Danger),
 		SelectionText: colorHex(t.SelectionForeground), Syntax: t.Syntax,
-		Lexical: t.Lexical, Tabs: t.Tabs,
+		Lexical: lexical, Tabs: t.Tabs,
 	}
 	for _, c := range t.Series {
 		b.Series = append(b.Series, colorHex(c))
@@ -352,6 +357,7 @@ func (b brandPalette) style() string {
 		";--warning:" + b.Warning +
 		";--danger:" + b.Danger +
 		";--syntax-keyword:" + colorHex(b.Syntax.Keyword) +
+		";--syntax-exit:" + colorHex(b.Lexical.Exit) +
 		";--syntax-name:" + colorHex(b.Syntax.Name) +
 		";--syntax-string:" + colorHex(b.Syntax.String) +
 		";--syntax-number:" + colorHex(b.Syntax.Number) +

@@ -29,6 +29,7 @@ func TestBrandTokensAreDerivedFromNativeTheme(t *testing.T) {
 		"--warning:" + colorHex(native.Warning),
 		"--danger:" + colorHex(native.Danger),
 		"--syntax-keyword:" + colorHex(native.Syntax.Keyword),
+		"--syntax-exit:" + colorHex(native.Lexical.Exit),
 		"--syntax-name:" + colorHex(native.Syntax.Name),
 		"--syntax-string:" + colorHex(native.Syntax.String),
 		"--syntax-number:" + colorHex(native.Syntax.Number),

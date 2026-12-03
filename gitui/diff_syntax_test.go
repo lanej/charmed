@@ -75,7 +75,7 @@ func TestGoDiffUsesSageLexicalRoles(t *testing.T) {
 
 	for literal, want := range map[string]color.Color{
 		"=": palette.Lexical.Operator, "!": palette.Lexical.Operator, "int": palette.Lexical.Type,
-		"len": palette.Lexical.Function, "false": palette.Lexical.BooleanFalse,
+		"len": palette.Lexical.Function, "false": palette.Lexical.BooleanFalse, "return": palette.Lexical.Exit,
 	} {
 		kind := tokenAt(lines[0], strings.Index(source, literal))
 		if got := syntaxColor(kind, palette); !sameSyntaxColor(got, want) {
@@ -199,6 +199,12 @@ func TestDiffOutputPreservesSourceGuttersAndSafeControls(t *testing.T) {
 
 	if !strings.Contains(view, diffLineStyle(DeletedLine, true, palette).Foreground(palette.Syntax.String).Render("old")) || !strings.Contains(view, diffLineStyle(AddedLine, true, palette).Foreground(palette.Syntax.String).Render("new")) {
 		t.Fatal("inline edit surfaces lost syntax string colors")
+	}
+
+	for _, kind := range []LineKind{DeletedLine, AddedLine} {
+		if !strings.Contains(view, diffLineStyle(kind, false, palette).Foreground(palette.Lexical.Exit).Render("return")) {
+			t.Errorf("%s diff lost the exit foreground or its line background", kind)
+		}
 	}
 
 	unsafe := Hunk{Lines: []DiffLine{{Kind: AddedLine, Text: "\x1b[31m\tfoo\nbar\r\u202e"}}}

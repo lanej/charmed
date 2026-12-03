@@ -22,6 +22,7 @@ main :not(pre) > code, .inline-code {
   overflow-wrap: anywhere;
 }
 .syn-keyword { color: var(--syntax-keyword); }
+.syn-exit { color: var(--syntax-exit, var(--syntax-keyword)); font-weight: 400; }
 .syn-function,.syn-command { color: var(--syntax-function); }
 .syn-type { color: var(--syntax-type); }
 .syn-member { color: var(--syntax-name); }

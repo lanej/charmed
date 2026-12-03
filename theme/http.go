@@ -13,6 +13,9 @@ type SyntaxColors struct{ Keyword, String, Number, Name, Comment color.Color }
 type LexicalColors struct {
 	Function, Type, Operator, BooleanTrue, BooleanFalse, Null, Special color.Color
 	Variable, Receiver, Constant, VariableReference, Section           color.Color
+	// Exit marks lexed return, throw and raise keywords. Shell keywords retain
+	// their broader role; nil preserves ordinary keyword styling.
+	Exit color.Color
 }
 
 func httpColors(mode Mode) (HTTPColors, SyntaxColors) {

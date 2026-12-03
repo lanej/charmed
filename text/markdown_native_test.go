@@ -53,7 +53,8 @@ func TestSageMarkdownNative(t *testing.T) {
 				{"Evidence", "Evidence", "dda783", "default", true, false, false},
 				{"API", "API", "d7dfd9", "default", false, false, false},
 				{"Current", "Current", "d7dfd9", "default", false, false, false},
-				{"local retries = 3", "local", "95b5d3", "17231e", true, false, false},
+				{"local retries = 3", "local", "acc8b7", "17231e", true, false, false},
+				{"return retries", "return", "dda783", "17231e", false, false, false},
 				{"local retries = 3", "retries", "d7dfd9", "17231e", false, false, false},
 				{"local retries = 3", "3", "c4b2d9", "17231e", false, false, false},
 			} {

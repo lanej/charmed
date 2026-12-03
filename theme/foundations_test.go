@@ -28,7 +28,13 @@ func luminance(c color.Color) float64 {
 func TestDiffSurfacesKeepSyntaxReadable(t *testing.T) {
 	for _, mode := range []theme.Mode{theme.Dark, theme.Light, theme.Contrast} {
 		palette := theme.New(mode)
-		for _, foreground := range []color.Color{palette.Foreground, palette.Syntax.Keyword, palette.Syntax.String, palette.Syntax.Number, palette.Syntax.Name, palette.Syntax.Comment} {
+		foregrounds := []color.Color{palette.Foreground, palette.Syntax.Keyword, palette.Syntax.String, palette.Syntax.Number, palette.Syntax.Name, palette.Syntax.Comment}
+
+		if palette.Lexical.Exit != nil {
+			foregrounds = append(foregrounds, palette.Lexical.Exit)
+		}
+
+		for _, foreground := range foregrounds {
 			for _, background := range []color.Color{palette.Diff.Added, palette.Diff.Deleted, palette.Diff.AddedEmphasis, palette.Diff.DeletedEmphasis} {
 				fg, bg := luminance(foreground), luminance(background)
 				if ratio := (max(fg, bg) + .05) / (min(fg, bg) + .05); ratio < 4.5 {
