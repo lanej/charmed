@@ -74,6 +74,13 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 	style.Strong.Color = markdownColor(markdownRole(t.Markup.Strong, stock.Markup.Strong, t.Foreground, stock.Foreground))
 	style.HorizontalRule.Color = markdownColor(t.Border)
 
+	if t.Markup.List != nil {
+		// Glamour renders BlockPrefix with the surrounding prose style. Move
+		// only the bullet to the styled prefix; list text retains its own color.
+		style.Item.Prefix, style.Item.BlockPrefix = style.Item.BlockPrefix, ""
+		style.Item.Color = markdownColor(t.Markup.List)
+	}
+
 	link, label := t.Info, t.Accent
 	stockLink, stockLabel := stock.Info, stock.Accent
 
@@ -87,8 +94,15 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 
 	style.Link.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, link, stockLink))
 	style.LinkText.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, label, stockLabel))
+	style.LinkText.Bold = new(false)
+	style.LinkText.Underline = new(true)
 
-	style.Image.Color = style.Link.Color
+	if t.Markup.LinkDestination != nil {
+		style.Link.Color = markdownColor(markdownRole(t.Markup.LinkDestination, stock.Markup.LinkDestination, link, stockLink))
+		style.Link.Underline = new(false)
+	}
+
+	style.Image.Color = style.LinkText.Color
 	style.ImageText.Color = markdownColor(t.Muted)
 	style.Table.Color = markdownColor(t.Foreground)
 	style.DefinitionTerm.Color = markdownColor(t.Accent)

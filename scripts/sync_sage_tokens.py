@@ -10,9 +10,10 @@ import tomllib
 import urllib.request
 
 
-REVISION = "8bec431a24f1e4227de32d8bcc52260ae1c25e04"
+REVISION = "08f1c050288ab95dbc90e5d1ce2c1a8034dc979f"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
+FIXTURE = ROOT / "text/testdata/native-markdown.md"
 
 
 # Charmed consumes this subset of the shared design system. State roles resolve upstream.
@@ -23,7 +24,7 @@ git.file.conflicted git.file.deleted git.file.modified git.file.renamed git.file
 git.file.stashed git.file.typechanged git.file.untracked git.summary.added_lines
 git.summary.branch git.summary.changed_files git.summary.removed_lines
 git.summary.untracked_files heading keyhint link markup.code markup.heading markup.link
-markup.list markup.quote markup.strong match selection.bg selection.fg
+markup.link.destination markup.list markup.quote markup.strong match selection.bg selection.fg
 status.error status.info status.success status.warning surface surface.raised
 syntax.boolean.false syntax.boolean.true syntax.comment syntax.constant syntax.function
 syntax.keyword syntax.member syntax.null syntax.number syntax.operator syntax.receiver
@@ -104,11 +105,16 @@ def main():
     result = render(json.loads(upstream("generated/colors.json", args.dotfiles)),
                     json.loads(upstream("generated/tokens.json", args.dotfiles)),
                     tomllib.loads(upstream("themes/sage.toml", args.dotfiles).decode()))
+    fixture = upstream("fixtures/languages/review.md", args.dotfiles)
     if args.check:
         if not OUTPUT.exists() or OUTPUT.read_text() != result:
             parser.exit(1, "Sage token bindings are stale. Run scripts/sync_sage_tokens.py.\n")
+        if not FIXTURE.exists() or FIXTURE.read_bytes() != fixture:
+            parser.exit(1, "Native Markdown specimen differs from the pinned shared fixture. Run scripts/sync_sage_tokens.py.\n")
     else:
         OUTPUT.write_text(result)
+        FIXTURE.parent.mkdir(parents=True, exist_ok=True)
+        FIXTURE.write_bytes(fixture)
 
 
 if __name__ == "__main__":

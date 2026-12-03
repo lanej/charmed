@@ -206,11 +206,12 @@ func TestSageMarkdownUsesProseRoles(t *testing.T) {
 		want string
 	}{
 		"heading": {style.Heading.Color, "#acc8b7"},
-		"link":    {style.Link.Color, "#95b5d3"},
+		"link":    {style.Link.Color, "#a3b1a7"},
 		"label":   {style.LinkText.Color, "#95b5d3"},
 		"strong":  {style.Strong.Color, "#d89dae"},
 		"code":    {style.Code.Color, "#b7cb91"},
 		"quote":   {style.BlockQuote.Color, "#9cab9f"},
+		"list":    {style.Item.Color, "#e8c88b"},
 	} {
 		if check.got == nil || *check.got != check.want {
 			t.Errorf("%s = %v, want %s", name, check.got, check.want)
@@ -237,5 +238,15 @@ func TestSageMarkdownUsesProseRoles(t *testing.T) {
 
 	if got := text.MarkdownStyles(palette).LinkText.Color; got == nil || *got != "#abcdef" {
 		t.Fatal("explicit markup role lost to a legacy accent override")
+	}
+
+	palette.Link = lipgloss.Color("#123456")
+	if got := text.MarkdownStyles(palette).Link.Color; got == nil || *got != "#123456" {
+		t.Fatal("explicit legacy link color lost to the stock destination role")
+	}
+
+	palette.Markup.LinkDestination = lipgloss.Color("#fedcba")
+	if got := text.MarkdownStyles(palette).Link.Color; got == nil || *got != "#fedcba" {
+		t.Fatal("explicit destination role lost to a legacy link override")
 	}
 }

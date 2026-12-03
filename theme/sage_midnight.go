@@ -81,6 +81,7 @@ func sageMidnight() Theme {
 		Markup: MarkupColors{
 			Heading: hex(roleMarkupHeading), Link: hex(roleMarkupLink), Strong: hex(roleMarkupStrong),
 			Code: hex(roleMarkupCode), List: hex(roleMarkupList), Quote: hex(roleMarkupQuote),
+			LinkDestination: hex(roleMarkupLinkDestination),
 		},
 		Lexical: LexicalColors{
 			Function: hex(roleSyntaxFunction), Type: hex(roleSyntaxType), Operator: hex(roleSyntaxOperator),
