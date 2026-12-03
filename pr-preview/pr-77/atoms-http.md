@@ -178,7 +178,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog text/url
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/text_url.go) · [Implementation](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/text/url.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/text_url.go) · [Implementation](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/text/url.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -357,7 +357,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog text/http-method
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/text_http_method.go) · [Implementation](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/text/http.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/text_http_method.go) · [Implementation](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/text/http.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -556,6 +556,6 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog text/http-status
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/text_http_status.go) · [Implementation](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/text/http.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/text_http_status.go) · [Implementation](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/text/http.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.

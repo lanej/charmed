@@ -246,6 +246,6 @@ Keep observations and their units in the application, and pass changes through t
 go run ./examples/catalog chart/comparison-panel
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/chart_comparison_panel.go) · [Implementation](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/chart_comparison_panel.go) · [Implementation](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [chart/distributions](https://lanej.io/charmed/molecules-chart.html#chart/distributions) [chart/timeseries](https://lanej.io/charmed/atoms-chart.html#chart/timeseries) [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout)

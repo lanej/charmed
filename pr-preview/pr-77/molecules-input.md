@@ -98,7 +98,7 @@ Return Focus's command when the input becomes active. In Update, retain both the
 go run ./examples/catalog input/field
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/input_field.go) · [Implementation](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/story/molecules.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/input_field.go) · [Implementation](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/story/molecules.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [input/text](https://lanej.io/charmed/atoms-input.html#input/text)
 
@@ -197,11 +197,11 @@ Construct ordered options with unique nonempty IDs and an optional selected ID. 
 go run ./examples/catalog input/radio-group
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/input_radio_group.go) · [Implementation](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/input/radio_group.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/input_radio_group.go) · [Implementation](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/input/radio_group.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 ### Reusable component
 
-[Radio group dependency graph](https://lanej.io/charmed/dependencies.html#component-input%2Fradio-group) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/input/radio_group.go#L20)
+[Radio group dependency graph](https://lanej.io/charmed/dependencies.html#component-input%2Fradio-group) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/input/radio_group.go#L20)
 
 - [Radio](https://lanej.io/charmed/dependencies.html#component-input%2Fradio) · composes · options
 
@@ -209,4 +209,4 @@ Consumer usage uses
 
 - [Radio group](https://lanej.io/charmed/dependencies.html#component-input%2Fradio-group) · primary demonstration
 
-[Example source](https://github.com/lanej/charmed/blob/a58bb6516d1c75336afa6de7921671b8385191ee/docs/snippets/input_radio_group.go#L8)
+[Example source](https://github.com/lanej/charmed/blob/285f355fbf26630e30b20e0c1b9e63d7aa51a340/docs/snippets/input_radio_group.go#L8)

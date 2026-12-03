@@ -107,12 +107,12 @@
 <span style="color:#c4b2d9;font-weight:bold;">│</span>                                      <span style="color:#c4b2d9;font-weight:bold;">│</span>
 <span style="color:#c4b2d9;font-weight:bold;">│</span>                                      <span style="color:#c4b2d9;font-weight:bold;">│</span>
 <span style="color:#c4b2d9;font-weight:bold;">└──────────────────────────────────────┘</span>
-<span style="color:#6b8575;">┌</span><span style="color:#a3b1a7;"> Content </span><span style="color:#6b8575;">─────────────────────────────┐</span>
-<span style="color:#6b8575;">│</span> Same state                           <span style="color:#6b8575;">│</span>
-<span style="color:#6b8575;">│</span>                                      <span style="color:#6b8575;">│</span>
-<span style="color:#6b8575;">│</span>                                      <span style="color:#6b8575;">│</span>
-<span style="color:#6b8575;">│</span>                                      <span style="color:#6b8575;">│</span>
-<span style="color:#6b8575;">└──────────────────────────────────────┘</span></pre></div>
+<span style="color:#3c4d44;">┌</span><span style="color:#a3b1a7;"> Content </span><span style="color:#3c4d44;">─────────────────────────────┐</span>
+<span style="color:#3c4d44;">│</span> Same state                           <span style="color:#3c4d44;">│</span>
+<span style="color:#3c4d44;">│</span>                                      <span style="color:#3c4d44;">│</span>
+<span style="color:#3c4d44;">│</span>                                      <span style="color:#3c4d44;">│</span>
+<span style="color:#3c4d44;">│</span>                                      <span style="color:#3c4d44;">│</span>
+<span style="color:#3c4d44;">└──────────────────────────────────────┘</span></pre></div>
 <div class="group-card-body"><div class="group-card-heading"><h2>Layout</h2><span class="group-card-arrow" aria-hidden="true">→</span></div>
 <p class="group-card-caption"><span>Layout</span><span>1 component</span></p></div>
 </a><a class="group-card" href="foundations-motion.html" aria-label="Motion, 1 component">
@@ -204,11 +204,20 @@ Velocity 0.00                           </pre></div>
 <td>Built-in dim tokens target 4.5:1 against their background; profiles, fonts and terminal settings still affect presentation</td>
 </tr>
 <tr>
+<td>Decorative tree connectors</td>
+<td><code class="inline-code">GuideColor</code> gives rails and branch endings one quiet tone, targeting about 2:1 with a 1.5–2.5:1 advisory range. Labels, disclosure controls and status indicators keep their own readable styles. An unset guide color retains the theme's existing styling</td>
+</tr>
+<tr>
+<td>Passive borders and separators</td>
+<td><code class="inline-code">PassiveBorderColor</code> uses the same quiet target for panel frames and rules. <code class="inline-code">Border</code> retains meaningful connectors and quantitative tracks; <code class="inline-code">FocusBorder</code> keeps active frames distinct</td>
+</tr>
+<tr>
 <td>Monochrome</td>
 <td>Keep labels, glyphs and bright weight; normal and dim may coincide</td>
 </tr>
 </tbody>
 </table>
+<p>Native tree customization remains available through <code class="inline-code">SetStyles</code>. Custom enumerators that carry meaning, such as numbered steps or status marks, should supply readable <code class="inline-code">EnumeratorStyle</code> and <code class="inline-code">SelectedEnumeratorStyle</code> values.</p>
 <h2 id="display-states"><a class="heading-permalink" href="#display-states"><span>Display states</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
 <p>Applications decide when a state applies; rendering never starts, pauses or disables work. Use feedback.MaxStatusWidth for lifecycle columns and feedback.MaxAttentionWidth for attention-only tables, rather than assuming every label fits a fixed twelve-cell allocation.</p>
 <table tabindex="0">
@@ -385,6 +394,10 @@ Velocity 0.00                           </pre></div>
 <tr>
 <td>FocusBorder</td>
 <td>Customize interaction boundaries independently of accent, with accent as fallback</td>
+</tr>
+<tr>
+<td>PassiveBorderColor</td>
+<td>Explicit decorative ink always wins. When unset, Sage uses its quiet default if <code class="inline-code">Border</code> is unchanged; custom <code class="inline-code">Border</code> values and other themes retain <code class="inline-code">Border</code></td>
 </tr>
 <tr>
 <td>TablePaddingWidth / DenseTablePaddingWidth</td>
