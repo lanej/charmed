@@ -189,8 +189,9 @@ func TestCustomBorderAndSelectionTokensRemainIndependent(t *testing.T) {
 	palette := theme.New(theme.Dark)
 	palette.FocusBorder = lipgloss.Color("#abcdef")
 	palette.SelectionForeground = lipgloss.Color("#fedcba")
+	passive := palette.BorderStyle(false).GetForeground()
 
-	if palette.BorderStyle(true).GetForeground() != palette.FocusBorder || palette.BorderStyle(false).GetForeground() != palette.Border {
+	if palette.BorderStyle(true).GetForeground() != palette.FocusBorder || passive == palette.Border {
 		t.Fatal("frame colors lost their normal/focused roles")
 	}
 
@@ -203,6 +204,21 @@ func TestCustomBorderAndSelectionTokensRemainIndependent(t *testing.T) {
 
 	if palette.BorderStyle(true).GetForeground() != palette.Accent || palette.Selection().GetForeground() != palette.Foreground {
 		t.Fatal("partial custom theme lost accent/text fallbacks")
+	}
+
+	palette.Border = lipgloss.Color("#123456")
+	if got := palette.BorderStyle(false).GetForeground(); got != palette.Border {
+		t.Fatalf("custom legacy border was lost: got %v, want %v", got, palette.Border)
+	}
+
+	palette.PassiveBorderColor = passive
+	if got := palette.BorderStyle(false).GetForeground(); got != palette.PassiveBorderColor {
+		t.Fatalf("explicit default-valued passive border was lost: got %v, want %v", got, palette.PassiveBorderColor)
+	}
+
+	palette.PassiveBorderColor = nil
+	if got := palette.BorderStyle(false).GetForeground(); got != palette.Border {
+		t.Fatalf("unset passive border did not inherit Border: got %v, want %v", got, palette.Border)
 	}
 }
 

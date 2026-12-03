@@ -80,8 +80,13 @@ func (m *LogTree) detachedContent(record LogRecord) string {
 	styles := tree.DefaultStyles(m.Theme.IsDark())
 	styles.NodeStyle = m.Theme.Text()
 	styles.ParentNodeStyle = m.Theme.Text()
-	styles.EnumeratorStyle = m.Theme.Subtle()
+	styles.EnumeratorStyle = m.Theme.GuideStyle()
 	styles.IndenterStyle = m.Theme.GuideStyle()
+
+	if m.Theme.GuideColor != nil {
+		styles.SelectedEnumeratorStyle = m.Theme.GuideStyle()
+	}
+
 	styles.SelectedNodeStyle = m.Theme.Text()
 	styles.RootNodeStyle = m.Theme.Text()
 	model.SetStyles(styles)
