@@ -26,7 +26,7 @@ field := input.NewText(input.TextOptions{
 })
 ```
 
-The complete [quickstart program](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/examples/quickstart/main.go) includes imports, the outer model and terminal startup. Its event loop has three responsibilities: return the focus command, retain input updates, and resize the existing field when the terminal changes.
+The complete [quickstart program](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/examples/quickstart/main.go) includes imports, the outer model and terminal startup. Its event loop has three responsibilities: return the focus command, retain input updates, and resize the existing field when the terminal changes.
 
 | Lifecycle | Application responsibility                                                      |
 |-----------|---------------------------------------------------------------------------------|

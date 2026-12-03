@@ -375,7 +375,7 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog screen/cohorts
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/docs/snippets/screen_cohorts.go) · [Implementation](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/examples/cohorts/main.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/screen_cohorts.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/examples/cohorts/main.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [chart/comparison-panel](https://lanej.io/charmed/organisms-chart.html#chart/comparison-panel) [chart/band-matrix](https://lanej.io/charmed/molecules-chart.html#chart/band-matrix) [collection/table](https://lanej.io/charmed/atoms-collection.html#collection/table)
 
@@ -668,7 +668,7 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog screen/services
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/docs/snippets/screen_services.go) · [Implementation](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/pattern/dashboard.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/screen_services.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/pattern/dashboard.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [input/text](https://lanej.io/charmed/atoms-input.html#input/text) [collection/table](https://lanej.io/charmed/atoms-collection.html#collection/table) [feedback/status](https://lanej.io/charmed/atoms-feedback.html#feedback/status) [chart/timeseries](https://lanej.io/charmed/atoms-chart.html#chart/timeseries) [collection/viewport](https://lanej.io/charmed/atoms-collection.html#collection/viewport) [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout)
 
@@ -1185,6 +1185,6 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog screen/deployment
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/docs/snippets/screen_deployment.go) · [Implementation](https://github.com/lanej/charmed/blob/8f4e690abc556f51707673902ced74d27f2d6979/examples/deployment/main.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/docs/snippets/screen_deployment.go) · [Implementation](https://github.com/lanej/charmed/blob/0cd8b3d79705f7f07ff6f6ba3af9dc3f2f8a43ed/examples/deployment/main.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [chart/comparison-panel](https://lanej.io/charmed/organisms-chart.html#chart/comparison-panel) [chart/band-matrix](https://lanej.io/charmed/molecules-chart.html#chart/band-matrix) [chart/delta](https://lanej.io/charmed/molecules-chart.html#chart/delta) [collection/table](https://lanej.io/charmed/atoms-collection.html#collection/table) [text/pill](https://lanej.io/charmed/atoms-text.html#text/pill) [feedback/attention](https://lanej.io/charmed/molecules-feedback.html#feedback/attention) [collection/viewport](https://lanej.io/charmed/atoms-collection.html#collection/viewport)
