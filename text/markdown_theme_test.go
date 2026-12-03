@@ -96,7 +96,7 @@ func TestSageCodeBlockUsesLexicalRoles(t *testing.T) {
 	for token, role := range map[string]color.Color{
 		"check": palette.Lexical.Function, "int": palette.Lexical.Type,
 		"!=": palette.Lexical.Operator, "=": palette.Lexical.Operator, "!": palette.Lexical.Operator,
-		"len": palette.Lexical.Function, "42": palette.Syntax.Number, "false": palette.Lexical.BooleanFalse,
+		"len": palette.Lexical.Function, "42": palette.Syntax.Number, "false": palette.Lexical.BooleanFalse, "return": palette.Lexical.Exit,
 	} {
 		r, g, b, _ := role.RGBA()
 		styled := fmt.Sprintf("38;2;%d;%d;%dm%s", r>>8, g>>8, b>>8, token)

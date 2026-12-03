@@ -11,7 +11,7 @@ func TestHighlightGoPreservesSourceAndEscapesHTML(t *testing.T) {
 	got := string(highlightGo(source))
 	for _, part := range []string{
 		`<span class="syn-keyword">func</span>`,
-		`<span class="syn-keyword">return</span>`,
+		`<span class="syn-exit">return</span>`,
 		`<span class="syn-function">value</span>`,
 		`<span class="syn-type">string</span>`,
 		`<span class="syn-operator">:=</span>`,

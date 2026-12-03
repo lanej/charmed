@@ -11,7 +11,7 @@
 
 /* Charmed source grammar: highlighted at build time; never applied to ANSI frames. */
 .code-block { border-left: 2px solid var(--accent); }
-.code-block code { background: transparent; border: 0; padding: 0; white-space: pre; }
+.code-block code { background: transparent; border: 0; padding: 0; white-space: pre; font-weight: 400; font-style: normal; }
 main :not(pre) > code, .inline-code {
   color: var(--accent);
   background: var(--surface);
@@ -22,6 +22,7 @@ main :not(pre) > code, .inline-code {
   overflow-wrap: anywhere;
 }
 .syn-keyword { color: var(--syntax-keyword); }
+.syn-exit { color: var(--syntax-exit, var(--syntax-keyword)); font-weight: 400; }
 .syn-function,.syn-command { color: var(--syntax-function); }
 .syn-type { color: var(--syntax-type); }
 .syn-member { color: var(--syntax-name); }
@@ -32,7 +33,7 @@ main :not(pre) > code, .inline-code {
 .syn-constant { color: var(--syntax-constant); }
 .syn-string { color: var(--syntax-string); }
 .syn-number { color: var(--syntax-number); }
-.syn-comment { color: var(--syntax-comment); font-style: italic; }
+.syn-comment { color: var(--syntax-comment); }
 .syn-operator { color: var(--syntax-operator); }
 .syn-flag { color: var(--syntax-special); }
 

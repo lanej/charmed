@@ -100,6 +100,8 @@ func highlightGo(source string) template.HTML {
 			class = "syn-string"
 		case tok == token.INT || tok == token.FLOAT || tok == token.IMAG:
 			class = "syn-number"
+		case tok == token.RETURN:
+			class = "syn-exit"
 		case tok.IsKeyword():
 			class = "syn-keyword"
 		case tok == token.IDENT:

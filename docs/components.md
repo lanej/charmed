@@ -202,7 +202,16 @@ Added and deleted lines use distinct `Theme.Diff` backgrounds while retaining `T
 
 Use [inline code and source blocks](atoms-text.html#text/code) for literal input. `text.InlineCode` preserves Markdown delimiters, and `text.CodeBlock` highlights a supplied language or falls back to plain text. [Rich Markdown](organisms-text.html#text/markdown) supports headings, links, quotes, lists, tables and code fences. Prose wraps to the requested width. Long source lines can extend beyond it, so place them in a viewport when readers need the whole line.
 
-`text.MarkdownStyles` returns an owned Glamour style configuration. `text.MarkdownSyntax` returns a local Chroma style derived from the same palette. Pass either through `text.MarkdownOptions` to `Markdown` or `CodeBlock`. Sage Midnight uses lexical colors for functions, types, operators, literals and comments. Set the `Syntax` option to supply a different Chroma palette. Reapply the options when rendering after a resize. Monochrome output strips ANSI styling.
+`text.MarkdownStyles` returns an owned Glamour configuration; `text.MarkdownSyntax` returns a local Chroma style. Pass either through `text.MarkdownOptions` to `Markdown` or `CodeBlock`. Sage Midnight follows the [coding palette](brand.html#typography-and-code) with regular, roman source. Native syntax rendering, Markdown code blocks and diff fragments share its lexical mappings. Set the `Syntax` option to supply a different Chroma palette, including its own emphasis. Reapply options when rendering after a resize. Monochrome output strips ANSI styling.
+
+| Optional `Theme.Lexical` role | Native meaning and fallback |
+| --- | --- |
+| `Exit` | Native Go, Lua, Python, Ruby and Rust `return`, `throw` and `raise`; nil or other lexers retain keyword styling. |
+| `Escape`, `Interpolation` | Native escapes and separate interpolation delimiters; nil retains `Special`. Shell expansion prefers `VariableReference`; coarse interpolation spans retain string styling. |
+| `Annotation` | Native decorator names; nil retains `Special`. Coarse Rust attribute regions use `Special` directly. |
+| `Lifetime`, `Symbol` | Proven builtin Rust lifetimes and symbol literals; nil retains the native name or string category. |
+
+Native classifications bound the result. Rust named lifetimes and loop labels share one Chroma token, so Sage keeps them neutral. Strings and comments containing keyword spellings retain their literal or comment role. Light and Contrast retain their established Markdown emphasis, and supplied native Chroma styles retain their exact token choices.
 
 ## Data grids and status matrices
 

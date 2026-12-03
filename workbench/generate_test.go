@@ -234,7 +234,7 @@ func TestStaticGuide(t *testing.T) {
 	}
 
 	if !bytes.Contains(pages["atoms-input.html"], []byte(`class="language-go"`)) ||
-		!bytes.Contains(pages["atoms-input.html"], []byte("syn-keyword")) {
+		!bytes.Contains(pages["atoms-input.html"], []byte(`<span class="syn-exit">return</span>`)) {
 		t.Error("source listings must be highlighted")
 	}
 

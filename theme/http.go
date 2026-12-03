@@ -13,6 +13,16 @@ type SyntaxColors struct{ Keyword, String, Number, Name, Comment color.Color }
 type LexicalColors struct {
 	Function, Type, Operator, BooleanTrue, BooleanFalse, Null, Special color.Color
 	Variable, Receiver, Constant, VariableReference, Section           color.Color
+	// Escape and Interpolation identify native literal boundaries; Annotation
+	// identifies native decorator names. Existing special styling remains
+	// the fallback for native escape, interpolation and decorator tokens.
+	Escape, Interpolation, Annotation color.Color
+	// Lifetime and Symbol distinguish known Rust builtin lifetimes and symbol literals.
+	// Nil retains the lexer's broader name or string role.
+	Lifetime, Symbol color.Color
+	// Exit marks native return, throw and raise keywords in Go, Lua, Python,
+	// Ruby and Rust. Nil or other lexers preserve ordinary keyword styling.
+	Exit color.Color
 }
 
 func httpColors(mode Mode) (HTTPColors, SyntaxColors) {

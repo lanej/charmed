@@ -49,7 +49,7 @@ func TestDiffSyntaxKeepsOldAndNewFragmentsIndependent(t *testing.T) {
 
 	view := normalizedDiffANSI(gitui.DiffHunk(hunk, palette, gitui.DiffOptions{Language: "go"}))
 	for _, want := range []string{
-		palette.Text().Foreground(palette.Syntax.Keyword).Render("return"),
+		palette.Text().Foreground(palette.Lexical.Exit).Render("return"),
 		palette.Text().Foreground(palette.Syntax.Comment).Render("/* old comment"),
 		palette.Text().Foreground(palette.Danger).Render("1 -"),
 		palette.Text().Foreground(palette.Success).Render("1 +"),
@@ -60,7 +60,7 @@ func TestDiffSyntaxKeepsOldAndNewFragmentsIndependent(t *testing.T) {
 	}
 
 	plain := normalizedDiffANSI(gitui.DiffHunk(hunk, palette, gitui.DiffOptions{Language: "go", DisableSyntax: true}))
-	if ansi.Strip(plain) != ansi.Strip(view) || containsDiffANSI(plain, palette.Text().Foreground(palette.Syntax.Keyword).Render("return")) {
+	if ansi.Strip(plain) != ansi.Strip(view) || containsDiffANSI(plain, palette.Text().Foreground(palette.Lexical.Exit).Render("return")) {
 		t.Fatal("disabling syntax changed source or retained lexical colors")
 	}
 }
@@ -75,7 +75,7 @@ func TestDiffReviewInfersLanguageAndRetainsStateAcrossPresentationChanges(t *tes
 		t.Fatal(err)
 	}
 
-	if !containsDiffANSI(m.View(), palette.Text().Foreground(palette.Syntax.Keyword).Render("return")) {
+	if !containsDiffANSI(m.View(), palette.Text().Foreground(palette.Lexical.Exit).Render("return")) {
 		t.Fatal("Go filename did not select syntax highlighting")
 	}
 
@@ -113,7 +113,7 @@ func TestDiffReviewInfersLanguageAndRetainsStateAcrossPresentationChanges(t *tes
 		t.Fatal("presentation change reset review, fold or selection")
 	}
 
-	if containsDiffANSI(m.View(), palette.Text().Foreground(palette.Syntax.Keyword).Render("return")) {
+	if containsDiffANSI(m.View(), palette.Text().Foreground(palette.Lexical.Exit).Render("return")) {
 		t.Fatal("presentation setter did not refresh the cached syntax")
 	}
 
@@ -148,7 +148,7 @@ func TestDiffSourceControlsRemainVisibleData(t *testing.T) {
 	}
 
 	palette := theme.New(theme.Dark)
-	if !containsDiffANSI(view, palette.Text().Foreground(palette.Syntax.Keyword).Render("return")) {
+	if !containsDiffANSI(view, palette.Text().Foreground(palette.Lexical.Exit).Render("return")) {
 		t.Fatal("escaping the source tab broke keyword recognition", view)
 	}
 }
@@ -178,4 +178,32 @@ func containsDiffANSI(view, want string) bool {
 	}
 
 	return false
+}
+
+func TestDiffSourceUsesSpecificLexicalRoles(t *testing.T) {
+	palette := theme.New(theme.Dark)
+	for _, example := range []struct {
+		language, source, token string
+		foreground              color.Color
+	}{
+		{"python", "@dataclass", "@dataclass", palette.Lexical.Annotation},
+		{"python", `message = f"{value}\n"`, "{", palette.Lexical.Interpolation},
+		{"python", `message = f"{value}\n"`, `\n`, palette.Lexical.Escape},
+		{"python", `label = "{value} %s"`, "{value} %s", palette.Syntax.String},
+		{"ruby", ":ready", ":ready", palette.Syntax.String},
+		{"ruby", `short = "#@value #$value"`, "#@value #$value", palette.Syntax.String},
+		{"rust", "#[derive(Debug)]", "#[derive(Debug)]", palette.Lexical.Special},
+		{"rust", "fn check(value: &'static str) {}", "'static", palette.Lexical.Lifetime},
+		{"rust", "'outer: loop { break 'outer; }", "'outer", palette.Lexical.Variable},
+		{"rust", `format!("{value:#?}")`, "{value:#?}", palette.Syntax.String},
+		{"bash", "echo ${USER}", "${USER}", palette.Lexical.VariableReference},
+		{"example.js", "class Iterator { return = 1; }", "return", palette.Syntax.Keyword},
+	} {
+		hunk := gitui.Hunk{Lines: []gitui.DiffLine{{Kind: gitui.AddedLine, Text: example.source}}}
+		view := gitui.DiffHunk(hunk, palette, gitui.DiffOptions{Language: example.language})
+
+		if !containsDiffANSI(view, palette.Text().Foreground(example.foreground).Render(example.token)) {
+			t.Errorf("%s token %q lost its semantic foreground in diff output", example.language, example.token)
+		}
+	}
 }

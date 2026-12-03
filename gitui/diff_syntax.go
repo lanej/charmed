@@ -83,7 +83,12 @@ func hunkSyntax(hunk Hunk, language string, old bool) []syntaxLine {
 	source := strings.Join(sourceLines, "\n") + "\n"
 
 	tokens, ok := syntaxTokens(source, func(value string) (chroma.Iterator, error) {
-		return lexer.Tokenise(nil, value)
+		iterator, err := lexer.Tokenise(nil, value)
+		if err != nil {
+			return nil, err
+		}
+
+		return lexical.Iterator(iterator, nil, lexer.Config().Name), nil
 	})
 	if !ok {
 		return lines
@@ -109,7 +114,7 @@ func hunkSyntax(hunk Hunk, language string, old bool) []syntaxLine {
 
 			offset += len(text.Inline(part))
 			if part != "" {
-				lines[index].spans = append(lines[index].spans, syntaxSpan{end: offset, kind: lexical.Kind(token, language)})
+				lines[index].spans = append(lines[index].spans, syntaxSpan{end: offset, kind: token.Type})
 			}
 
 			value = rest
