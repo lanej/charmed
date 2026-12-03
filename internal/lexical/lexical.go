@@ -25,10 +25,15 @@ const (
 	goBuiltinType chroma.TokenType = 2090 + iota
 	goBuiltinFunction
 	shellVariableReference
-	goOperator chroma.TokenType = 5090
+	rustLifetime
+	rustLifetimeOrLabel
+	shellInterpolation  chroma.TokenType = 3190
+	coarseInterpolation chroma.TokenType = 3191
+	goOperator          chroma.TokenType = 5090
+	rustAttribute       chroma.TokenType = 6190
 )
 
-// Kind refines exit keywords, constant literals and Go operators, builtin calls and conversions.
+// Kind refines native tokens where their meaning depends on the source language.
 func Kind(token chroma.Token, language string) chroma.TokenType {
 	// Shell lexers also mark unquoted arguments such as `echo return` as keywords.
 	if token.Type.InCategory(chroma.Keyword) && !shell(language) {
@@ -60,10 +65,39 @@ func Kind(token chroma.Token, language string) chroma.TokenType {
 		}
 	}
 
-	if token.Type == chroma.NameVariable {
-		switch strings.ToLower(language) {
-		case "shell", "sh", "bash", "zsh", "ksh", "fish":
+	if shell(language) {
+		switch token.Type { //nolint:exhaustive // Only shell expansion tokens need language-specific meaning.
+		case chroma.NameVariable:
 			return shellVariableReference
+		case chroma.LiteralStringInterpol:
+			return shellInterpolation
+		}
+	}
+
+	if strings.EqualFold(language, "rust") || strings.EqualFold(language, "rs") {
+		switch {
+		case token.Type == chroma.NameBuiltin && (token.Value == "'static" || token.Value == "'_"):
+			return rustLifetime
+		case token.Type == chroma.CommentPreproc:
+			// The native token includes the attribute's punctuation and arguments.
+			return rustAttribute
+		case token.Type == chroma.LiteralStringInterpol:
+			// Chroma supplies a whole format field, including its name and options.
+			return coarseInterpolation
+		case token.Type == chroma.NameAttribute:
+			// Chroma shares this category between lifetime names and loop labels.
+			return rustLifetimeOrLabel
+		}
+	}
+
+	if token.Type == chroma.LiteralStringInterpol {
+		switch token.Value {
+		case "{", "}", "${", "#{":
+			return token.Type
+		default:
+			// Native format-like literals and shorthand references include content
+			// beyond a delimiter; retain the string without inferring expression scope.
+			return coarseInterpolation
 		}
 	}
 
@@ -227,14 +261,26 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 		return t.Lexical.Exit
 	case chroma.NameConstant, chroma.KeywordConstant:
 		return t.Lexical.Constant
-	case chroma.Name, chroma.NameOther, chroma.NameVariable:
+	case chroma.Name, chroma.NameOther, chroma.NameVariable, rustLifetimeOrLabel:
 		return t.Lexical.Variable
 	case shellVariableReference:
-		return t.Lexical.VariableReference
+		return inheritedColor(t.Lexical.VariableReference, t.Lexical.Variable)
+	case shellInterpolation:
+		return inheritedColor(t.Lexical.VariableReference, inheritedColor(t.Lexical.Interpolation, t.Lexical.Special))
 	case chroma.NameBuiltinPseudo, chroma.NameVariableMagic:
 		return t.Lexical.Receiver
-	case chroma.LiteralStringEscape, chroma.LiteralStringInterpol, chroma.NameDecorator:
+	case chroma.LiteralStringEscape:
+		return inheritedColor(t.Lexical.Escape, t.Lexical.Special)
+	case chroma.LiteralStringInterpol:
+		return inheritedColor(t.Lexical.Interpolation, t.Lexical.Special)
+	case chroma.NameDecorator:
+		return inheritedColor(t.Lexical.Annotation, t.Lexical.Special)
+	case rustAttribute:
 		return t.Lexical.Special
+	case rustLifetime:
+		return t.Lexical.Lifetime
+	case chroma.LiteralStringSymbol:
+		return t.Lexical.Symbol
 	case chroma.GenericHeading, chroma.GenericSubheading:
 		return t.Lexical.Section
 	default:
@@ -244,13 +290,17 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 
 // Entries adds only configured roles, preserving a partial theme's inherited styles.
 func Entries(entries chroma.StyleEntries, t theme.Theme) {
-	for _, kinds := range [][]chroma.TokenType{chroma.TokenTypeValues(), {True, False, Null, goBuiltinType, goBuiltinFunction, goOperator, shellVariableReference}} {
+	for _, kinds := range [][]chroma.TokenType{chroma.TokenTypeValues(), {True, False, Null, goBuiltinType, goBuiltinFunction, goOperator, shellVariableReference, shellInterpolation, rustLifetime, rustLifetimeOrLabel, rustAttribute}} {
 		for _, kind := range kinds {
 			if c := Color(kind, t); c != nil {
 				entries[kind] = hex(c)
 			}
 		}
 	}
+
+	// Preserve ordinary string inheritance for unsplit interpolation spans.
+	// A concrete entry lets Iterator distinguish our style from caller styles.
+	entries[coarseInterpolation] = "nobold noitalic " + entries[chroma.LiteralString]
 
 	if t.Lexical.Exit != nil {
 		entries[Exit] = "nobold noitalic " + hex(t.Lexical.Exit)
@@ -263,6 +313,14 @@ func Entries(entries chroma.StyleEntries, t theme.Theme) {
 			entries[kind] = hex(t.Syntax.Name)
 		}
 	}
+}
+
+func inheritedColor(role, fallback color.Color) color.Color {
+	if role != nil {
+		return role
+	}
+
+	return fallback
 }
 
 func hex(c color.Color) string {

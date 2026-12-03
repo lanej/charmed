@@ -90,6 +90,8 @@ func sageMidnight() Theme {
 			BooleanTrue: hex(roleSyntaxBooleanTrue), BooleanFalse: hex(roleSyntaxBooleanFalse), Null: hex(roleSyntaxNull),
 			Special: hex(roleSyntaxSpecial), Variable: hex(roleSyntaxVariable), Receiver: hex(roleSyntaxReceiver),
 			Constant: hex(roleSyntaxConstant), VariableReference: hex(roleSyntaxVariableReference), Section: hex(roleSyntaxSection),
+			Escape: hex(roleSyntaxEscape), Interpolation: hex(roleSyntaxInterpolation), Annotation: hex(roleSyntaxAnnotation),
+			Lifetime: hex(roleSyntaxLifetime), Symbol: hex(roleSyntaxSymbol),
 		},
 	}
 }

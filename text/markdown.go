@@ -161,10 +161,10 @@ func MarkdownSyntax(t theme.Theme) (*chroma.Style, error) {
 		comment := markdownRole(t.Syntax.Comment, stock.Syntax.Comment, t.Muted, stock.Muted)
 		t.Lexical.Function = markdownRole(t.Lexical.Function, stock.Lexical.Function, t.Accent, stock.Accent)
 		t.Lexical.Type = markdownRole(t.Lexical.Type, stock.Lexical.Type, t.Info, stock.Info)
-		entries[chroma.Keyword] = "bold " + syntaxColor(keyword)
+		entries[chroma.Keyword] = "nobold noitalic " + syntaxColor(keyword)
 		entries[chroma.LiteralString] = syntaxColor(str)
 		entries[chroma.LiteralNumber] = syntaxColor(num)
-		entries[chroma.Comment] = "italic " + syntaxColor(comment)
+		entries[chroma.Comment] = "nobold noitalic " + syntaxColor(comment)
 	}
 
 	lexical.Entries(entries, t)

@@ -32,6 +32,21 @@ Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/main/theme/t
 
 Use system sans-serif for documentation and labels. Use bundled JuliaMono for terminal snapshots, source listings, and short inline references. Source examples should use lexical highlighting, while terminal snapshots should retain the ANSI colors emitted by the native fixtures.
 
+Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared [Sage source](https://github.com/lanej/dotfiles/tree/master/design-system) owns the roles, and Charmed binds them to native lexer evidence.
+
+| Reading question | Source role and presentation |
+| --- | --- |
+| Where is the language structure? | Keywords use sage. Ordinary variables, operators, punctuation and generic special tokens stay neutral. |
+| Where are `return`, `throw` and `raise` sites? | These native keywords use copper. Shell keywords retain their broader classification. |
+| Which names are callable or describe types? | Functions and native annotation names use cyan; proven types and builtin Rust lifetimes use periwinkle. |
+| Which values are literals? | Strings and Ruby symbols use lichen; numbers and false use lavender, true uses blue, and null uses dusty rose. |
+| Where does a string encode or interpolate content? | Native escapes and separate interpolation delimiters use amber; separately classified expressions keep their own roles. |
+| Where does a command expand a variable? | Shell variable names and `${…}` boundaries use the teal reference role. |
+
+Native rendering tests can contradict this contract: a decorator, symbol, ordinary keyword, comment or ambiguous lifetime colored amber is a failure, as is a bold Sage keyword or italic Sage comment. Source bytes and caller-supplied Chroma styles must survive. These checks establish the mappings for the exercised lexers; improved reading speed remains a hypothesis requiring comparison on representative code tasks.
+
+Chroma shares Rust `NameAttribute` between named lifetimes and loop-label declarations, so both remain neutral; explicit `'static` and `'_` builtin tokens receive the lifetime color. Rust attribute regions use neutral `Special`, preserving separately tokenized strings. Whole interpolation spans remain strings, including Rust format fields, Python format-like literals and Ruby shorthand references. Only separate native delimiters receive interpolation amber. The guide's Go scanner colors whole string literals without inventing escape spans. Unknown languages remain plain source.
+
 ## Composition
 
 Lead with the terminal output. Show alternate states in adjacent variant tabs and a short consumer-API snippet immediately afterward. Display the consumer body without its package or outer function, link required imports and complete source, and include the exact catalog-render command. The same example produces the native output; interactive workbench fixture commands belong in the contributor guide.

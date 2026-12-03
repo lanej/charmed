@@ -24,6 +24,8 @@ Health, severity, lifecycle, connectivity, availability, selection and keyboard 
 
 Color, shape and text work together. Use semantic colors and named glyphs consistently, and retain the labels needed to interpret them. Bright, normal and dim emphasis control prominence independently of meaning. Brand accent identifies interaction and hierarchy; health and outcome colors describe supplied state. Categorical chart colors identify series. Quantity alone does not justify a warning color.
 
+In source code, visual prominence should track a distinction useful to the reading task. A warm accent must identify a bounded role: copper marks native `return`, `throw` and `raise` sites, and amber marks native escape or string-interpolation boundaries. Keep structural keywords green and ordinary code regular and roman. A keyword, decorator, symbol or comment does not deserve added emphasis merely because a lexer names it. Treat unsupported distinctions as native limitations; a familiar spelling in a comment, string or property must not acquire the corresponding code role. [The coding palette](docs/brand.md#typography-and-code) records the mappings and their falsifiable checks.
+
 ### Make scanning fast and inspection trustworthy
 
 Put the current task and its evidence first. Align comparable values, retain useful units and precision, group related information and remove redundant headings. Use space to establish relationships while keeping working screens compact enough to compare related observations without constant navigation.

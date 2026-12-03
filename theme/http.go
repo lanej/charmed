@@ -13,6 +13,13 @@ type SyntaxColors struct{ Keyword, String, Number, Name, Comment color.Color }
 type LexicalColors struct {
 	Function, Type, Operator, BooleanTrue, BooleanFalse, Null, Special color.Color
 	Variable, Receiver, Constant, VariableReference, Section           color.Color
+	// Escape and Interpolation identify native literal boundaries; Annotation
+	// identifies native decorator names. Existing special styling remains
+	// the fallback for native escape, interpolation and decorator tokens.
+	Escape, Interpolation, Annotation color.Color
+	// Lifetime and Symbol distinguish known Rust builtin lifetimes and symbol literals.
+	// Nil retains the lexer's broader name or string role.
+	Lifetime, Symbol color.Color
 	// Exit marks lexed return, throw and raise keywords. Shell keywords retain
 	// their broader role; nil preserves ordinary keyword styling.
 	Exit color.Color

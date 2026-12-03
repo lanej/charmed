@@ -12,15 +12,16 @@ import (
 	"github.com/lanej/charmed/theme"
 )
 
-func TestSageSyntaxExitsPreserveOtherLexicalRoles(t *testing.T) {
+func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 	for _, example := range []struct {
 		language, source string
 		checks           []struct{ anchor, token, foreground string }
 	}{
 		{
 			"python",
-			"def check(value):\n    try:\n        if value:\n            return value\n        raise ValueError(\"return throw raise\")\n    except ValueError:\n        for item in value:\n            if item:\n                break\n            continue\n    finally:\n        pass\n# return throw raise\nreturn_value = 1\n",
+			"@dataclass(frozen=True)\ndef check(value):\n    try:\n        if value:\n            return value\n        raise ValueError(\"return throw raise\")\n    except ValueError:\n        for item in value:\n            if item:\n                break\n            continue\n    finally:\n        pass\n# return throw raise\nreturn_value = 1\nmessage = f\"retry {value}\\n\"\nlabel = \"{value} %s\"\n",
 			[]struct{ anchor, token, foreground string }{
+				{"@dataclass", "@dataclass", "8cc5cc"},
 				{"return value", "return", "dda783"},
 				{"raise ValueError", "raise", "dda783"},
 				{"return value", "value", "d7dfd9"},
@@ -35,6 +36,12 @@ func TestSageSyntaxExitsPreserveOtherLexicalRoles(t *testing.T) {
 				{"# return throw raise", "throw", "9cab9f"},
 				{"return_value = 1", "return_value", "d7dfd9"},
 				{"return_value = 1", "=", "d7dfd9"},
+				{"retry {value}", "retry", "b7cb91"},
+				{"retry {value}", "{", "e8c88b"},
+				{"retry {value}", "value", "d7dfd9"},
+				{"retry {value}", "}", "e8c88b"},
+				{`\n`, `\n`, "e8c88b"},
+				{"\"{value} %s\"", "\"{value} %s\"", "b7cb91"},
 			},
 		},
 		{
@@ -59,13 +66,19 @@ func TestSageSyntaxExitsPreserveOtherLexicalRoles(t *testing.T) {
 		},
 		{
 			"ruby",
-			"def check(value)\n  raise Error if value\n  return value\nend\nobject.raise\n:raise\n",
+			"def check(value)\n  raise Error if value\n  return value\nend\nobject.raise\n:raise\nmessage = \"retry #{value}\\n\"\nshort = \"#@value #$value\"\n",
 			[]struct{ anchor, token, foreground string }{
 				{"raise Error", "raise", "dda783"},
 				{"return value", "return", "dda783"},
 				{"raise Error if value", "if", "acc8b7"},
 				{"object.raise", "raise", "d7dfd9"},
 				{":raise", "raise", "b7cb91"},
+				{"retry #{value}", "retry", "b7cb91"},
+				{"retry #{value}", "#{", "e8c88b"},
+				{"retry #{value}", "value", "d7dfd9"},
+				{"retry #{value}", "}", "e8c88b"},
+				{`\n`, `\n`, "e8c88b"},
+				{"#@value #$value", "#@value #$value", "b7cb91"},
 			},
 		},
 		{
@@ -80,10 +93,56 @@ func TestSageSyntaxExitsPreserveOtherLexicalRoles(t *testing.T) {
 		},
 		{
 			"bash",
-			"check() {\n  return 1\n}\necho return\n",
+			"check() {\n  return 1\n}\necho return\necho $HOME ${USER}\necho --return\n",
 			[]struct{ anchor, token, foreground string }{
 				{"return 1", "return", "acc8b7"},
 				{"echo return", "return", "acc8b7"},
+				{"echo $HOME", "$HOME", "8fb9a8"},
+				{"${USER}", "${", "8fb9a8"},
+				{"${USER}", "USER", "8fb9a8"},
+				{"${USER}", "}", "8fb9a8"},
+				{"--return", "--return", "d7dfd9"},
+			},
+		},
+		{
+			"typescript",
+			"type Result = string | number;\nconst value = `retry in ${attempt}ms`;\n",
+			[]struct{ anchor, token, foreground string }{
+				{"type Result", "type", "acc8b7"},
+				{"string | number", "string", "b7bde3"},
+				{"string | number", "|", "d7dfd9"},
+				{"retry in ${attempt}ms", "retry in ", "b7cb91"},
+				{"${attempt}", "${", "e8c88b"},
+				{"${attempt}", "attempt", "d7dfd9"},
+				{"${attempt}", "}", "e8c88b"},
+				{"${attempt}ms", "ms", "b7cb91"},
+			},
+		},
+		{
+			"rust",
+			"#[derive(Debug)]\nstruct Policy<'a> { value: &'a str }\nfn check(value: &'static str) -> &'_ str {\n    'outer: loop { break 'outer; }\n    let label = \"'a #[other]\";\n    format!(\"{value:#?} {}\\n\", value);\n}\n",
+			[]struct{ anchor, token, foreground string }{
+				{"#[derive(Debug)]", "#[derive(Debug)]", "d7dfd9"},
+				{"struct Policy", "Policy", "b7bde3"},
+				{"Policy<'a>", "'a", "d7dfd9"},
+				{"fn check", "fn", "acc8b7"},
+				{"fn check", "check", "8cc5cc"},
+				{"&'static str", "'static", "b7bde3"},
+				{"&'_ str", "'_", "b7bde3"},
+				{"'outer: loop", "'outer", "d7dfd9"},
+				{"break 'outer", "'outer", "d7dfd9"},
+				{"'a #[other]", "'a #[other]", "b7cb91"},
+				{"{value:#?} {}", "{value:#?}", "b7cb91"},
+				{"{value:#?} {}", "{}", "b7cb91"},
+				{`\n`, `\n`, "e8c88b"},
+			},
+		},
+		{
+			"html",
+			"<div data-label=\"@dataclass {value}\">return</div>\n",
+			[]struct{ anchor, token, foreground string }{
+				{"data-label=", "data-label", "8fb9a8"},
+				{"@dataclass {value}", "@dataclass {value}", "b7cb91"},
 			},
 		},
 	} {
@@ -109,8 +168,8 @@ func TestSageSyntaxExitsPreserveOtherLexicalRoles(t *testing.T) {
 								t.Errorf("%q in %q: foreground %s, want %s", check.token, check.anchor, got, check.foreground)
 							}
 
-							if check.foreground == "dda783" && cell.Style.Attrs&(uv.AttrBold|uv.AttrItalic) != 0 {
-								t.Errorf("exit %q has emphasis attributes %d; want normal weight", check.token, cell.Style.Attrs)
+							if cell.Style.Attrs&(uv.AttrBold|uv.AttrItalic) != 0 {
+								t.Errorf("code %q has emphasis attributes %d; want regular roman", check.token, cell.Style.Attrs)
 							}
 						}
 					}
@@ -121,7 +180,7 @@ func TestSageSyntaxExitsPreserveOtherLexicalRoles(t *testing.T) {
 }
 
 func TestSyntaxExitRespectsThemeAndNativeOverrides(t *testing.T) {
-	const source = "func check() { return }"
+	const source = "func check() { return } // note"
 
 	for _, mode := range []theme.Mode{theme.Dark, theme.Light, theme.Contrast} {
 		palette := theme.New(mode)
@@ -135,20 +194,30 @@ func TestSyntaxExitRespectsThemeAndNativeOverrides(t *testing.T) {
 		rows := uv.NewStyledString(out).Lines(ansi.GraphemeWidth)
 		keyword := markdownSpan(t, rows, source, "func")[0].Style
 		exit := markdownSpan(t, rows, source, "return")[0].Style
+		comment := markdownSpan(t, rows, source, "// note")[0].Style
 
 		if markdownRGB(exit.Fg) != markdownRGB(keyword.Fg) || exit.Attrs != keyword.Attrs {
 			t.Errorf("%s omitted exit role changed keyword styling: exit=%+v keyword=%+v", mode, exit, keyword)
+		}
+
+		if (keyword.Attrs&uv.AttrBold != 0) != (mode != theme.Dark) ||
+			(comment.Attrs&uv.AttrItalic != 0) != (mode != theme.Dark) {
+			t.Errorf("%s native keyword/comment emphasis changed: keyword=%+v comment=%+v", mode, keyword, comment)
 		}
 	}
 
 	palette := theme.New(theme.Dark)
 	palette.Lexical.Exit = lipgloss.Color("#123456")
 
-	if out := text.Syntax(source, "go", palette); !strings.Contains(out, "38;2;18;52;86mreturn") {
+	if out := text.Syntax(source+"\n", "go", palette); !strings.Contains(out, "38;2;18;52;86mreturn") {
 		t.Fatalf("custom exit foreground missing: %q", out)
 	}
 
-	style, err := chroma.NewStyle("caller", chroma.StyleEntries{chroma.Keyword: "bold #abcdef"}) //nolint:exhaustive // A partial caller style must retain native keyword inheritance.
+	style, err := chroma.NewStyle("caller", chroma.StyleEntries{ //nolint:exhaustive // A partial caller style must retain native token inheritance.
+		chroma.Keyword: "bold #abcdef", chroma.Comment: "italic #fedcba",
+		chroma.NameAttribute: "bold #abcdef", chroma.CommentPreproc: "italic #fedcba",
+		chroma.LiteralStringInterpol: "bold #abcdef",
+	})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -162,6 +231,68 @@ func TestSyntaxExitRespectsThemeAndNativeOverrides(t *testing.T) {
 	for _, cell := range markdownSpan(t, rows, source, "return") {
 		if markdownRGB(cell.Style.Fg) != "abcdef" || cell.Style.Attrs&uv.AttrBold == 0 {
 			t.Errorf("caller keyword style lost on return: %+v", cell.Style)
+		}
+	}
+
+	for _, cell := range markdownSpan(t, rows, source, "// note") {
+		if markdownRGB(cell.Style.Fg) != "fedcba" || cell.Style.Attrs&uv.AttrItalic == 0 {
+			t.Errorf("caller comment style lost: %+v", cell.Style)
+		}
+	}
+
+	out, err = text.CodeBlock("#[derive(Debug)]\nstruct Value<'a>;\nformat!(\"{value}\");", "rust", 80, palette, text.MarkdownOptions{Syntax: style})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	rows = uv.NewStyledString(out).Lines(ansi.GraphemeWidth)
+	for _, cell := range markdownSpan(t, rows, "Value<'a>", "'a") {
+		if markdownRGB(cell.Style.Fg) != "abcdef" || cell.Style.Attrs&uv.AttrBold == 0 {
+			t.Errorf("caller native attribute style lost: %+v", cell.Style)
+		}
+	}
+
+	for _, cell := range markdownSpan(t, rows, "#[derive(Debug)]", "derive(Debug)") {
+		if markdownRGB(cell.Style.Fg) != "fedcba" || cell.Style.Attrs&uv.AttrItalic == 0 {
+			t.Errorf("caller native preprocessor style lost: %+v", cell.Style)
+		}
+	}
+
+	for _, cell := range markdownSpan(t, rows, "{value}", "{value}") {
+		if markdownRGB(cell.Style.Fg) != "abcdef" || cell.Style.Attrs&uv.AttrBold == 0 {
+			t.Errorf("caller native interpolation style lost: %+v", cell.Style)
+		}
+	}
+}
+
+func TestSyntaxBoundaryRolesRetainPartialThemeFallbacks(t *testing.T) {
+	palette := theme.New(theme.Dark)
+	palette.Lexical.Escape = nil
+	palette.Lexical.Interpolation = nil
+	palette.Lexical.Annotation = nil
+	palette.Lexical.Lifetime = nil
+	palette.Lexical.Symbol = nil
+	palette.Lexical.Special = lipgloss.Color("#123456")
+
+	for _, example := range []struct{ language, source, token, foreground string }{
+		{"python", "@dataclass", "@dataclass", "123456"},
+		{"python", `message = f"{value}\n"`, "{", "123456"},
+		{"python", `message = f"{value}\n"`, `\n`, "123456"},
+		{"ruby", ":ready", ":ready", "b7cb91"},
+		{"rust", "#[derive(Debug)]", "derive(Debug)", "123456"},
+		{"rust", "fn value() -> &'static str {}", "'static", "d7dfd9"},
+		{"rust", `format!("{value}")`, "{value}", "b7cb91"},
+	} {
+		out, err := text.CodeBlock(example.source, example.language, 80, palette)
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		rows := uv.NewStyledString(out).Lines(ansi.GraphemeWidth)
+		for _, cell := range markdownSpan(t, rows, example.source, example.token) {
+			if got := markdownRGB(cell.Style.Fg); got != example.foreground {
+				t.Errorf("%s %q fallback foreground %s, want %s", example.language, example.token, got, example.foreground)
+			}
 		}
 	}
 }
