@@ -46,32 +46,41 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 		style = styles.NoTTYStyleConfig
 	}
 
-	heading := markdownColor(t.Accent)
+	stock := theme.New(t.Mode)
+	headingColor, stockHeading := t.Accent, stock.Accent
 	if t.HeadingColor != nil {
-		heading = markdownColor(t.HeadingColor)
+		headingColor = t.HeadingColor
 	}
+	if stock.HeadingColor != nil {
+		stockHeading = stock.HeadingColor
+	}
+	heading := markdownColor(markdownRole(t.Markup.Heading, stock.Markup.Heading, headingColor, stockHeading))
 
 	style.Document.Color = markdownColor(t.Foreground)
 	style.Heading.Color = heading
 	style.H1.BackgroundColor = nil
 	style.H1.Color = heading
 	style.H6.Color = heading
-	style.Code.Color = markdownColor(t.Accent)
+	style.Code.Color = markdownColor(markdownRole(t.Markup.Code, stock.Markup.Code, t.Accent, stock.Accent))
 	style.Code.BackgroundColor = markdownColor(t.Surface)
 	style.CodeBlock.Color = markdownColor(t.Foreground)
 	style.CodeBlock.BackgroundColor = markdownColor(t.Surface)
 	style.CodeBlock.Theme = ""
 	style.CodeBlock.Chroma = nil
-	style.BlockQuote.Color = markdownColor(t.Muted)
+	style.BlockQuote.Color = markdownColor(markdownRole(t.Markup.Quote, stock.Markup.Quote, t.Muted, stock.Muted))
+	style.Strong.Color = markdownColor(markdownRole(t.Markup.Strong, stock.Markup.Strong, t.Foreground, stock.Foreground))
 	style.HorizontalRule.Color = markdownColor(t.Border)
-	style.Link.Color = markdownColor(t.Info)
-	style.LinkText.Color = markdownColor(t.Accent)
-
+	link, label := t.Info, t.Accent
+	stockLink, stockLabel := stock.Info, stock.Accent
 	if t.Mode == theme.Dark && t.Link != nil {
-		stock := theme.New(theme.Dark)
-		style.Link.Color = markdownColor(markdownRole(t.Link, stock.Link, t.Info, stock.Info))
-		style.LinkText.Color = markdownColor(markdownRole(t.Link, stock.Link, t.Accent, stock.Accent))
+		// Preserve explicit legacy color overrides, unless the caller has
+		// provided a more specific document role.
+		link = markdownRole(t.Link, stock.Link, t.Info, stock.Info)
+		label = markdownRole(t.Link, stock.Link, t.Accent, stock.Accent)
+		stockLink, stockLabel = stock.Link, stock.Link
 	}
+	style.Link.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, link, stockLink))
+	style.LinkText.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, label, stockLabel))
 
 	style.Image.Color = style.Link.Color
 	style.ImageText.Color = markdownColor(t.Muted)
