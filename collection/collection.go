@@ -76,6 +76,9 @@ func NewFilePicker(directory string, t theme.Theme) filepicker.Model {
 	return m
 }
 
+// NewTree applies guide styling to decorative tree connectors. Callers whose
+// custom enumerators carry meaning should set EnumeratorStyle and
+// SelectedEnumeratorStyle through the native SetStyles API.
 func NewTree(root *tree.Node, width, height int, t theme.Theme) tree.Model {
 	m := tree.New(root, width, height)
 	s := tree.DefaultStyles(t.IsDark())
@@ -84,8 +87,13 @@ func NewTree(root *tree.Node, width, height int, t theme.Theme) tree.Model {
 	s.ParentNodeStyle = t.Heading().Padding(0, theme.InlinePadding)
 	s.RootNodeStyle = t.Heading().Padding(0, theme.InlinePadding)
 	s.CursorStyle = t.Heading()
-	s.EnumeratorStyle = t.Subtle()
+	s.EnumeratorStyle = t.GuideStyle()
 	s.IndenterStyle = t.GuideStyle()
+
+	if t.GuideColor != nil {
+		s.SelectedEnumeratorStyle = t.GuideStyle()
+	}
+
 	m.SetStyles(s)
 	m.Help = feedback.NewHelp(width, t)
 	m.SetOpenCharacter(t.Glyph(theme.GlyphExpanded))

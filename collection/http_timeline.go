@@ -7,6 +7,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/lanej/charmed/layout"
 	"github.com/lanej/charmed/text"
+	"github.com/lanej/charmed/theme"
 )
 
 const timelineMinimumWidth = 36
@@ -86,7 +87,12 @@ func (m *HTTPLog) TimelineView(now time.Time, width, height int) string {
 				rule = strings.Repeat("-", max(0, width-ansi.StringWidth(heading)-1))
 			}
 
-			rows = append(rows, ansi.Truncate(m.Theme.Subtle().Bold(true).Render(heading+" "+rule), width, "…"))
+			ruleStyle := m.Theme.Subtle().Bold(true)
+			if m.Theme.Mode == theme.Dark || m.Theme.PassiveBorderColor != nil {
+				ruleStyle = m.Theme.BorderStyle(false)
+			}
+
+			rows = append(rows, ansi.Truncate(m.Theme.Subtle().Bold(true).Render(heading+" ")+ruleStyle.Render(rule), width, "…"))
 
 			continue
 		}
