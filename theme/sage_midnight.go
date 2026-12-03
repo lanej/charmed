@@ -17,6 +17,7 @@ func sageMidnight() Theme {
 		Surface:      hex(roleSurfaceRaised),
 		Foreground:   hex(roleText),
 		Muted:        hex(roleTextMuted),
+		GuideColor:   hex(roleAnnotationGuide),
 		Border:       hex(roleBorder),
 		Accent:       hex(roleAccent),
 		HeadingColor: overrideColor(roleHeading, roleAccent),
