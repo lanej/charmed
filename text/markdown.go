@@ -48,12 +48,15 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 
 	stock := theme.New(t.Mode)
 	headingColor, stockHeading := t.Accent, stock.Accent
+
 	if t.HeadingColor != nil {
 		headingColor = t.HeadingColor
 	}
+
 	if stock.HeadingColor != nil {
 		stockHeading = stock.HeadingColor
 	}
+
 	heading := markdownColor(markdownRole(t.Markup.Heading, stock.Markup.Heading, headingColor, stockHeading))
 
 	style.Document.Color = markdownColor(t.Foreground)
@@ -70,8 +73,10 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 	style.BlockQuote.Color = markdownColor(markdownRole(t.Markup.Quote, stock.Markup.Quote, t.Muted, stock.Muted))
 	style.Strong.Color = markdownColor(markdownRole(t.Markup.Strong, stock.Markup.Strong, t.Foreground, stock.Foreground))
 	style.HorizontalRule.Color = markdownColor(t.Border)
+
 	link, label := t.Info, t.Accent
 	stockLink, stockLabel := stock.Info, stock.Accent
+
 	if t.Mode == theme.Dark && t.Link != nil {
 		// Preserve explicit legacy color overrides, unless the caller has
 		// provided a more specific document role.
@@ -79,6 +84,7 @@ func MarkdownStyles(t theme.Theme) glamour.StyleConfig {
 		label = markdownRole(t.Link, stock.Link, t.Accent, stock.Accent)
 		stockLink, stockLabel = stock.Link, stock.Link
 	}
+
 	style.Link.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, link, stockLink))
 	style.LinkText.Color = markdownColor(markdownRole(t.Markup.Link, stock.Markup.Link, label, stockLabel))
 

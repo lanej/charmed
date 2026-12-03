@@ -216,6 +216,7 @@ func TestSageMarkdownUsesProseRoles(t *testing.T) {
 			t.Errorf("%s = %v, want %s", name, check.got, check.want)
 		}
 	}
+
 	if style.Strong.Bold == nil || !*style.Strong.Bold {
 		t.Fatal("strong emphasis lost its weight")
 	}
@@ -224,6 +225,7 @@ func TestSageMarkdownUsesProseRoles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
 	for _, rgb := range []string{"38;2;216;157;174", "38;2;149;181;211", "38;2;183;203;145"} {
 		if !strings.Contains(out, rgb) {
 			t.Errorf("native Markdown missing %s in %q", rgb, out)
@@ -232,6 +234,7 @@ func TestSageMarkdownUsesProseRoles(t *testing.T) {
 
 	palette.Accent = lipgloss.Color("#123456")
 	palette.Markup.Link = lipgloss.Color("#abcdef")
+
 	if got := text.MarkdownStyles(palette).LinkText.Color; got == nil || *got != "#abcdef" {
 		t.Fatal("explicit markup role lost to a legacy accent override")
 	}
