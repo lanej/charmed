@@ -107,6 +107,6 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/motion
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/docs/snippets/feedback_motion.go) · [Implementation](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/docs/snippets/feedback_motion.go) · [Implementation](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.

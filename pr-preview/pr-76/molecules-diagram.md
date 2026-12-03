@@ -260,17 +260,17 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog diagram/state-transitions
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/docs/snippets/diagram_state_transitions.go) · [Implementation](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/story/diagrams.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/docs/snippets/diagram_state_transitions.go) · [Implementation](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/story/diagrams.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 ### Reusable component
 
-[State diagram dependency graph](https://lanej.io/charmed/dependencies.html#component-diagram%2Fstate-diagram) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/diagram/state.go#L36)
+[State diagram dependency graph](https://lanej.io/charmed/dependencies.html#component-diagram%2Fstate-diagram) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/diagram/state.go#L36)
 
 Consumer usage uses
 
 - [State diagram](https://lanej.io/charmed/dependencies.html#component-diagram%2Fstate-diagram) · primary demonstration
 
-[Example source](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/docs/snippets/diagram_state_transitions.go#L8)
+[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/docs/snippets/diagram_state_transitions.go#L8)
 
 Interactive fixture uses
 
@@ -278,4 +278,4 @@ Interactive fixture uses
 - [Trace replay](https://lanej.io/charmed/dependencies.html#component-diagram%2Ftrace-replay) · trace inspection
 - [Radio group](https://lanej.io/charmed/dependencies.html#component-input%2Fradio-group) · history-window controls
 
-[Example source](https://github.com/lanej/charmed/blob/e0d1483b9ebdc7fd039fc2439864069f989392b5/story/diagrams.go#L12)
+[Example source](https://github.com/lanej/charmed/blob/7cfb076f852157f0752dbfb0f4f24b7c9efac18a/story/diagrams.go#L12)
