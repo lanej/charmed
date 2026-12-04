@@ -24,6 +24,20 @@ go run ./cmd/workbench run screen/services
 
 Run from the repository root with **Go 1.26.11+**. Use Ctrl+C to exit. You can pass fixture-specific options such as `--theme light`, `--legend`, or `--columns 40`; see the [component registry](https://github.com/lanej/charmed/blob/main/story/catalog.go) for available fixtures.
 
+## Capture syntax conformance
+
+Build the workbench from a committed checkout to bind native rendering to its source revision. `syntax-capture` reads UTF-8 source and emits JSON containing ANSI rows, input and bundled Sage token SHA-256 hashes, Chroma version, and the build's Git revision and dirty flag. The command takes no external theme or expected colors.
+
+```sh
+go build -buildvcs=true -o /tmp/charmed-workbench ./cmd/workbench
+/tmp/charmed-workbench syntax-capture --source example.toml \
+  --language toml --surface syntax --width 112
+/tmp/charmed-workbench syntax-capture --source example.toml \
+  --language toml --surface codeblock --width 112
+```
+
+The `syntax` surface calls `text.Syntax`; `codeblock` calls `text.CodeBlock` and the Markdown renderer, including its raised background and padding. JSON source rendering identifies Charmed's scanner separately from Chroma. Unknown languages, invalid UTF-8, missing build provenance and rows wider than the requested width fail with an error. Commit changes and rebuild before comparing captures against a clean checkout; dirty captures are useful during development but cannot identify later edits to the same working tree.
+
 ## Add a component
 
 Organize Go packages by capability. Atomic categories describe composition depth rather than package layers. Implement a wrapper where useful defaults, semantics or reusable composition justify one, then document the native API and any lifecycle operation that reapplies customization.

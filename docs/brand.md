@@ -37,7 +37,7 @@ Sage code uses regular weight and roman text so color carries the supported dist
 | Reading question | Source role and presentation |
 | --- | --- |
 | Where is the language structure? | Keywords use sage. Ordinary variables, operators, punctuation and generic special tokens stay neutral. |
-| Where are `return`, `throw` and `raise` sites? | Native Go, Lua, Python, Ruby and Rust exit keywords use copper. Other lexers retain keyword styling. |
+| Where are `return`, `throw` and `raise` sites? | Native Go, Lua, Python, Ruby and Rust exits and supported TypeScript statement contexts use copper. Ambiguous tokens retain keyword styling. |
 | Which names are callable or describe types? | Functions and native annotation names use cyan; proven types and builtin Rust lifetimes use periwinkle. |
 | Which values are literals? | Strings and Ruby symbols use lichen; numbers and false use lavender, true uses blue, and null uses dusty rose. |
 | Where does a string encode or interpolate content? | Native escapes and separate interpolation delimiters use amber; separately classified expressions keep their own roles. |
@@ -47,7 +47,9 @@ Native rendering tests can contradict this contract: a decorator, symbol, ordina
 
 Chroma shares Rust `NameAttribute` between named lifetimes and loop-label declarations, so both remain neutral; explicit `'static` and `'_` builtin tokens receive the lifetime color. Rust attribute regions use neutral `Special`, preserving separately tokenized strings. Whole interpolation spans remain strings, including Rust format fields, Python format-like literals and Ruby shorthand references. Only separate native delimiters receive interpolation amber. The guide's Go scanner colors whole string literals without inventing escape spans. Unknown languages remain plain source.
 
-Exit refinement is limited to the native Go, Lua, Python, Ruby and Rust source lexers. Chroma gives JavaScript and TypeScript exit statements the same keyword category as reserved property names; HTML can delegate those tokens without retaining their source language. Shell keywords also include ordinary command arguments. These and other unaudited lexers retain keyword green. Charmed uses the resolved native lexer identity for extension and filename selectors and does not infer statement meaning from spelling or surrounding punctuation.
+Go, Lua, Python, Ruby and Rust exit roles use native source categories. TypeScript additionally separates statement exits from adjacent property access, property assignments and method signatures using the native token stream; ambiguous bare fields, line breaks and generic methods retain keyword green. JavaScript, embedded HTML and shell keywords remain unrefined because their native categories combine statements with other contexts. Extension and filename selectors use the resolved native lexer identity.
+
+Data syntax distinguishes TOML keys and table headings, YAML string scalars, nulls, references and tags, and escapes inside quoted JSON, TOML, YAML and TypeScript values. Literal TOML and YAML strings retain their raw text. Native Python builtin types and calls receive type and callable roles; unclassified annotation identifiers retain normal text. Caller-supplied Chroma styles keep their native inheritance when they omit a refined role.
 
 ## Composition
 

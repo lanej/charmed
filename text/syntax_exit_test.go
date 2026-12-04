@@ -25,7 +25,7 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 				{"return value", "return", "dda783"},
 				{"raise ValueError", "raise", "dda783"},
 				{"return value", "value", "d7dfd9"},
-				{"raise ValueError", "ValueError", "d7dfd9"},
+				{"raise ValueError", "ValueError", "b7bde3"},
 				{"if value:", "if", "acc8b7"},
 				{"try:", "try", "acc8b7"},
 				{"except ValueError:", "except", "acc8b7"},
@@ -121,7 +121,7 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 				{"${attempt}", "}", "e8c88b"},
 				{"${attempt}ms", "ms", "b7cb91"},
 				{"return<T>", "return", "acc8b7"},
-				{"return value", "return", "acc8b7"},
+				{"return value", "return", "dda783"},
 			},
 		},
 		{

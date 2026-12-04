@@ -37,6 +37,7 @@ func command() *cobra.Command {
 	}
 	cli.HelpFormatter{}.Install(root)
 	root.AddCommand(manCommand())
+	root.AddCommand(syntaxCaptureCommand())
 	root.AddCommand(&cobra.Command{Use: "list", Short: "List registered Go stories", RunE: func(cmd *cobra.Command, args []string) error {
 		for _, d := range story.Definitions() {
 			fmt.Fprintf(cmd.OutOrStdout(), "%-26s %s\n", d.ID, d.Title)

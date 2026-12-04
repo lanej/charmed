@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	uv "github.com/charmbracelet/ultraviolet"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/lanej/charmed/text"
 	"github.com/lanej/charmed/theme"
@@ -30,8 +31,19 @@ func TestJSONSyntaxPreservesLexemesAndSemanticColors(t *testing.T) {
 		t.Fatal("duplicate object keys lost their independent lexical color")
 	}
 
-	if !strings.Contains(view, palette.Text().Foreground(palette.Syntax.String).Render(`"\u0061\"true\\"`)) || !strings.Contains(view, palette.Text().Foreground(palette.Lexical.BooleanTrue).Render("true")) {
-		t.Fatal("escaped string content was confused with a JSON keyword")
+	rows := uv.NewStyledString(view).Lines(ansi.GraphemeWidth)
+	for _, check := range []struct{ token, foreground string }{
+		{`\u0061`, "e8c88b"}, {`\"`, "e8c88b"}, {`\\`, "e8c88b"}, {"true", "b7cb91"},
+	} {
+		for _, cell := range markdownSpan(t, rows, `"literal": "\u0061\"true\\"`, check.token) {
+			if got := markdownRGB(cell.Style.Fg); got != check.foreground {
+				t.Errorf("string %q foreground %s, want %s", check.token, got, check.foreground)
+			}
+		}
+	}
+
+	if !strings.Contains(view, palette.Text().Foreground(palette.Lexical.BooleanTrue).Render("true")) {
+		t.Fatal("JSON boolean lost its semantic color")
 	}
 
 	for literal, role := range map[string]color.Color{"false": palette.Lexical.BooleanFalse, "null": palette.Lexical.Null} {
