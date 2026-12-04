@@ -37,3 +37,40 @@ func BenchmarkMarkdown(b *testing.B) {
 		})
 	}
 }
+
+func BenchmarkSyntaxTrivia(b *testing.B) {
+	for _, example := range []struct{ language, comment, before, after string }{
+		{"python", "# source context\n", "before = True\n", "after = False\n"},
+		{"typescript", "// source context\n", "const before = true;\n", "const after = false;\n"},
+		{"toml", "# source context\n", "before = true\n", "after = false\n"},
+	} {
+		for _, lines := range []int{1024, 8192} {
+			b.Run(fmt.Sprintf("%s/%d", example.language, lines), func(b *testing.B) {
+				source := example.before + strings.Repeat(example.comment, lines) + example.after
+				palette := theme.New(theme.Dark)
+
+				b.Run("syntax", func(b *testing.B) {
+					b.SetBytes(int64(len(source)))
+					b.ReportAllocs()
+
+					for b.Loop() {
+						documentFrame = text.Syntax(source, example.language, palette)
+					}
+				})
+				b.Run("codeblock", func(b *testing.B) {
+					b.SetBytes(int64(len(source)))
+					b.ReportAllocs()
+
+					for b.Loop() {
+						var err error
+
+						documentFrame, err = text.CodeBlock(source, example.language, 80, palette)
+						if err != nil {
+							b.Fatal(err)
+						}
+					}
+				})
+			})
+		}
+	}
+}
