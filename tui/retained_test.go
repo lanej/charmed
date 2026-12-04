@@ -35,6 +35,10 @@ func TestRetainedRevisionResizeAndRecovery(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	if _, err = s.InspectFrame(map[string]string{"main": "different inspection", "details": "evidence"}); err != nil {
+		t.Fatal(err)
+	}
+
 	second, err := s.RenderRetained(views)
 	if err != nil || first.Content != second.Content || calls != 2 {
 		t.Fatalf("cache miss: %d %v", calls, err)

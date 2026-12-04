@@ -1,7 +1,9 @@
 package tui_test
 
 import (
+	"errors"
 	"image"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -12,6 +14,78 @@ import (
 	"github.com/lanej/charmed/theme"
 	"github.com/lanej/charmed/tui"
 )
+
+func TestNativeInspectionPreservesBlockedAttemptAndCellEvidence(t *testing.T) {
+	s := screen(t, "label", "value")
+
+	root := &layout.Flex{Children: []layout.Slot{
+		{Node: &layout.Region{ID: "label"}, Track: layout.Fixed(3)},
+		{Node: &layout.Region{ID: "value"}, Track: layout.Grow(1)},
+	}}
+	if err := s.Arrange(root, layout.Size{Width: 12, Height: 1}); err != nil {
+		t.Fatal(err)
+	}
+
+	views := map[string]string{"label": "long", "value": "\x1b[1;38;2;241;140;150m界e\u0301\x1b[0m"}
+
+	captured, err := s.InspectFrame(views)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if captured.Render.Status != tui.InspectionBlocked || !captured.Render.Preview {
+		t.Fatalf("rejected native render must remain a diagnostic preview: %+v", captured.Render)
+	}
+
+	if len(captured.Diagnostics) != 1 || captured.Diagnostics[0].Exception != "" || captured.Diagnostics[0].Scope != "label" {
+		t.Fatalf("original unexcepted diagnostic was lost: %+v", captured.Diagnostics)
+	}
+
+	if captured.Regions[0].ContentSize.Width != 4 || captured.Regions[0].Width != 3 {
+		t.Fatalf("expected original width 4 into 3, got %+v", captured.Regions[0])
+	}
+
+	x, found := 0, false
+
+	for _, run := range captured.Rows[0] {
+		if run.Text == "界" {
+			if x != 3 || run.Width != 2 || run.Foreground != "#f18c96" || !slices.Contains(run.Attributes, "bold") {
+				t.Fatalf("native grapheme/style evidence changed at x=%d: %+v", x, run)
+			}
+
+			found = true
+		}
+
+		x += run.Width
+	}
+
+	if !found || x != 12 {
+		t.Fatalf("native rows lost graphemes or terminal width: found=%v columns=%d", found, x)
+	}
+
+	_, err = s.Render(views)
+
+	var rejected *layout.RuleError
+	if !errors.As(err, &rejected) || len(rejected.Diagnostics) != 1 || rejected.Diagnostics[0].Exception != "" {
+		t.Fatalf("inspection changed strict rendering policy: %v", err)
+	}
+
+	views["label"] = "ok"
+
+	accepted, err := s.InspectFrame(views)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	frame, err := s.Render(views)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if accepted.Render.Status != tui.InspectionAccepted || accepted.Render.Preview || accepted.Content != frame.Content {
+		t.Fatal("accepted inspection diverged from the native frame")
+	}
+}
 
 func responsive() layout.Node {
 	return &layout.Responsive{Name: "workspace", Variants: []layout.Variant{
@@ -61,6 +135,23 @@ func TestScreenCoverageResizeAndValidation(t *testing.T) {
 
 	if !strings.Contains(s.Inspect(), "Focused view selected") {
 		t.Fatal("hidden reason is not inspectable")
+	}
+
+	capture, captureErr := s.InspectFrame(map[string]string{"main": "\x1b[31mred\x1b[0m"})
+	if captureErr != nil {
+		t.Fatal(captureErr)
+	}
+
+	if len(capture.Registered) != 2 || len(capture.Hidden) != 1 || capture.Hidden[0].ID != "details" || capture.Hidden[0].Reason != "Focused view selected by terminal size." {
+		t.Fatalf("inspection lost declared coverage: %+v", capture)
+	}
+
+	if first := capture.Rows[0][0]; first.Foreground != "" || !slices.Contains(first.Unresolved, "foreground:ansi:1") {
+		t.Fatalf("terminal palette color became resolved RGB: %+v", first)
+	}
+
+	if len(capture.Diagnostics) != 1 || capture.Diagnostics[0].Exception == "" || capture.Render.Status != tui.InspectionAccepted {
+		t.Fatalf("accepted native exception lost its provenance: %+v", capture.Diagnostics)
 	}
 
 	if err := s.Arrange(&layout.Region{ID: "main"}, layout.Size{Width: 40, Height: 12}); err == nil {

@@ -121,40 +121,58 @@ func (s *Screen) Render(views map[string]string) (Frame, error) {
 }
 
 func (s *Screen) render(views map[string]string) (Frame, error) {
+	attempt, err := s.measureFrame(views, false)
+	if err != nil {
+		return Frame{}, err
+	}
+
+	if err := layout.Enforce(attempt.diagnostics); err != nil {
+		return Frame{}, err
+	}
+
+	return Frame{Content: s.compose(attempt.layers), Diagnostics: attempt.diagnostics}, nil
+}
+
+type frameAttempt struct {
+	regions     []InspectionRegion
+	diagnostics []layout.Diagnostic
+	layers      []*lipgloss.Layer
+}
+
+// measureFrame supplies the same measurements to strict rendering and inspection.
+func (s *Screen) measureFrame(views map[string]string, inspect bool) (frameAttempt, error) {
 	if !s.arranged {
-		return Frame{}, fmt.Errorf("screen has no successful arrangement")
+		return frameAttempt{}, fmt.Errorf("screen has no successful arrangement")
 	}
 
 	visible := s.plan.Regions()
 	if len(views) != len(visible) {
-		return Frame{}, fmt.Errorf("screen needs exactly %d visible region views; got %d", len(visible), len(views))
+		return frameAttempt{}, fmt.Errorf("screen needs exactly %d visible region views; got %d", len(visible), len(views))
 	}
 
-	frame := Frame{Diagnostics: s.plan.Diagnostics()}
-
-	var layers []*lipgloss.Layer
+	attempt := frameAttempt{diagnostics: s.plan.Diagnostics()}
 
 	for _, region := range visible {
 		content, exists := views[region.ID]
 		if !exists {
-			return Frame{}, fmt.Errorf("missing view for screen region %q", region.ID)
+			return frameAttempt{}, fmt.Errorf("missing view for screen region %q", region.ID)
 		}
 
 		allocation := layout.Size{Width: region.Bounds.Dx(), Height: region.Bounds.Dy()}
-		if lipgloss.Width(content) > allocation.Width || lipgloss.Height(content) > allocation.Height {
-			frame.Diagnostics = append(frame.Diagnostics, layout.Diagnostic{Rule: layout.ContentClipped, Scope: region.ID, Exception: region.ClippingException, Regions: []string{region.ID}, Message: fmt.Sprintf("%s rendered %dx%d into %dx%d cells", region.ID, lipgloss.Width(content), lipgloss.Height(content), allocation.Width, allocation.Height)})
+
+		measured := InspectionSize{Width: lipgloss.Width(content), Height: lipgloss.Height(content)}
+		if inspect {
+			attempt.regions = append(attempt.regions, InspectionRegion{ID: region.ID, X: region.Bounds.Min.X, Y: region.Bounds.Min.Y, Width: allocation.Width, Height: allocation.Height, ContentSize: measured})
 		}
 
-		layers = append(layers, lipgloss.NewLayer(layout.Fit(content, allocation)).X(region.Bounds.Min.X).Y(region.Bounds.Min.Y))
+		if measured.Width > allocation.Width || measured.Height > allocation.Height {
+			attempt.diagnostics = append(attempt.diagnostics, layout.Diagnostic{Rule: layout.ContentClipped, Scope: region.ID, Exception: region.ClippingException, Regions: []string{region.ID}, Message: fmt.Sprintf("%s rendered %dx%d into %dx%d cells", region.ID, measured.Width, measured.Height, allocation.Width, allocation.Height)})
+		}
+
+		attempt.layers = append(attempt.layers, lipgloss.NewLayer(layout.Fit(content, allocation)).X(region.Bounds.Min.X).Y(region.Bounds.Min.Y))
 	}
 
-	if err := layout.Enforce(frame.Diagnostics); err != nil {
-		return Frame{}, err
-	}
-
-	frame.Content = s.compose(layers)
-
-	return frame, nil
+	return attempt, nil
 }
 
 // RegionMap shows the same allocations used for rendering, including their gutters
