@@ -27,7 +27,12 @@ func sourceTokens(tokens []chroma.Token, style *chroma.Style, language string) [
 
 		switch language {
 		case "toml":
-			kind = toml.kind(original, neighbor(tokens, index, 1), kind)
+			next := ""
+			if tomlName(original) {
+				next = neighbor(tokens, index, 1)
+			}
+
+			kind = toml.kind(original, next, kind)
 		case "yaml":
 			kind = yamlKind(original, kind)
 		case "python", "typescript":
@@ -74,6 +79,8 @@ func supported(style *chroma.Style, kind chroma.TokenType) bool {
 	return style == nil || style.Has(kind)
 }
 
+// Look up neighbors only for tokens that use context. Calling this for trivia
+// would repeatedly scan the same comment or whitespace run.
 func neighbor(tokens []chroma.Token, index, direction int) string {
 	for i := index + direction; i >= 0 && i < len(tokens); i += direction {
 		if tokens[i].Type.InCategory(chroma.Comment) {
@@ -108,7 +115,6 @@ func nextOnLine(tokens []chroma.Token, index int) string {
 
 func codeKind(tokens []chroma.Token, index int, language string, kind chroma.TokenType, pythonDepth int) chroma.TokenType {
 	token := tokens[index]
-	previous, next := neighbor(tokens, index, -1), neighbor(tokens, index, 1)
 
 	if language == "python" && token.Type == chroma.NameBuiltin && pythonType(token.Value) {
 		return chroma.KeywordType
@@ -127,8 +133,10 @@ func codeKind(tokens []chroma.Token, index int, language string, kind chroma.Tok
 		}
 
 		if token.Type.InCategory(chroma.Keyword) && (token.Value == "return" || token.Value == "throw") {
+			previous, next := neighbor(tokens, index, -1), neighbor(tokens, index, 1)
+
 			switch {
-			case previous == "." || previous == "?." || next == ":" || next == "=" || propertyModifier(tokens, index):
+			case previous == "." || previous == "?." || previous == "#" || next == ":" || next == "=" || propertyModifier(tokens, index):
 				return chroma.NameProperty
 			case next == "<" || next == ";" || next == "}" || nextOnLine(tokens, index) == "" || methodSignature(tokens, index):
 				// Generic methods and bare class fields share native keyword tokens.
@@ -140,7 +148,7 @@ func codeKind(tokens []chroma.Token, index int, language string, kind chroma.Tok
 	}
 
 	if token.Type == chroma.Name || token.Type == chroma.NameOther {
-		if language == "python" && pythonCall(tokens, index, pythonDepth) || language == "typescript" && next == "(" {
+		if language == "python" && pythonCall(tokens, index, pythonDepth) || language == "typescript" && neighbor(tokens, index, 1) == "(" {
 			return chroma.NameFunction
 		}
 	}

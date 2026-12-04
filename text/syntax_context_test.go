@@ -78,7 +78,10 @@ func TestSyntaxSourceContexts(t *testing.T) {
 		},
 		{
 			"typescript",
-			"function decide(value: boolean) {\n  if (value) return delay(value);\n  throw new Error(\"return throw\");\n}\nfunction negate(value: boolean) { return !value; }\nfunction fail(value: boolean) { throw !value; }\nobject.return();\ngetObject().throw(error);\nconst payload = {return: 1, throw: true, enabled: true, disabled: false, timeout: null};\nconst methods = { return() {}, throw(error) {} };\nclass Iterator { return<T>(value: T) { return value; } }\nclass Fields { return; throw; }\nclass Typed { return!: boolean; throw?: boolean; }\nclass Bare {\n  return\n  method() {}\n}\nconst message = \"return throw\\n\";\n// return throw delay(value)\n",
+			"function decide(value: boolean) {\n  if (value) return delay(value);\n  throw new Error(\"return throw\");\n}\nfunction negate(value: boolean) { return !value; }\nfunction fail(value: boolean) { throw !value; }\nobject.return();\ngetObject().throw(error);\nconst payload = {return: 1, throw: true, enabled: true, disabled: false, timeout: null};\nconst methods = { return() {}, throw(error) {} };\nclass Iterator { return<T>(value: T) { return value; } }\nclass Fields { return; throw; }\nclass Typed { return!: boolean; throw?: boolean; }\nclass Bare {\n  return\n  method() {}\n}\nconst message = \"return throw\\n\";\n// return throw delay(value)\n" +
+				"class Private {\n  #return() {}\n  #throw() {}\n  use() {\n    this.#return();\n    this.#throw();\n  }\n  has(value: object) { return #return in value; }\n}\n" +
+				"const unicode = \"\\u{1F600} \\u{10ffff} \\u{00000041}\";\nconst singleUnicode = '\\u{41}';\n" +
+				"const escapedUnicode = \"\\\\u{1F600}\";\nconst invalidUnicode = \"\\u{} \\u{110000} \\u{1g} \\u{41\";\n",
 			[]struct{ anchor, token, foreground string }{
 				{"function decide", "decide", "8cc5cc"},
 				{"return delay", "return", "dda783"},
@@ -95,7 +98,7 @@ func TestSyntaxSourceContexts(t *testing.T) {
 				{"enabled: true", "true", "95b5d3"},
 				{"disabled: false", "false", "c4b2d9"},
 				{"timeout: null", "null", "d89dae"},
-				{"return() {}", "return", "acc8b7"},
+				{"const methods = { return() {}", "return", "acc8b7"},
 				{"throw(error) {}", "throw", "acc8b7"},
 				{"return<T>", "return", "acc8b7"},
 				{"return value", "return", "dda783"},
@@ -107,6 +110,22 @@ func TestSyntaxSourceContexts(t *testing.T) {
 				{`const message = "return throw\n"`, "return", "b7cb91"},
 				{`const message = "return throw\n"`, `\n`, "e8c88b"},
 				{"// return throw delay(value)", "delay", "9cab9f"},
+				{"#return() {}", "return", "8fb9a8"},
+				{"#throw() {}", "throw", "8fb9a8"},
+				{"this.#return()", "return", "8fb9a8"},
+				{"this.#throw()", "throw", "8fb9a8"},
+				{"return #return in value", "return", "dda783"},
+				{"#return in value", "return", "8fb9a8"},
+				{`unicode = "\u{1F600}`, `\u{1F600}`, "e8c88b"},
+				{`\u{10ffff}`, `\u{10ffff}`, "e8c88b"},
+				{`\u{00000041}`, `\u{00000041}`, "e8c88b"},
+				{`singleUnicode = '\u{41}'`, `\u{41}`, "e8c88b"},
+				{`escapedUnicode = "\\u{1F600}"`, `\\`, "e8c88b"},
+				{`escapedUnicode = "\\u{1F600}"`, `u{1F600}`, "b7cb91"},
+				{`\u{}`, `\u{}`, "b7cb91"},
+				{`\u{110000}`, `\u{110000}`, "b7cb91"},
+				{`\u{1g}`, `\u{1g}`, "b7cb91"},
+				{`\u{41"`, `\u{41`, "b7cb91"},
 			},
 		},
 	} {
@@ -147,6 +166,7 @@ func TestSyntaxContextRetainsPartialNativeStyles(t *testing.T) {
 	style, err := chroma.NewStyle("caller", chroma.StyleEntries{ //nolint:exhaustive // Partial caller styles retain native inheritance.
 		chroma.NameTag: "bold #abcdef", chroma.NameOther: "bold #abcdef",
 		chroma.LiteralString: "italic #fedcba", chroma.CommentPreproc: "bold #123456",
+		chroma.Keyword: "bold #654321",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -157,6 +177,8 @@ func TestSyntaxContextRetainsPartialNativeStyles(t *testing.T) {
 		{"yaml", `typed: !!str "hello"`, "!!str", "123456"},
 		{"toml", `[service]`, "service", "abcdef"},
 		{"toml", `name = "next\n"`, `\n`, "fedcba"},
+		{"typescript", `const value = "\u{1F600}";`, `\u{1F600}`, "fedcba"},
+		{"typescript", `this.#return();`, "return", "654321"},
 	} {
 		output, err := text.CodeBlock(example.source, example.language, 80, theme.New(theme.Dark), text.MarkdownOptions{Syntax: style})
 		if err != nil {

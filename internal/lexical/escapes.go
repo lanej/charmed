@@ -1,7 +1,9 @@
 package lexical
 
 import (
+	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/alecthomas/chroma/v2"
 )
@@ -65,6 +67,10 @@ func escapeLength(value, language string) int {
 
 	switch value[1] {
 	case 'u':
+		if language == "typescript" && len(value) > 2 && value[2] == '{' {
+			return codePointEscapeLength(value)
+		}
+
 		digits = 4
 	case 'U':
 		if language == "toml" || language == "yaml" {
@@ -87,4 +93,22 @@ func escapeLength(value, language string) int {
 	}
 
 	return digits + 2
+}
+
+func codePointEscapeLength(value string) int {
+	end := 3
+	for end < len(value) && strings.ContainsRune("0123456789abcdefABCDEF", rune(value[end])) {
+		end++
+	}
+
+	if end == 3 || end == len(value) || value[end] != '}' {
+		return 0
+	}
+
+	point, err := strconv.ParseUint(value[3:end], 16, 32)
+	if err != nil || point > utf8.MaxRune {
+		return 0
+	}
+
+	return end + 1
 }

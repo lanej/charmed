@@ -43,7 +43,7 @@ func (context *tomlContext) kind(token chroma.Token, next string, fallback chrom
 		}
 	}
 
-	name := token.Type == chroma.NameOther || token.Type == chroma.LiteralStringDouble || token.Type == chroma.LiteralStringSingle || token.Type == chroma.KeywordConstant || token.Type.InSubCategory(chroma.LiteralNumber)
+	name := tomlName(token)
 	if name && context.section {
 		return chroma.GenericHeading
 	}
@@ -53,6 +53,10 @@ func (context *tomlContext) kind(token chroma.Token, next string, fallback chrom
 	}
 
 	return fallback
+}
+
+func tomlName(token chroma.Token) bool {
+	return token.Type == chroma.NameOther || token.Type == chroma.LiteralStringDouble || token.Type == chroma.LiteralStringSingle || token.Type == chroma.KeywordConstant || token.Type.InSubCategory(chroma.LiteralNumber)
 }
 
 func yamlKind(token chroma.Token, fallback chroma.TokenType) chroma.TokenType {
