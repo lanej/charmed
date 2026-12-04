@@ -24,12 +24,15 @@ func jsonSyntax(source string, t theme.Theme) string {
 		}
 
 		color := t.Syntax.Number
+		quotedValue := false
 
 		switch source[span[0]] {
 		case '"':
 			color = t.Syntax.String
 			if strings.HasPrefix(strings.TrimLeft(source[span[1]:], " \t\r\n"), ":") {
 				color = t.Syntax.Name
+			} else {
+				quotedValue = true
 			}
 		case 't', 'f', 'n':
 			color = t.Syntax.Keyword
@@ -43,7 +46,23 @@ func jsonSyntax(source string, t theme.Theme) string {
 			palette.Foreground = color
 		}
 
-		parts = append(parts, sourceText(source[span[0]:span[1]], palette))
+		value := source[span[0]:span[1]]
+		if quotedValue {
+			for _, token := range lexical.Escapes(chroma.Token{Type: chroma.LiteralStringDouble, Value: value}, "json") {
+				segment := palette
+
+				if token.Type == chroma.LiteralStringEscape {
+					if escape := lexical.Color(token.Type, t); escape != nil {
+						segment.Foreground = escape
+					}
+				}
+
+				parts = append(parts, sourceText(token.Value, segment))
+			}
+		} else {
+			parts = append(parts, sourceText(value, palette))
+		}
+
 		position = span[1]
 	}
 

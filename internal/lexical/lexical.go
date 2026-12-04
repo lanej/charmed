@@ -27,6 +27,8 @@ const (
 	shellVariableReference
 	rustLifetime
 	rustLifetimeOrLabel
+	dataReference
+	dataKey
 	shellInterpolation  chroma.TokenType = 3190
 	coarseInterpolation chroma.TokenType = 3191
 	goOperator          chroma.TokenType = 5090
@@ -119,6 +121,19 @@ func GoType(name string) bool {
 // Iterator preserves original types for a caller-supplied Chroma style that
 // omits finer roles. A nil style refines every supported token category.
 func Iterator(tokens chroma.Iterator, style *chroma.Style, language string) chroma.Iterator {
+	switch strings.ToLower(language) {
+	case "json", "toml", "yaml", "python", "typescript":
+		var refined chroma.Iterator
+
+		return func() chroma.Token {
+			if refined == nil {
+				refined = chroma.Literator(sourceTokens(tokens.Tokens(), style, strings.ToLower(language))...)
+			}
+
+			return refined()
+		}
+	}
+
 	return func() chroma.Token {
 		token := tokens()
 		if kind := Kind(token, language); kind != token.Type && (style == nil || style.Has(kind)) {
@@ -153,7 +168,7 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 	switch kind { //nolint:exhaustive // Unlisted Chroma kinds inherit the existing lexical category.
 	case chroma.NameFunction, chroma.NameFunctionMagic, goBuiltinFunction:
 		return t.Lexical.Function
-	case chroma.KeywordType, chroma.NameClass, goBuiltinType:
+	case chroma.KeywordType, chroma.NameClass, chroma.NameException, goBuiltinType:
 		return t.Lexical.Type
 	case chroma.Operator, chroma.OperatorWord, chroma.NameOperator, goOperator:
 		return t.Lexical.Operator
@@ -167,9 +182,11 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 		return t.Lexical.Exit
 	case chroma.NameConstant, chroma.KeywordConstant:
 		return t.Lexical.Constant
+	case dataKey:
+		return t.Syntax.Name
 	case chroma.Name, chroma.NameOther, chroma.NameVariable, rustLifetimeOrLabel:
 		return t.Lexical.Variable
-	case shellVariableReference:
+	case shellVariableReference, dataReference:
 		return inheritedColor(t.Lexical.VariableReference, t.Lexical.Variable)
 	case shellInterpolation:
 		return inheritedColor(t.Lexical.VariableReference, inheritedColor(t.Lexical.Interpolation, t.Lexical.Special))
@@ -196,7 +213,7 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 
 // Entries adds only configured roles, preserving a partial theme's inherited styles.
 func Entries(entries chroma.StyleEntries, t theme.Theme) {
-	for _, kinds := range [][]chroma.TokenType{chroma.TokenTypeValues(), {True, False, Null, goBuiltinType, goBuiltinFunction, goOperator, shellVariableReference, shellInterpolation, rustLifetime, rustLifetimeOrLabel, rustAttribute}} {
+	for _, kinds := range [][]chroma.TokenType{chroma.TokenTypeValues(), {True, False, Null, goBuiltinType, goBuiltinFunction, goOperator, shellVariableReference, shellInterpolation, rustLifetime, rustLifetimeOrLabel, rustAttribute, dataReference, dataKey}} {
 		for _, kind := range kinds {
 			if c := Color(kind, t); c != nil {
 				entries[kind] = hex(c)
