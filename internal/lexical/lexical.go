@@ -29,10 +29,11 @@ const (
 	rustLifetimeOrLabel
 	dataReference
 	dataKey
-	shellInterpolation  chroma.TokenType = 3190
-	coarseInterpolation chroma.TokenType = 3191
-	goOperator          chroma.TokenType = 5090
-	rustAttribute       chroma.TokenType = 6190
+	shellCommandBoundary chroma.TokenType = 3192
+	shellInterpolation   chroma.TokenType = 3190
+	coarseInterpolation  chroma.TokenType = 3191
+	goOperator           chroma.TokenType = 5090
+	rustAttribute        chroma.TokenType = 6190
 )
 
 // Kind refines native tokens where their meaning depends on the source language.
@@ -122,7 +123,7 @@ func GoType(name string) bool {
 // omits finer roles. A nil style refines every supported token category.
 func Iterator(tokens chroma.Iterator, style *chroma.Style, language string) chroma.Iterator {
 	switch strings.ToLower(language) {
-	case "json", "toml", "yaml", "python", "typescript":
+	case "json", "toml", "yaml", "python", "typescript", "bash", "zsh":
 		var refined chroma.Iterator
 
 		return func() chroma.Token {
@@ -194,7 +195,7 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 		return t.Lexical.Receiver
 	case chroma.LiteralStringEscape:
 		return inheritedColor(t.Lexical.Escape, t.Lexical.Special)
-	case chroma.LiteralStringInterpol:
+	case chroma.LiteralStringInterpol, shellCommandBoundary:
 		return inheritedColor(t.Lexical.Interpolation, t.Lexical.Special)
 	case chroma.NameDecorator:
 		return inheritedColor(t.Lexical.Annotation, t.Lexical.Special)
@@ -213,7 +214,7 @@ func Color(kind chroma.TokenType, t theme.Theme) color.Color {
 
 // Entries adds only configured roles, preserving a partial theme's inherited styles.
 func Entries(entries chroma.StyleEntries, t theme.Theme) {
-	for _, kinds := range [][]chroma.TokenType{chroma.TokenTypeValues(), {True, False, Null, goBuiltinType, goBuiltinFunction, goOperator, shellVariableReference, shellInterpolation, rustLifetime, rustLifetimeOrLabel, rustAttribute, dataReference, dataKey}} {
+	for _, kinds := range [][]chroma.TokenType{chroma.TokenTypeValues(), {True, False, Null, goBuiltinType, goBuiltinFunction, goOperator, shellVariableReference, shellInterpolation, shellCommandBoundary, rustLifetime, rustLifetimeOrLabel, rustAttribute, dataReference, dataKey}} {
 		for _, kind := range kinds {
 			if c := Color(kind, t); c != nil {
 				entries[kind] = hex(c)

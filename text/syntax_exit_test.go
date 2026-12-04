@@ -97,15 +97,43 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 		},
 		{
 			"bash",
-			"check() {\n  return 1\n}\necho return\necho $HOME ${USER}\necho --return\n",
+			"check() {\n  return 1\n}\necho return\necho $HOME ${USER}\necho --return\nprintf café; check check\nvalue=$(echo $(echo inner))\nprintf '$(return)'\n# return 2\n",
 			[]struct{ anchor, token, foreground string }{
-				{"return 1", "return", "acc8b7"},
+				{"return 1", "return", "dda783"},
 				{"echo return", "return", "acc8b7"},
 				{"echo $HOME", "$HOME", "8fb9a8"},
 				{"${USER}", "${", "8fb9a8"},
 				{"${USER}", "USER", "8fb9a8"},
 				{"${USER}", "}", "8fb9a8"},
 				{"--return", "--return", "d7dfd9"},
+				{"check() {", "check", "8cc5cc"},
+				{"café; check", "check", "8cc5cc"},
+				{"check check", " check", "d7dfd9"},
+				{"value=$(echo", "$(", "e8c88b"},
+				{"echo $(echo", "$(", "e8c88b"},
+				{"inner))", "))", "e8c88b"},
+				{"'$(return)'", "$(return)", "b7cb91"},
+				{"# return 2", "return", "9cab9f"},
+			},
+		},
+		{
+			"sample.zsh",
+			"function named-helper second-helper { return 0; }\nmessage=${(q)value}\nprint -r -- '${(q)value}'\nnamed-helper \"$message\"\n",
+			[]struct{ anchor, token, foreground string }{
+				{"function named-helper", "named-helper", "8cc5cc"},
+				{"second-helper {", "second-helper", "8cc5cc"},
+				{"return 0", "return", "dda783"},
+				{"message=${(q)value}", "value", "8fb9a8"},
+				{"message=${(q)value}", "(q)", "d7dfd9"},
+				{"'${(q)value}'", "value", "b7cb91"},
+				{"named-helper \"$message\"", "named-helper", "8cc5cc"},
+			},
+		},
+		{
+			"bash",
+			"if broken; then\n  return 1\n",
+			[]struct{ anchor, token, foreground string }{
+				{"return 1", "return", "acc8b7"},
 			},
 		},
 		{
@@ -282,6 +310,31 @@ func TestSyntaxExitRespectsThemeAndNativeOverrides(t *testing.T) {
 	for _, cell := range markdownSpan(t, rows, "{value}", "{value}") {
 		if markdownRGB(cell.Style.Fg) != "abcdef" || cell.Style.Attrs&uv.AttrBold == 0 {
 			t.Errorf("caller native interpolation style lost: %+v", cell.Style)
+		}
+	}
+}
+
+func TestShellSourceContextRetainsCallerStyle(t *testing.T) {
+	style, err := chroma.NewStyle("caller", chroma.StyleEntries{ //nolint:exhaustive // The caller supplies only the native roles they use.
+		chroma.Keyword: "bold #abcdef", chroma.LiteralStringInterpol: "#fedcba",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	const source = "value=$(echo hi); return 0"
+
+	block, err := text.CodeBlock(source, "bash", 80, theme.New(theme.Dark), text.MarkdownOptions{Syntax: style})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	rows := uv.NewStyledString(block).Lines(ansi.GraphemeWidth)
+	for _, anchor := range []string{"$(", ")", "return"} {
+		for _, cell := range markdownSpan(t, rows, source, anchor) {
+			if markdownRGB(cell.Style.Fg) != "abcdef" || cell.Style.Attrs&uv.AttrBold == 0 {
+				t.Errorf("native keyword style lost at %q: %+v", anchor, cell.Style)
+			}
 		}
 	}
 }
