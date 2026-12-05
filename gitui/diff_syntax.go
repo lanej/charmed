@@ -54,7 +54,7 @@ func diffLanguage(path, override string) string {
 	}
 
 	if lexer := lexers.Match(path); lexer != nil {
-		return lexer.Config().Name
+		return lexical.SourceLanguage(path, lexer.Config().Name)
 	}
 
 	return "text"
@@ -88,7 +88,7 @@ func hunkSyntax(hunk Hunk, language string, old bool) []syntaxLine {
 			return nil, err
 		}
 
-		return lexical.Iterator(iterator, nil, lexer.Config().Name), nil
+		return lexical.Iterator(iterator, nil, lexical.SourceLanguage(language, lexer.Config().Name)), nil
 	})
 	if !ok {
 		return lines

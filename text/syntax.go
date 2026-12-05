@@ -81,7 +81,7 @@ func Syntax(source, language string, t theme.Theme) string {
 	}
 
 	var output bytes.Buffer
-	if err := formatters.TTY16m.Format(&output, style, lexical.Iterator(iterator, style, lexer.Config().Name)); err != nil {
+	if err := formatters.TTY16m.Format(&output, style, lexical.Iterator(iterator, style, lexical.SourceLanguage(language, lexer.Config().Name))); err != nil {
 		return sourceText(source, t)
 	}
 

@@ -388,7 +388,7 @@ func highlightMarkdownSource(document ast.Node, source []byte, syntax *chroma.St
 			}
 
 			var highlighted bytes.Buffer
-			if err = formatters.TTY16m.Format(&highlighted, syntax, lexical.Iterator(tokens, syntax, lexer.Config().Name)); err != nil {
+			if err = formatters.TTY16m.Format(&highlighted, syntax, lexical.Iterator(tokens, syntax, lexical.SourceLanguage(language, lexer.Config().Name))); err != nil {
 				return ast.WalkStop, err
 			}
 

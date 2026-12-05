@@ -7,6 +7,10 @@ import (
 )
 
 func sourceTokens(tokens []chroma.Token, style *chroma.Style, language string) []chroma.Token {
+	if language == "bash" || language == "zsh" {
+		return shellTokens(tokens, style, language)
+	}
+
 	tokens = punctuationTokens(tokens)
 	output := make([]chroma.Token, 0, len(tokens))
 	toml := tomlContext{lineStart: true}
