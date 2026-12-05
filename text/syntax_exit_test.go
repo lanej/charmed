@@ -13,6 +13,28 @@ import (
 )
 
 func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
+	const heredoc = `cat <<'LITERAL'
+literal: $delay and ${delay} only
+LITERAL
+cat <<EXPANDED
+expanded: $delay and ${delay} milliseconds
+default: ${delay:-fallback}
+escaped: \$delay milliseconds
+EXPANDED
+`
+
+	heredocChecks := []struct{ anchor, token, foreground string }{
+		{"literal: $delay and ${delay}", "$delay and ${delay}", "b7cb91"},
+		{"expanded: $delay and", "$delay", "8fb9a8"},
+		{"and ${delay} milliseconds", "milliseconds", "b7cb91"},
+		{"expanded: $delay and ${", "${", "b7cb91"},
+		{"expanded: $delay and ${delay}", "}", "b7cb91"},
+		{"${delay} milliseconds", "delay", "8fb9a8"},
+		{"default: ${delay:-fallback}", "delay", "8fb9a8"},
+		{"default: ${delay:-fallback}", ":-fallback}", "b7cb91"},
+		{`escaped: \$delay`, "$delay", "b7cb91"},
+	}
+
 	for _, example := range []struct {
 		language, source string
 		checks           []struct{ anchor, token, foreground string }
@@ -95,6 +117,8 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 				{"return value", "return", "dda783"},
 			},
 		},
+		{"bash", heredoc, heredocChecks},
+		{"zsh", heredoc, heredocChecks},
 		{
 			"bash",
 			"check() {\n  return 1\n}\necho return\necho $HOME ${USER}\necho --return\nprintf café; check check\nvalue=$(echo $(echo inner))\nprintf '$(return)'\n# return 2\n",
@@ -118,7 +142,7 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 		},
 		{
 			"sample.zsh",
-			"function named-helper second-helper { return 0; }\nmessage=${(q)value}\nprint -r -- '${(q)value}'\nnamed-helper \"$message\"\n",
+			"function named-helper second-helper { return 0; }\nmessage=${(q)value}\nprint -r -- '${(q)value}'\nnamed-helper \"$message\"\ncat <<END\nflagged: ${(q)value}\nEND\n",
 			[]struct{ anchor, token, foreground string }{
 				{"function named-helper", "named-helper", "8cc5cc"},
 				{"second-helper {", "second-helper", "8cc5cc"},
@@ -127,6 +151,8 @@ func TestSageSyntaxUsesSemanticRoles(t *testing.T) {
 				{"message=${(q)value}", "(q)", "d7dfd9"},
 				{"'${(q)value}'", "value", "b7cb91"},
 				{"named-helper \"$message\"", "named-helper", "8cc5cc"},
+				{"flagged: ${(q)value}", "value", "8fb9a8"},
+				{"flagged: ${(q)value}", "(q)", "b7cb91"},
 			},
 		},
 		{
