@@ -132,6 +132,10 @@ func shellSpans(file *syntax.File, size int) []shellSpan {
 				left, right := int(node.Left.Offset()), int(node.Right.Offset())
 				spans = append(spans, shellSpan{left, left + 2, shellCommandBoundary}, shellSpan{right, right + 1, shellCommandBoundary})
 			}
+		case *syntax.Redirect:
+			if node.Hdoc != nil {
+				spans = appendHeredocReferences(spans, node.Hdoc)
+			}
 		case *syntax.ParamExp:
 			if node.Flags != nil {
 				addName(node.Param, shellVariableReference)
@@ -142,6 +146,26 @@ func shellSpans(file *syntax.File, size int) []shellSpan {
 	})
 
 	return orderedShellSpans(spans, size)
+}
+
+// Quoted delimiters and escaped dollars produce literal parts. Refine only
+// direct parameter names; the existing shell walk owns nested commands and Zsh flags.
+func appendHeredocReferences(spans []shellSpan, body *syntax.Word) []shellSpan {
+	for _, part := range body.Parts {
+		param, ok := part.(*syntax.ParamExp)
+		if !ok || param.Flags != nil || param.Param == nil || !syntax.ValidName(param.Param.Value) {
+			continue
+		}
+
+		start := int(param.Param.Pos().Offset())
+		if param.Short && int(param.Dollar.Offset())+1 == start {
+			start-- // Include the dollar only for a contiguous $name.
+		}
+
+		spans = append(spans, shellSpan{start, int(param.Param.End().Offset()), shellVariableReference})
+	}
+
+	return spans
 }
 
 // A command substitution's closing delimiter follows its nested commands. An
