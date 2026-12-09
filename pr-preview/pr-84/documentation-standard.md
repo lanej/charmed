@@ -1,6 +1,6 @@
 # Documentation as a designed interface
 
-Every page should help someone decide what to use and produce a useful result. The versioned [standard configuration](https://github.com/lanej/charmed/blob/c8422bc6e03ee42c3921448444df487b9a49a477/docs/standards.json) defines bounded variation for each page type; the shared component template supplies a consistent reading order.
+Every page should help someone decide what to use and produce a useful result. The versioned [standard configuration](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/standards.json) defines bounded variation for each page type; the shared component template supplies a consistent reading order.
 
 Document current APIs, behavior and usage directly. Keep migration narratives, implementation history, PR chronology, rollout plans and before/after audit reports outside the website; current compatibility contracts and reproducible measurement instructions belong alongside the APIs they explain.
 

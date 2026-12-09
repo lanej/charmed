@@ -526,6 +526,6 @@ SetSource copies the bytes and reports parsing failures without retaining stale 
 go run ./examples/catalog collection/json-viewer
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/c8422bc6e03ee42c3921448444df487b9a49a477/docs/snippets/collection_json_viewer.go) · [Implementation](https://github.com/lanej/charmed/blob/c8422bc6e03ee42c3921448444df487b9a49a477/story/json.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/collection_json_viewer.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/story/json.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [collection/viewport](https://lanej.io/charmed/atoms-collection.html#collection/viewport) [text/disclosure](https://lanej.io/charmed/atoms-text.html#text/disclosure) [text/syntax](https://lanej.io/charmed/atoms-text.html#text/syntax)

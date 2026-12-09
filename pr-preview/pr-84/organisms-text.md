@@ -170,6 +170,6 @@ Render trusted application content with the shared theme, then place long output
 go run ./examples/catalog text/markdown
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/c8422bc6e03ee42c3921448444df487b9a49a477/docs/snippets/text_markdown.go) · [Implementation](https://github.com/lanej/charmed/blob/c8422bc6e03ee42c3921448444df487b9a49a477/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/text_markdown.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [collection/viewport](https://lanej.io/charmed/atoms-collection.html#collection/viewport)
