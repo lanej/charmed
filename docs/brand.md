@@ -39,7 +39,7 @@ Sage code uses regular weight and roman text so color carries the supported dist
 | Where is the language structure? | Keywords use sage. Ordinary variables, operators, punctuation and generic special tokens stay neutral. |
 | Where are `return`, `throw` and `raise` sites? | Native Go, Lua, Python, Ruby and Rust exits and supported TypeScript statement contexts use copper. Ambiguous tokens retain keyword styling. |
 | Which names are callable or describe types? | Functions and native annotation names use cyan; proven types and builtin Rust lifetimes use periwinkle. |
-| Which values are literals? | Strings and Ruby symbols use lichen; numbers and false use lavender, true uses blue, and null uses neutral gray-green. |
+| Which values are literals? | Strings and Ruby symbols use lichen; numbers use distinct ochre (#DDB448), false uses lavender, true uses blue, and null uses neutral gray-green. |
 | Where does a string encode or interpolate content? | Native escapes and separate interpolation delimiters use amber; separately classified expressions keep their own roles. |
 | Where does a command expand a variable? | Shell variable names and `${…}` boundaries use the teal reference role. |
 
