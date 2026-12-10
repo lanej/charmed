@@ -36,6 +36,18 @@ func snapshot(root *runtime.Root) (tea.View, error) {
 
 `PresentNow` does not execute returned application commands. Process those commands and their result messages through the live event loop when their effects are needed before capture. `Render()` is a synchronous convenience; prefer `PresentNow` when snapshot failures must be returned explicitly.
 
+## Inspect native regions
+
+`tui.Screen.InspectFrame(views)` exports the same native allocations, measured content sizes and cell composition used by strict `Render`. Its `charmed-inspection/v1` JSON includes every registered region, visible bounds, explicit omissions and original diagnostic exception reasons. Coordinates are zero-based, half-open terminal cells; grapheme widths come from the native renderer. Opaque RGB, text attributes and inert hyperlink evidence are retained. Default and indexed palette colors remain explicitly unresolved without terminal context.
+
+A rejected render returns a blocked inspection with a diagnostic preview. It does not add an exception, authorize rendering or change the screen's retained region cache. Invalid arrangement or missing region views still return an error without a capture. Applications supply their actual view strings and independent state/profile metadata on the owning serialized update thread.
+
+The instrumented Git browser uses its normal composition for both presentation and inspection. This command exports a fresh deterministic Unicode truecolor scene without running initialization commands; unsupported stories or profile conversions return an error:
+
+```sh
+go run ./cmd/workbench capture git/browser --inspect --columns 80 --rows 24
+```
+
 ## Invalidate direct native edits
 
 Charmed's own data and interaction methods maintain their presentation dependencies. After directly changing exposed styles or theme fields, invalidate the affected cached component and request a runtime frame from the same serialized application update.
