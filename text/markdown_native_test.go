@@ -56,7 +56,7 @@ func TestSageMarkdownNative(t *testing.T) {
 				{"local retries = 3", "local", "acc8b7", "17231e", false, false, false},
 				{"return retries", "return", "dda783", "17231e", false, false, false},
 				{"local retries = 3", "retries", "d7dfd9", "17231e", false, false, false},
-				{"local retries = 3", "3", "ddb448", "17231e", false, false, false},
+				{"local retries = 3", "3", "52b096", "17231e", false, false, false},
 			} {
 				for _, cell := range markdownSpan(t, rows, want.anchor, want.token) {
 					style := cell.Style
