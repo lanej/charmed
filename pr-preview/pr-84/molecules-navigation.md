@@ -98,6 +98,6 @@ Route arrow keys only to the focused tab bar and return the command from Update 
 go run ./examples/catalog navigation/tabs
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/navigation_tabs.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/story/chrome.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/navigation_tabs.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/story/chrome.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout)

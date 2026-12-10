@@ -155,11 +155,11 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/status-cell
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_status_cell.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/feedback/status_cell.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_status_cell.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/feedback/status_cell.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 ### Reusable component
 
-[Status cell dependency graph](https://lanej.io/charmed/dependencies.html#component-feedback%2Fstatus-cell) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/feedback/status_cell.go#L11)
+[Status cell dependency graph](https://lanej.io/charmed/dependencies.html#component-feedback%2Fstatus-cell) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/feedback/status_cell.go#L11)
 
 - [Status](https://lanej.io/charmed/dependencies.html#component-feedback%2Fstatus) · composes · health presentation
 
@@ -167,7 +167,7 @@ Consumer usage uses
 
 - [Status cell](https://lanej.io/charmed/dependencies.html#component-feedback%2Fstatus-cell) · primary demonstration
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_status_cell.go#L9)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_status_cell.go#L9)
 
 [Molecules](https://lanej.io/charmed/molecules.html) / Feedback
 
@@ -269,7 +269,7 @@ Keep the native control state in the owning application model and route keyboard
 go run ./examples/catalog feedback/paginator
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_paginator.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/story/molecules.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_paginator.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/story/molecules.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -353,7 +353,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/help
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_help.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/story/molecules.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_help.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/story/molecules.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -489,7 +489,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/attention
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_attention.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/feedback/attention.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_attention.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/feedback/attention.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [feedback/status](https://lanej.io/charmed/atoms-feedback.html#feedback/status)
 
@@ -572,7 +572,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/percent
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_percent.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/feedback/percent.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_percent.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/feedback/percent.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [feedback/progress](https://lanej.io/charmed/atoms-feedback.html#feedback/progress)
 
@@ -685,7 +685,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/evidence-summary
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_evidence_summary.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/feedback/evidence.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_evidence_summary.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/feedback/evidence.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [feedback/evidence](https://lanej.io/charmed/atoms-feedback.html#feedback/evidence)
 
@@ -802,6 +802,6 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog feedback/evidence-footer
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/docs/snippets/feedback_evidence_footer.go) · [Implementation](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/feedback/evidence.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/docs/snippets/feedback_evidence_footer.go) · [Implementation](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/feedback/evidence.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [feedback/evidence](https://lanej.io/charmed/atoms-feedback.html#feedback/evidence) [text/value-state](https://lanej.io/charmed/atoms-text.html#text/value-state) [text/omission](https://lanej.io/charmed/atoms-text.html#text/omission)

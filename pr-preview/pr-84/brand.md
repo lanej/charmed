@@ -56,7 +56,7 @@ The primary lockup pairs the terminal talisman with the lowercase **charmed** wo
 
 Charmed uses [**Sage Midnight**](https://lanej.io/sage-midnight/) for its native dark theme and this guide. The talisman takes the sage accent, keyboard focus uses lavender, and selected items use a deeper green surface. The swatches show the values used in the terminal.
 
-Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/5f3a6ac564473ac6ee2c14351ff98c5e6d21a0c7/theme/theme.go) for the same palette in a native widget. The guide takes its syntax colors from `Theme.Syntax` and `Theme.Lexical`, tab colors from `Theme.Tabs` and chart colors from `Theme.Series`. Markdown uses independent `Theme.Markup` roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.
+Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/670e1ce87131e5a88243da16308340aba0273c07/theme/theme.go) for the same palette in a native widget. The guide takes its syntax colors from `Theme.Syntax` and `Theme.Lexical`, tab colors from `Theme.Tabs` and chart colors from `Theme.Series`. Markdown uses independent `Theme.Markup` roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.
 
 ## [Typography and code](https://lanej.io/charmed/brand.html#typography-and-code)
 
@@ -64,14 +64,14 @@ Use system sans-serif for documentation and labels. Use bundled JuliaMono for te
 
 Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared [Sage source](https://github.com/lanej/dotfiles/tree/master/design-system) owns the roles, and Charmed binds them to native lexer evidence.
 
-| Reading question                                   | Source role and presentation                                                                                                                      |
-|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| Where is the language structure?                   | Keywords use sage. Ordinary variables, operators, punctuation and generic special tokens stay neutral.                                            |
-| Where are `return`, `throw` and `raise` sites?     | Native Go, Lua, Python, Ruby and Rust exits and supported TypeScript statement contexts use copper. Ambiguous tokens retain keyword styling.      |
-| Which names are callable or describe types?        | Functions and native annotation names use cyan; proven types and builtin Rust lifetimes use periwinkle.                                           |
-| Which values are literals?                         | Strings and Ruby symbols use lichen; numbers use distinct ochre (#DDB448), false uses lavender, true uses blue, and null uses neutral gray-green. |
-| Where does a string encode or interpolate content? | Native escapes and separate interpolation delimiters use amber; separately classified expressions keep their own roles.                           |
-| Where does a command expand a variable?            | Shell variable names and `${…}` boundaries use the teal reference role.                                                                           |
+| Reading question                                   | Source role and presentation                                                                                                                                              |
+|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Where is the language structure?                   | Keywords use sage. Ordinary variables, operators, punctuation and generic special tokens stay neutral.                                                                    |
+| Where are `return`, `throw` and `raise` sites?     | Native Go, Lua, Python, Ruby and Rust exits and supported TypeScript statement contexts use copper. Ambiguous tokens retain keyword styling.                              |
+| Which names are callable or describe types?        | Functions and native annotation names use cyan; proven types and builtin Rust lifetimes use periwinkle.                                                                   |
+| Which values are literals?                         | Strings and Ruby symbols use lichen; numbers use cool teal (#52B096), distinct from warning amber, false uses lavender, true uses blue, and null uses neutral gray-green. |
+| Where does a string encode or interpolate content? | Native escapes and separate interpolation delimiters use amber; separately classified expressions keep their own roles.                                                   |
+| Where does a command expand a variable?            | Shell variable names and `${…}` boundaries use the teal reference role.                                                                                                   |
 
 Native rendering tests can contradict this contract: a decorator, symbol, ordinary keyword, comment or ambiguous lifetime colored amber is a failure, as is a bold Sage keyword or italic Sage comment. Source bytes and caller-supplied Chroma styles must survive. These checks establish the mappings for the exercised lexers; improved reading speed remains a hypothesis requiring comparison on representative code tasks.
 
