@@ -10,7 +10,7 @@ import tomllib
 import urllib.request
 
 
-REVISION = "c04ab64d34ea4f3f8315c76d6a6308243ea5703f"
+REVISION = "9d9e585a7d76a21e802763c2328dc7e2fd2f2efe"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 FIXTURE = ROOT / "text/testdata/native-markdown.md"
