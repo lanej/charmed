@@ -39,7 +39,7 @@ func TestSyntaxSourceContexts(t *testing.T) {
 			"name: studio\nabsent: ~\nquoted: \"~\"\n\"return\": true\n'it''s': true\ndefaults: &defaults\n  ready: true\ncopy: *defaults\ntyped: !!str \"hello\"\npath: \"a\\nnext\"\nraw: 'a\\nnext'\nnote: |\n  ordinary text\nafter: false\n# &defaults !!str \\\\n\n",
 			[]struct{ anchor, token, foreground string }{
 				{"name: studio", "studio", "b7cb91"},
-				{"absent: ~", "~", "d89dae"},
+				{"absent: ~", "~", "b2bdb5"},
 				{`quoted: "~"`, "~", "b7cb91"},
 				{"\"return\":", "return", "8fb9a8"},
 				{"'it''s':", "it''s", "8fb9a8"},
@@ -97,7 +97,7 @@ func TestSyntaxSourceContexts(t *testing.T) {
 				{"throw: true", "throw", "8fb9a8"},
 				{"enabled: true", "true", "95b5d3"},
 				{"disabled: false", "false", "c4b2d9"},
-				{"timeout: null", "null", "d89dae"},
+				{"timeout: null", "null", "b2bdb5"},
 				{"const methods = { return() {}", "return", "acc8b7"},
 				{"throw(error) {}", "throw", "acc8b7"},
 				{"return<T>", "return", "acc8b7"},
