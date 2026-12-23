@@ -6,7 +6,7 @@ For a complete monitoring screen, start with the [operational dashboard](templat
 
 ## Install
 
-Use Go 1.26.11 or newer. Create a module for your application, then add Charmed as a dependency. Bubble Tea owns the terminal session and delivers messages to your model.
+Use Go 1.26.12 or newer. Create a module for your application, then add Charmed as a dependency. Bubble Tea owns the terminal session and delivers messages to your model.
 
 ```sh
 mkdir environment-app
