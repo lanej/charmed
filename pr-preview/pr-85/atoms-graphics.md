@@ -192,6 +192,6 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog chart/picture
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/docs/snippets/chart_picture.go) · [Implementation](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/story/atoms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/docs/snippets/chart_picture.go) · [Implementation](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/atoms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
