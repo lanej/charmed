@@ -10,7 +10,7 @@ import urllib.request
 
 
 REPOSITORY = "lanej/sage-midnight"
-RELEASE = "v0.1.0"
+RELEASE = "v0.2.0"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 FIXTURE = ROOT / "text/testdata/native-markdown.md"
