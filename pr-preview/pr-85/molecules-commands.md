@@ -662,7 +662,7 @@ Return Open's focus command, then route keyboard and paste messages exclusively 
 go run ./examples/catalog collection/command-palette
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/docs/snippets/collection_command_palette.go) · [Implementation](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/story/commands.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/docs/snippets/collection_command_palette.go) · [Implementation](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/story/commands.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [input/text](https://lanej.io/charmed/atoms-input.html#input/text) [text/key-hint](https://lanej.io/charmed/atoms-text.html#text/key-hint) [text/match](https://lanej.io/charmed/atoms-text.html#text/match) [foundations/layout](https://lanej.io/charmed/foundations-layout.html#foundations/layout)
 
@@ -884,6 +884,6 @@ Install HelpFormatter on the Cobra root for inherited help, or call Format to re
 go run ./examples/catalog cli/help
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/docs/snippets/cli_help.go) · [Implementation](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/cli/help.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/docs/snippets/cli_help.go) · [Implementation](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/cli/help.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [foundations/theme](https://lanej.io/charmed/foundations-theme.html#foundations/theme)

@@ -156,6 +156,6 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog form/settings
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/docs/snippets/form_settings.go) · [Implementation](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/docs/snippets/form_settings.go) · [Implementation](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.

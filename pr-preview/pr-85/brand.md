@@ -56,13 +56,13 @@ The primary lockup pairs the terminal talisman with the lowercase **charmed** wo
 
 Charmed uses [**Sage Midnight**](https://lanej.io/sage-midnight/) for its native dark theme and this guide. The talisman takes the sage accent, keyboard focus uses lavender, and selected items use a deeper green surface. The swatches show the values used in the terminal.
 
-Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/d9a6b6d0aa7742e60322ff878a3fe597b25d63cc/theme/theme.go) for the same palette in a native widget. The guide takes its syntax colors from `Theme.Syntax` and `Theme.Lexical`, tab colors from `Theme.Tabs` and chart colors from `Theme.Series`. Markdown uses independent `Theme.Markup` roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.
+Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/ab4d24fc5978eaf15ae71885ce05402bf79c5b75/theme/theme.go) for the same palette in a native widget. The guide takes its syntax colors from `Theme.Syntax` and `Theme.Lexical`, tab colors from `Theme.Tabs` and chart colors from `Theme.Series`. Markdown uses independent `Theme.Markup` roles: sage headings, underlined muted blue references, quiet URL destinations, dusty rose strong emphasis, lichen inline code, amber bullets, muted quotes and copper bold table headers. List text keeps its normal prose color; native task and ordered-list markers retain Glamour’s surrounding text style.
 
 ## [Typography and code](https://lanej.io/charmed/brand.html#typography-and-code)
 
 Use system sans-serif for documentation and labels. Use bundled JuliaMono for terminal snapshots, source listings, and short inline references. Source examples should use lexical highlighting, while terminal snapshots should retain the ANSI colors emitted by the native fixtures.
 
-Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared [Sage source](https://github.com/lanej/dotfiles/tree/master/design-system) owns the roles, and Charmed binds them to native lexer evidence.
+Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared [Sage source](https://github.com/lanej/sage-midnight) owns the roles, and Charmed binds them to native lexer evidence.
 
 | Reading question                                   | Source role and presentation                                                                                                                                              |
 |----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
