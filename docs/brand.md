@@ -32,7 +32,7 @@ Use [`theme.New(theme.Dark)`](https://github.com/lanej/charmed/blob/main/theme/t
 
 Use system sans-serif for documentation and labels. Use bundled JuliaMono for terminal snapshots, source listings, and short inline references. Source examples should use lexical highlighting, while terminal snapshots should retain the ANSI colors emitted by the native fixtures.
 
-Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared [Sage source](https://github.com/lanej/dotfiles/tree/master/design-system) owns the roles, and Charmed binds them to native lexer evidence.
+Sage code uses regular weight and roman text so color carries the supported distinction. Each accent answers a reading question; a broad lexer category alone does not justify prominence. The shared [Sage source](https://github.com/lanej/sage-midnight) owns the roles, and Charmed binds them to native lexer evidence.
 
 | Reading question | Source role and presentation |
 | --- | --- |

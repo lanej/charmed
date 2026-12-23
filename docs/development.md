@@ -9,7 +9,7 @@ Start with [Getting started](getting-started.html) to install Charmed and run an
 | Change library behavior | Native Go packages, registry stories and retained-behavior tests |
 | Change the guide | Markdown, consumer examples and the shared site template |
 
-Charmed ships its Sage Midnight tokens as generated Go constants. To refresh them, update the dotfiles commit in `scripts/sync_sage_tokens.py` and run `python3 scripts/sync_sage_tokens.py` with Python 3.11 or later and `gofmt` on the path. For an offline comparison, pass `--check --dotfiles /path/to/dotfiles` with a checkout containing that commit. Builds and applications read the checked-in constants.
+Charmed ships its Sage Midnight tokens as generated Go constants. To refresh them, update the [Sage Midnight](https://github.com/lanej/sage-midnight/releases) release tag in `scripts/sync_sage_tokens.py` and run `python3 scripts/sync_sage_tokens.py` with Python 3.11 or later and `gofmt` on the path. For an offline comparison, pass `--check --sage-midnight /path/to/sage-midnight` with a checkout containing that tag. Builds and applications read the checked-in constants.
 
 ## Inspect a native fixture
 
