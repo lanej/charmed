@@ -61,7 +61,7 @@ func TestSyntaxCaptureIdentifiesProductionSurfaces(t *testing.T) {
 			t.Errorf("%s did not render source with native Sage boolean blue: %q", surface, output)
 		}
 
-		if capture.Theme.Name != "sage" || len(capture.Theme.SHA256) != 64 || capture.Theme.Bytes == 0 || !strings.HasPrefix(capture.Theme.Source, "https://github.com/lanej/dotfiles/tree/") {
+		if capture.Theme.Name != "sage" || len(capture.Theme.SHA256) != 64 || capture.Theme.Bytes == 0 || !strings.HasPrefix(capture.Theme.Source, "https://github.com/lanej/sage-midnight/tree/v") || !strings.HasSuffix(capture.Theme.Source, "/design-system") {
 			t.Errorf("%s missing bundled theme provenance: %+v", surface, capture.Theme)
 		}
 

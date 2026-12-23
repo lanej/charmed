@@ -12,7 +12,7 @@ Tell your agent to read that skill directly, or install the [public Charmed pack
 
 ## Run it
 
-Requires Go **1.26.11+**. Native terminal sessions support Linux and macOS.
+Requires Go **1.26.12+**. Native terminal sessions support Linux and macOS.
 
 ```sh
 go run ./cmd/workbench list
