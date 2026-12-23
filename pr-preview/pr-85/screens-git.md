@@ -263,6 +263,6 @@ The parent model supplies observations, coordinates focus and owns application d
 go run ./examples/catalog git/browser
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/docs/snippets/git_browser.go) · [Implementation](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/git.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/docs/snippets/git_browser.go) · [Implementation](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/story/git.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Declared example links (unaudited): [git/changes](https://lanej.io/charmed/organisms-git.html#git/changes) [git/branches](https://lanej.io/charmed/organisms-git.html#git/branches) [git/history](https://lanej.io/charmed/organisms-git.html#git/history) [git/stashes](https://lanej.io/charmed/organisms-git.html#git/stashes) [git/worktrees](https://lanej.io/charmed/organisms-git.html#git/worktrees) [tui/screen](https://lanej.io/charmed/templates-tui.html#tui/screen)

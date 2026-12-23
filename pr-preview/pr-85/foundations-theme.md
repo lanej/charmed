@@ -163,7 +163,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog foundations/theme
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/docs/snippets/foundations_theme.go) · [Implementation](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/docs/snippets/foundations_theme.go) · [Implementation](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -391,7 +391,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog foundations/glyphs
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/docs/snippets/foundations_glyphs.go) · [Implementation](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/docs/snippets/foundations_glyphs.go) · [Implementation](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -543,7 +543,7 @@ Render from application-owned values and pass one shared theme to related elemen
 go run ./examples/catalog foundations/tokens
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/docs/snippets/foundations_tokens.go) · [Implementation](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/docs/snippets/foundations_tokens.go) · [Implementation](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -679,6 +679,6 @@ The parent owns state, focus and input routing; layout helpers render the values
 go run ./examples/catalog foundations/focus
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/docs/snippets/foundations_focus.go) · [Implementation](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/docs/snippets/foundations_focus.go) · [Implementation](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.

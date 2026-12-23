@@ -97,7 +97,7 @@
 <p>Charmed supplies themed Go components for native terminal interfaces. Start with an editable environment field, then compose charts, collections and inspectors around the same application model and theme.</p>
 <p>For a complete monitoring screen, start with the <a href="templates-pattern.html#template/operations">operational dashboard</a> and its <a href="https://github.com/lanej/charmed/tree/main/examples/operations">runnable application</a>. It supplies hierarchy, scrolling and secondary inspection before you connect observations. The text-field tutorial below remains a smaller introduction to the native event loop.</p>
 <h2 id="install"><a class="heading-permalink" href="#install"><span>Install</span><span class="heading-link-icon" aria-hidden="true">#</span></a></h2>
-<p>Use Go 1.26.11 or newer. Create a module for your application, then add Charmed as a dependency. Bubble Tea owns the terminal session and delivers messages to your model.</p>
+<p>Use Go 1.26.12 or newer. Create a module for your application, then add Charmed as a dependency. Bubble Tea owns the terminal session and delivers messages to your model.</p>
 <pre tabindex="0" class="code-block"><code class="language-sh"><span class="syn-command">mkdir</span> environment-app
 <span class="syn-command">cd</span> environment-app
 <span class="syn-command">go</span> mod init example.com/environment-app
@@ -110,7 +110,7 @@
     Theme: theme.<span class="syn-function">New</span>(theme.<span class="syn-member">Dark</span>),
 })
 </code></pre>
-<p>The complete <a href="https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/examples/quickstart/main.go">quickstart program</a> includes imports, the outer model and terminal startup. Its event loop has three responsibilities: return the focus command, retain input updates, and resize the existing field when the terminal changes.</p>
+<p>The complete <a href="https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/examples/quickstart/main.go">quickstart program</a> includes imports, the outer model and terminal startup. Its event loop has three responsibilities: return the focus command, retain input updates, and resize the existing field when the terminal changes.</p>
 <table tabindex="0">
 <thead>
 <tr>

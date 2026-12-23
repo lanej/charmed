@@ -30,7 +30,7 @@ go run ./cmd/workbench list
 go run ./cmd/workbench run screen/services
 ```
 
-Run from the repository root with **Go 1.26.11+**. Use Ctrl+C to exit. You can pass fixture-specific options such as `--theme light`, `--legend`, or `--columns 40`; see the [component registry](https://github.com/lanej/charmed/blob/7e0ee6c94515eb758b478d5cc5cdcca884ebd9e0/story/catalog.go) for available fixtures.
+Run from the repository root with **Go 1.26.12+**. Use Ctrl+C to exit. You can pass fixture-specific options such as `--theme light`, `--legend`, or `--columns 40`; see the [component registry](https://github.com/lanej/charmed/blob/319f829cbac46a09f229d05df8d10bbfb3df3601/story/catalog.go) for available fixtures.
 
 ## [Capture syntax conformance](https://lanej.io/charmed/development.html#capture-syntax-conformance)
 
