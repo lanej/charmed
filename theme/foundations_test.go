@@ -75,6 +75,21 @@ func TestDimTokensRemainReadableAndSeriesDoNotAliasSemanticRoles(t *testing.T) {
 	}
 }
 
+func TestSageMidnightConstants(t *testing.T) {
+	palette := theme.New(theme.Dark)
+	constant := palette.Lexical.Constant
+
+	if constant == nil || constant == palette.Foreground || constant == palette.Syntax.Number {
+		t.Fatal("constants need a distinct ink from ordinary text and numbers")
+	}
+
+	for _, background := range []color.Color{palette.Background, palette.SelectionBackground} {
+		if ratio := (luminance(constant) + .05) / (luminance(background) + .05); ratio < 4.5 {
+			t.Errorf("constant contrast %.2f:1, want at least 4.5:1", ratio)
+		}
+	}
+}
+
 func TestSageMidnightDimTextOnSelectedRows(t *testing.T) {
 	palette := theme.New(theme.Dark)
 	background := luminance(palette.SelectionBackground)
