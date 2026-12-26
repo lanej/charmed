@@ -6,7 +6,7 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// Sage Midnight supplies the named roles and state aliases. Charmed owns the dim
+// Headland supplies the named roles and state aliases. Charmed owns the dim
 // emphasis, categorical series and ordered intensity scale for native widgets.
 func sageMidnight() Theme {
 	http, syntax := httpColors(Dark)
