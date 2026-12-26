@@ -10,7 +10,7 @@ Themes, cell geometry, focus and motion are shared across components. Use semant
 
 ## Colors and emphasis
 
-The default dark palette, [Sage Midnight](https://lanej.io/sage-midnight/), uses the named roles and state definitions from the [shared design system](https://github.com/lanej/sage-midnight). Its sage accent identifies interaction, lavender outlines keyboard focus, and a deep green fill marks selected rows. Semantic colors express meaning, while ordered intensity and categorical series use separate palettes. Keep series order stable across views, and preserve labels when fallback colors converge.
+The default dark palette, [Headland](https://lanej.io/headland/), uses the named roles and state definitions from the [shared design system](https://github.com/lanej/sage-midnight). Its sage accent identifies interaction, lavender outlines keyboard focus, and a deep green fill marks selected rows. Semantic colors express meaning, while ordered intensity and categorical series use separate palettes. Keep series order stable across views, and preserve labels when fallback colors converge.
 
 | Role | Meaning and customization |
 | --- | --- |
@@ -30,7 +30,7 @@ Native tree customization remains available through `SetStyles`. Custom enumerat
 
 Applications decide when a state applies; rendering never starts, pauses or disables work. Use feedback.MaxStatusWidth for lifecycle columns and feedback.MaxAttentionWidth for attention-only tables, rather than assuming every label fits a fixed twelve-cell allocation.
 
-| State | Meaning | Sage Midnight role |
+| State | Meaning | Headland role |
 | --- | --- | --- |
 | OK | Healthy or successful | `status.success` |
 | WARN | Degraded health | `status.warning` |
@@ -68,7 +68,7 @@ Permissions display supplied io/fs.FileMode bits without reading files or checki
 | --- | --- |
 | Groups(theme) | Owner, group, other order; one Unicode cell per group |
 | Group shapes | Read is upper left, write upper right, execute lower left; exact bits remain visible without color |
-| Capability colors | Sage Midnight uses the read-only and read/write access colors, executable-file green for execute, and dusty rose for write-plus-execute. The glyph records each bit. |
+| Capability colors | Headland uses the read-only and read/write access colors, executable-file green for execute, and dusty rose for write-plus-execute. The glyph records each bit. |
 | Compact(theme) | Separate groups with spaces and append explicit setuid, setgid and sticky modifiers |
 | Label() | Preserve exact nine-character rwx spelling and s/S/t/T special markers |
 | ASCII | Exact three-character groups, never invented single-letter abbreviations |

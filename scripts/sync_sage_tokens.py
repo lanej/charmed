@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Sync Charmed's Sage Midnight bindings from a pinned lanej/sage-midnight checkout."""
+"""Sync Charmed's Headland bindings from a pinned Headland checkout."""
 
 import argparse
 import json
 from pathlib import Path
 import re
 import subprocess
+import urllib.error
 import urllib.request
 
 
 REPOSITORY = "lanej/sage-midnight"
-RELEASE = "v0.2.0"
+RENAMED_REPOSITORY = "lanej/headland"
+RELEASE = "v0.3.0"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 FIXTURE = ROOT / "text/testdata/native-markdown.md"
@@ -52,14 +54,19 @@ def upstream(path, checkout):
     path = "design-system/" + path
     if checkout:
         return subprocess.check_output(["git", "-C", checkout, "show", f"refs/tags/{RELEASE}:{path}"])
-    url = f"https://raw.githubusercontent.com/{REPOSITORY}/{RELEASE}/{path}"
-    with urllib.request.urlopen(url, timeout=30) as response:
-        return response.read()
+    for repository in (REPOSITORY, RENAMED_REPOSITORY):
+        url = f"https://raw.githubusercontent.com/{repository}/{RELEASE}/{path}"
+        try:
+            with urllib.request.urlopen(url, timeout=30) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or repository == RENAMED_REPOSITORY:
+                raise
 
 
 def render(colors, tokens):
     if colors["theme"] != "sage" or tokens["theme"] != "sage":
-        raise ValueError("expected Sage exports from the pinned Sage Midnight release")
+        raise ValueError("expected Sage exports from the pinned Headland release")
 
     roles = colors["roles"]
     selected_roles = set(ROLES)
@@ -98,7 +105,7 @@ def render(colors, tokens):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--sage-midnight", type=Path, help="read the release tag from a local checkout")
+    parser.add_argument("--headland", "--sage-midnight", dest="sage_midnight", type=Path, help="read the release tag from a local checkout")
     parser.add_argument("--check", action="store_true", help="compare with the checked-in Go bindings")
     args = parser.parse_args()
 
