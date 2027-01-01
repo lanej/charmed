@@ -11,6 +11,7 @@ import (
 // uses a pipe. Other levels receive a neutral question mark.
 func AttentionBoundary(value float64, level attention.Level, label string, t theme.Theme) BandMarker {
 	glyph := '?'
+
 	switch level {
 	case attention.Warn:
 		glyph = 'W'
@@ -21,6 +22,7 @@ func AttentionBoundary(value float64, level attention.Level, label string, t the
 
 	if glyph != '?' && t.Mode != theme.Mono {
 		glyph = '│'
+
 		if t.ASCII {
 			glyph = '|'
 		}
