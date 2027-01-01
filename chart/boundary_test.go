@@ -18,9 +18,9 @@ func TestAttentionBoundaryMarksAndLegend(t *testing.T) {
 	ascii.ASCII = true
 
 	for _, specimen := range []struct {
-		name        string
-		palette     theme.Theme
-		warn, error rune
+		name          string
+		palette       theme.Theme
+		warn, failure rune
 	}{
 		{"Unicode color", theme.New(theme.Dark), '│', '│'},
 		{"ASCII color", ascii, '|', '|'},
@@ -37,21 +37,22 @@ func TestAttentionBoundaryMarksAndLegend(t *testing.T) {
 			band := chart.IntervalBand(options, 101, palette)
 			plain := []rune(ansi.Strip(band))
 
-			if len(plain) != 101 || plain[20] != specimen.warn || plain[30] != specimen.error || plain[50] != '|' || plain[90] != 'X' {
+			if len(plain) != 101 || plain[20] != specimen.warn || plain[30] != specimen.failure || plain[50] != '|' || plain[90] != 'X' {
 				t.Fatalf("incorrect boundary or observation placement: %q", string(plain))
 			}
 
 			legend := options.Legend(80, palette)
+
 			for _, key := range []string{
 				feedback.AttentionStyle(attention.Warn, palette).Render(string(specimen.warn)),
-				feedback.AttentionStyle(attention.Error, palette).Render(string(specimen.error)),
+				feedback.AttentionStyle(attention.Error, palette).Render(string(specimen.failure)),
 			} {
 				if !strings.Contains(band, key) || !strings.Contains(legend, key) {
 					t.Errorf("plot and legend disagree on boundary style %q", key)
 				}
 			}
 
-			for _, label := range []string{string(specimen.warn) + " warning boundary", string(specimen.error) + " error boundary"} {
+			for _, label := range []string{string(specimen.warn) + " warning boundary", string(specimen.failure) + " error boundary"} {
 				if !strings.Contains(ansi.Strip(legend), label) {
 					t.Errorf("legend missing %q: %q", label, ansi.Strip(legend))
 				}
