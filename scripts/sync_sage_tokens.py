@@ -2,17 +2,22 @@
 """Sync Charmed's Headland bindings from a pinned Headland checkout."""
 
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
 import subprocess
-import urllib.error
 import urllib.request
 
 
-REPOSITORY = "lanej/sage-midnight"
-RENAMED_REPOSITORY = "lanej/headland"
+REPOSITORY = "lanej/headland"
 RELEASE = "v0.3.0"
+# Input digests from release commit 86d8c607034cd5946a8b8c28c3b04413142111cf.
+INPUT_DIGESTS = {
+    "generated/colors.json": "a629fde2fcff9733ad21d71cd8b0f569721b27c861ae86c7ba6e2f1cbb23a1f2",
+    "generated/tokens.json": "150e9fa59faa9c13645e9139c2c5281c1c8c887897294bd7d5ec48a2a6cf888f",
+    "fixtures/languages/review.md": "c93e0f9687f3c97056ad056003b77affafada12afb23436d55ee11190727f9d8",
+}
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "theme/sage_tokens_generated.go"
 FIXTURE = ROOT / "text/testdata/native-markdown.md"
@@ -51,17 +56,16 @@ def identifier(prefix, name):
 
 
 def upstream(path, checkout):
-    path = "design-system/" + path
+    source = f"design-system/{path}"
     if checkout:
-        return subprocess.check_output(["git", "-C", checkout, "show", f"refs/tags/{RELEASE}:{path}"])
-    for repository in (REPOSITORY, RENAMED_REPOSITORY):
-        url = f"https://raw.githubusercontent.com/{repository}/{RELEASE}/{path}"
-        try:
-            with urllib.request.urlopen(url, timeout=30) as response:
-                return response.read()
-        except urllib.error.HTTPError as error:
-            if error.code != 404 or repository == RENAMED_REPOSITORY:
-                raise
+        data = subprocess.check_output(["git", "-C", checkout, "show", f"refs/tags/{RELEASE}:{source}"])
+    else:
+        url = f"https://raw.githubusercontent.com/{REPOSITORY}/{RELEASE}/{source}"
+        with urllib.request.urlopen(url, timeout=30) as response:
+            data = response.read()
+    if sha256(data).hexdigest() != INPUT_DIGESTS[path]:
+        raise ValueError(f"unexpected Headland input for {RELEASE}: {path}")
+    return data
 
 
 def render(colors, tokens):

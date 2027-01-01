@@ -94,7 +94,7 @@ The [application shell](templates-pattern.html#template/application) composes th
 
 [Log level atoms](atoms-feedback.html#feedback/log-level) keep severity independent of emphasis. Rendering a fatal label does not log or exit. Unknown levels retain their numeric value, and equal-width labels keep columns aligned across Unicode, ASCII and monochrome output.
 
-| Level | Sage Midnight tone |
+| Level | Headland tone |
 | --- | --- |
 | TRACE | Subdued neutral; `feedback.TraceLevel` is the display-only typed extension -8 |
 | DEBUG | Muted text |
@@ -202,7 +202,7 @@ Added and deleted lines use distinct `Theme.Diff` backgrounds while retaining `T
 
 Use [inline code and source blocks](atoms-text.html#text/code) for literal input. `text.InlineCode` preserves Markdown delimiters, and `text.CodeBlock` highlights a supplied language or falls back to plain text. [Rich Markdown](organisms-text.html#text/markdown) supports headings, links, quotes, lists, tables and code fences. Prose wraps to the requested width. Long source lines can extend beyond it, so place them in a viewport when readers need the whole line.
 
-`text.MarkdownStyles` returns an owned Glamour configuration; `text.MarkdownSyntax` returns a local Chroma style. Pass either through `text.MarkdownOptions` to `Markdown` or `CodeBlock`. Sage Midnight follows the [coding palette](brand.html#typography-and-code) with regular, roman source. Native syntax rendering, Markdown code blocks and diff fragments share its lexical mappings. Set the `Syntax` option to supply a different Chroma palette, including its own emphasis. Reapply options when rendering after a resize. Monochrome output strips ANSI styling.
+`text.MarkdownStyles` returns an owned Glamour configuration; `text.MarkdownSyntax` returns a local Chroma style. Pass either through `text.MarkdownOptions` to `Markdown` or `CodeBlock`. Headland follows the [coding palette](brand.html#typography-and-code) with regular, roman source. Native syntax rendering, Markdown code blocks and diff fragments share its lexical mappings. Set the `Syntax` option to supply a different Chroma palette, including its own emphasis. Reapply options when rendering after a resize. Monochrome output strips ANSI styling.
 
 | Optional `Theme.Lexical` role | Native meaning and fallback |
 | --- | --- |
