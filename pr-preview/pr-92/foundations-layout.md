@@ -207,6 +207,6 @@ The parent owns state, focus and input routing; layout helpers render the values
 go run ./examples/catalog foundations/layout
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/docs/snippets/foundations_layout.go) · [Implementation](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/foundations_layout.go) · [Implementation](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/story/foundations.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.

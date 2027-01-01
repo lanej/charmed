@@ -198,17 +198,17 @@ Retain the native model and any command returned by Update, and route keyboard i
 go run ./examples/catalog collection/viewport
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/docs/snippets/collection_viewport.go) · [Implementation](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/story/atoms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/collection_viewport.go) · [Implementation](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/story/atoms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 ### Reusable component
 
-[Viewport dependency graph](https://lanej.io/charmed/dependencies.html#component-collection%2Fviewport) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/collection/collection.go#L36)
+[Viewport dependency graph](https://lanej.io/charmed/dependencies.html#component-collection%2Fviewport) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/collection/collection.go#L36)
 
 Consumer usage uses
 
 - [Viewport](https://lanej.io/charmed/dependencies.html#component-collection%2Fviewport) · primary demonstration
 
-[Example source](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/docs/snippets/collection_viewport.go#L7)
+[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/collection_viewport.go#L7)
 
 [Atoms](https://lanej.io/charmed/atoms.html) / Collections
 
@@ -413,7 +413,7 @@ Retain the native model and any command returned by Update, and route keyboard i
 go run ./examples/catalog collection/table
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/docs/snippets/collection_table.go) · [Implementation](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/collection_table.go) · [Implementation](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
 
@@ -629,6 +629,6 @@ Retain the native model and any command returned by Update, and route keyboard i
 go run ./examples/catalog collection/tree
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/docs/snippets/collection_tree.go) · [Implementation](https://github.com/lanej/charmed/blob/30c89deb73b0b8383c28ed63f76bdd00a3ac9618/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/collection_tree.go) · [Implementation](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/story/organisms.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 Dependency map: not audited.
