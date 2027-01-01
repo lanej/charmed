@@ -23,6 +23,8 @@ func TestDistributionPreviewBoundaryKeys(t *testing.T) {
 		{"none", theme.Mono, "W", "E"},
 	} {
 		t.Run(sample.profile, func(t *testing.T) {
+			t.Parallel()
+
 			for _, width := range []int{40, 100} {
 				config := story.DefaultConfig()
 				config.Columns, config.Rows = width, 16
@@ -35,6 +37,7 @@ func TestDistributionPreviewBoundaryKeys(t *testing.T) {
 				}
 
 				plain := ansi.Strip(frame)
+
 				for _, key := range []string{sample.warning + " warning boundary", sample.fail + " error boundary"} {
 					if !strings.Contains(plain, key) {
 						t.Errorf("%d columns: missing boundary legend key %q in %q", width, key, plain)
