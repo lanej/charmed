@@ -64,7 +64,7 @@ The home page leads with a composed native service screen and representative ato
 | --- | --- |
 | Base terminal text | Neutral off-white or gray, including after ANSI 256-color conversion. Lavender highlights keyboard focus and numeric literals. |
 | Optional legend | Hidden by default. Each enabled series or marker uses its plotted style. |
-| Boundary and mean keys | Warning and error boundaries use separate colors, mean keys retain each series color, and selection keeps its neutral marker. |
+| Boundary and mean keys | Warning and error boundaries use vertical bars in their semantic colors (W and E in monochrome), mean keys retain each series color, and selection keeps its neutral marker. |
 
 
 ### GUIDE-005
