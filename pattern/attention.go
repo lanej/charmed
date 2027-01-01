@@ -181,12 +181,7 @@ func (m *CohortComparison) boundaryMarkers(index int) []chart.BandMarker {
 	}
 	var markers []chart.BandMarker
 	for _, t := range m.boundaries[m.data.Metrics[index].ID].Hosts.Thresholds() {
-		glyph := 'W'
-		if t.Level == attention.Error {
-			glyph = 'E'
-		}
-
-		markers = append(markers, chart.BandMarker{Value: (reference.Mean + t.Value*reference.StdDev) * m.data.Metrics[index].Scale(), Glyph: glyph, Style: feedback.AttentionStyle(t.Level, m.theme)})
+		markers = append(markers, chart.AttentionBoundary((reference.Mean+t.Value*reference.StdDev)*m.data.Metrics[index].Scale(), t.Level, "", m.theme))
 	}
 	return markers
 }
