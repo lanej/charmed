@@ -12,12 +12,10 @@ import (
 func AttentionBoundary(value float64, level attention.Level, label string, t theme.Theme) BandMarker {
 	glyph := '?'
 
-	switch level {
-	case attention.Warn:
+	if level == attention.Warn {
 		glyph = 'W'
-	case attention.Error:
+	} else if level == attention.Error {
 		glyph = 'E'
-	case attention.Off, attention.Normal, attention.Unknown:
 	}
 
 	if glyph != '?' && t.Mode != theme.Mono {
