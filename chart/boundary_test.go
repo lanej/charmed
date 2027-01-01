@@ -27,6 +27,8 @@ func TestAttentionBoundaryMarksAndLegend(t *testing.T) {
 		{"Monochrome", theme.New(theme.Mono), 'W', 'E'},
 	} {
 		t.Run(specimen.name, func(t *testing.T) {
+			t.Parallel()
+
 			palette := specimen.palette
 			selected := 90.0
 			options := chart.BandOptions{Min: 0, Max: 100, Center: 50, Selected: &selected, Markers: []chart.BandMarker{
