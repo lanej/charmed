@@ -3,7 +3,6 @@ package snippets
 import (
 	"github.com/lanej/charmed/attention"
 	"github.com/lanej/charmed/chart"
-	"github.com/lanej/charmed/feedback"
 	"github.com/lanej/charmed/theme"
 )
 
@@ -18,8 +17,8 @@ func ExampleChartDistributions() string {
 		Sigma: 3, Min: 0, Max: 60, Unit: "%", SpreadUnit: "pp",
 		ShowLegend: true,
 		Markers: []chart.BandMarker{
-			{Value: 26, Glyph: 'W', Label: "warning boundary", Style: feedback.AttentionStyle(attention.Warn, palette)},
-			{Value: 29, Glyph: 'E', Label: "error boundary", Style: feedback.AttentionStyle(attention.Error, palette)},
+			chart.AttentionBoundary(26, attention.Warn, "warning boundary", palette),
+			chart.AttentionBoundary(29, attention.Error, "error boundary", palette),
 		},
 	}
 
