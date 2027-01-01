@@ -10,12 +10,17 @@ import (
 // semantic vertical bar. Monochrome retains distinct W/E markers; ASCII color
 // uses a pipe. Other levels receive a neutral question mark.
 func AttentionBoundary(value float64, level attention.Level, label string, t theme.Theme) BandMarker {
-	glyph := '?'
+	var glyph rune
 
-	if level == attention.Warn {
+	switch level {
+	case attention.Warn:
 		glyph = 'W'
-	} else if level == attention.Error {
+	case attention.Error:
 		glyph = 'E'
+	case attention.Off, attention.Normal, attention.Unknown:
+		glyph = '?'
+	default:
+		glyph = '?'
 	}
 
 	if glyph != '?' && t.Mode != theme.Mono {
