@@ -149,7 +149,10 @@ func distributionStory(e Environment) (runtime.Scene, error) {
 		}
 
 		if e.Config.Boundaries {
-			d.Markers = []chart.BandMarker{{Value: 26, Glyph: 'W', Label: "warning boundary", Style: feedback.AttentionStyle(attention.Warn, e.Config.Palette())}, {Value: 29, Glyph: 'E', Label: "error boundary", Style: feedback.AttentionStyle(attention.Error, e.Config.Palette())}}
+			d.Markers = []chart.BandMarker{
+				chart.AttentionBoundary(26, attention.Warn, "warning boundary", e.Config.Palette()),
+				chart.AttentionBoundary(29, attention.Error, "error boundary", e.Config.Palette()),
+			}
 		}
 
 		return d.View(size.Width, e.Config.Palette())
