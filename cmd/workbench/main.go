@@ -48,12 +48,14 @@ func command() *cobra.Command {
 		name := name
 		c := story.DefaultConfig()
 		encoded := ""
+		palettePath := ""
 		output := ""
 		plain := false
 		cmd := &cobra.Command{Use: name + " STORY", Short: map[string]string{"run": "Run a story in this terminal", "session": "Run an isolated preview session", "capture": "Render a deterministic ANSI frame"}[name], Hidden: name == "session", Args: cobra.ExactArgs(1)}
 		cmd.Flags().IntVar(&c.Columns, "columns", c.Columns, "Terminal columns")
 		cmd.Flags().IntVar(&c.Rows, "rows", c.Rows, "Terminal rows")
 		cmd.Flags().StringVar((*string)(&c.Theme), "theme", string(c.Theme), "dark, light, contrast, or mono")
+		cmd.Flags().StringVar(&palettePath, "palette", "", "Read semantic colors for the dark theme from a JSON file")
 		cmd.Flags().StringVar(&c.Profile, "profile", c.Profile, "truecolor, ansi256, ansi16, or none")
 		cmd.Flags().BoolVar(&c.ASCII, "ascii", false, "Use ASCII/text fallbacks")
 		cmd.Flags().BoolVar(&c.ReducedMotion, "reduced-motion", false, "Disable automatic animation")
@@ -126,6 +128,14 @@ func command() *cobra.Command {
 			if err = c.Validate(); err != nil {
 				return err
 			}
+
+			if palettePath != "" {
+				c, err = loadPalette(palettePath, c)
+				if err != nil {
+					return err
+				}
+			}
+
 			if name == "capture" {
 				frame, err := story.Frame(args[0], c)
 				if err != nil {

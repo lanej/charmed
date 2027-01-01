@@ -154,7 +154,7 @@
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if !cmd.Flags().Changed(\"rows\") {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if encoded != \"\" {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if err = c.Validate(); err != nil {", "count": 1},
-    {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if name == \"capture\" {", "count": 2},
+    {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if name == \"capture\" {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if os.Getenv(\"NO_COLOR\") != \"\" {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if output != \"\" {", "count": 1},
     {"path": "cmd/workbench/main.go", "linter": "wsl_v5", "text": "missing whitespace above this line (invalid statement above if)", "source": "if plain {", "count": 1},

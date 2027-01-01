@@ -9,8 +9,14 @@ type PermissionColors struct {
 	None, Unknown                      color.Color
 }
 
-func permissionColors(mode Mode) PermissionColors {
+func permissionColors(mode Mode, p PaletteConfig) PermissionColors {
 	switch mode {
+	case Dark:
+		return PermissionColors{
+			Read: p.role(stateAccessReadonly), Write: p.role(stateAccessReadwrite),
+			Execute: p.role(roleFileExecutable), WriteExecute: p.swatch(swatchDustyRose),
+			None: p.role(roleTextSubtle), Unknown: p.role(stateDataMissing),
+		}
 	case Light:
 		return PermissionColors{
 			Read: hex("#365e70"), Write: hex("#725a20"),
@@ -25,12 +31,6 @@ func permissionColors(mode Mode) PermissionColors {
 		}
 	case Mono:
 		return PermissionColors{}
-	case Dark:
-		return PermissionColors{
-			Read: hex(stateAccessReadonly), Write: hex(stateAccessReadwrite),
-			Execute: hex(roleFileExecutable), WriteExecute: hex(swatchDustyRose),
-			None: hex(roleTextSubtle), Unknown: hex(stateDataMissing),
-		}
 	default:
 		return PermissionColors{}
 	}

@@ -10,7 +10,9 @@ Themes, cell geometry, focus and motion are shared across components. Use semant
 
 ## Colors and emphasis
 
-The default dark palette, [Headland](https://lanej.io/headland/), uses the named roles and state definitions from the [shared design system](https://github.com/lanej/headland). Its sage accent identifies interaction, lavender outlines keyboard focus, and a deep green fill marks selected rows. Semantic colors express meaning, while ordered intensity and categorical series use separate palettes. Keep series order stable across views, and preserve labels when fallback colors converge.
+The bundled dark palette, [Headland](https://lanej.io/headland/), uses the named roles and state definitions from the [shared design system](https://github.com/lanej/headland). Its sage accent identifies interaction, lavender outlines keyboard focus, and a deep green fill marks selected rows. Semantic colors express meaning, while ordered intensity and categorical series use separate palettes. Keep series order stable across views, and preserve labels when fallback colors converge.
+
+Applications can pass their own semantic colors to `theme.NewDark(theme.PaletteConfig{Roles: map[string]string{"accent": "#92C1E5"}})` and use the returned theme in component constructors. Check the returned error before rendering. Colors use `#RRGGBB`. The `Roles` map covers semantic colors, `Swatches` supplies named palette colors, and `Series` and `Sequential` replace chart scales. Omitted entries inherit the bundled preset.
 
 | Role | Meaning and customization |
 | --- | --- |

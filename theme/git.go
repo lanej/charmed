@@ -11,25 +11,25 @@ type GitColors struct {
 	DiffAdd, DiffDelete                                                    color.Color
 }
 
-func sageGitColors() GitColors {
+func darkGitColors(p PaletteConfig) GitColors {
 	return GitColors{
-		Staged:         overrideColor(roleGitFileStaged, roleStatusSuccess),
-		Modified:       overrideColor(roleGitFileModified, roleStatusWarning),
-		Deleted:        overrideColor(roleGitFileDeleted, roleStatusError),
-		Renamed:        overrideColor(roleGitFileRenamed, roleStatusWarning),
-		TypeChanged:    overrideColor(roleGitFileTypechanged, roleStatusWarning),
-		Untracked:      overrideColor(roleGitFileUntracked, roleStatusInfo),
-		Conflicted:     overrideColor(roleGitFileConflicted, roleStatusError),
-		Branch:         overrideColor(roleGitFileBranch, roleStatusInfo),
-		Ahead:          overrideColor(roleGitFileAhead, roleText),
-		Behind:         overrideColor(roleGitFileBehind, roleText),
-		Stashed:        overrideColor(roleGitFileStashed, roleHeading),
-		SummaryBranch:  overrideColor(roleGitSummaryBranch, roleTextMuted),
-		ChangedFiles:   overrideColor(roleGitSummaryChangedFiles, roleText),
-		UntrackedFiles: hex(roleGitSummaryUntrackedFiles),
-		AddedLines:     overrideColor(roleGitSummaryAddedLines, roleStatusSuccess),
-		RemovedLines:   overrideColor(roleGitSummaryRemovedLines, roleStatusError),
-		DiffAdd:        overrideColor(roleDiffAdd, roleStatusSuccess),
-		DiffDelete:     overrideColor(roleDiffDelete, roleStatusError),
+		Staged:         p.override(roleGitFileStaged, roleStatusSuccess),
+		Modified:       p.override(roleGitFileModified, roleStatusWarning),
+		Deleted:        p.override(roleGitFileDeleted, roleStatusError),
+		Renamed:        p.override(roleGitFileRenamed, roleStatusWarning),
+		TypeChanged:    p.override(roleGitFileTypechanged, roleStatusWarning),
+		Untracked:      p.override(roleGitFileUntracked, roleStatusInfo),
+		Conflicted:     p.override(roleGitFileConflicted, roleStatusError),
+		Branch:         p.override(roleGitFileBranch, roleStatusInfo),
+		Ahead:          p.override(roleGitFileAhead, roleText),
+		Behind:         p.override(roleGitFileBehind, roleText),
+		Stashed:        p.override(roleGitFileStashed, roleHeading),
+		SummaryBranch:  p.override(roleGitSummaryBranch, roleTextMuted),
+		ChangedFiles:   p.override(roleGitSummaryChangedFiles, roleText),
+		UntrackedFiles: p.role(roleGitSummaryUntrackedFiles),
+		AddedLines:     p.override(roleGitSummaryAddedLines, roleStatusSuccess),
+		RemovedLines:   p.override(roleGitSummaryRemovedLines, roleStatusError),
+		DiffAdd:        p.override(roleDiffAdd, roleStatusSuccess),
+		DiffDelete:     p.override(roleDiffDelete, roleStatusError),
 	}
 }

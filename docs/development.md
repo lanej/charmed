@@ -9,7 +9,9 @@ Start with [Getting started](getting-started.html) to install Charmed and run an
 | Change library behavior | Native Go packages, registry stories and retained-behavior tests |
 | Change the guide | Markdown, consumer examples and the shared site template |
 
-Charmed ships its Headland tokens as generated Go constants. To refresh them, update the [Headland](https://github.com/lanej/headland/releases) release tag and input digests in `scripts/sync_sage_tokens.py` and run `python3 scripts/sync_sage_tokens.py` with Python 3.11 or later and `gofmt` on the path. For an offline comparison, pass `--check --headland /path/to/headland` with a checkout containing that tag. Builds and applications read the checked-in constants.
+The bundled dark preset and Markdown specimen are checked in. `scripts/sync_sage_tokens.py` is an optional importer for a pinned [Headland release](https://github.com/lanej/headland/releases). To refresh the default, update the tag and input digests before running the importer. Pass `--check --headland /path/to/headland` to compare against a local checkout of the pin. Charmed's normal checks and builds use the checked-in data.
+
+For a custom palette, pass `--palette ./palette.json` to Workbench `run` or `capture` with the dark theme. JSON accepts the `roles` and `palette` objects from a shared color export, plus optional `series` and `sequential` arrays. For example, `{"roles":{"accent":"#92C1E5","syntax.keyword":"#DFC37A"}}` supplies two overrides. Omitted entries inherit the bundled preset. Workbench reports malformed colors before rendering.
 
 ## Inspect a native fixture
 

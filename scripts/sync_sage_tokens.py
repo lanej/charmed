@@ -93,16 +93,26 @@ def render(colors, tokens):
         f"// Source: https://github.com/{REPOSITORY}/tree/{RELEASE}/design-system",
         "package theme", "",
     ]
-    for prefix, names, source in [("role", selected_roles, roles), ("swatch", SWATCHES, colors["palette"])]:
+    bindings = [
+        ("role", "Roles", selected_roles, roles),
+        ("swatch", "Swatches", SWATCHES, colors["palette"]),
+    ]
+    for prefix, _, names, _ in bindings:
         lines.append("const (")
+        for name in sorted(names):
+            lines.append(f'{identifier(prefix, name)} = "{name}"')
+        lines.extend([")", ""])
+    lines.extend(["const (", *states, ")", ""])
+    lines.append("var defaultDarkPalette = PaletteConfig{")
+    for prefix, field, names, source in bindings:
+        lines.append(f"{field}: map[string]string{{")
         for name in sorted(names):
             value = source[name]
             if not re.fullmatch(r"#[0-9A-Fa-f]{6}", value):
                 raise ValueError(f"invalid RGB value for {name}: {value}")
-            lines.append(f'{identifier(prefix, name)} = "{value.lower()}" // {name}')
-        lines.extend([")", ""])
-    if states:
-        lines.extend(["const (", *states, ")", ""])
+            lines.append(f'{identifier(prefix, name)}: "{value.lower()}",')
+        lines.append("},")
+    lines.extend(["}", ""])
     return subprocess.run(["gofmt"], input="\n".join(lines), text=True,
                           check=True, capture_output=True).stdout
 

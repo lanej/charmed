@@ -18,6 +18,7 @@ import (
 )
 
 type Config struct {
+	configuredPalette  *theme.Theme
 	Columns            int                   `json:"columns"`
 	Rows               int                   `json:"rows"`
 	Theme              theme.Mode            `json:"theme"`
@@ -160,8 +161,33 @@ func (c Config) Validate() error {
 	return nil
 }
 func (c Config) Size() layout.Size { return layout.Size{Width: c.Columns, Height: c.Rows} }
+
+// WithDarkPalette resolves caller-supplied colors to a local story configuration.
+func (c Config) WithDarkPalette(config theme.PaletteConfig) (Config, error) {
+	if c.Theme != theme.Dark {
+		return Config{}, errors.New("a configured palette requires the dark theme")
+	}
+
+	palette, err := theme.NewDark(config)
+	if err != nil {
+		return Config{}, err
+	}
+
+	c.configuredPalette = &palette
+
+	return c, nil
+}
+
 func (c Config) Palette() theme.Theme {
-	t := theme.New(c.Theme)
+	var t theme.Theme
+	if c.configuredPalette == nil || c.Theme != theme.Dark {
+		t = theme.New(c.Theme)
+	} else {
+		t = *c.configuredPalette
+		t.Series = slices.Clone(t.Series)
+		t.Sequential = slices.Clone(t.Sequential)
+	}
+
 	t.ASCII = t.ASCII || c.ASCII
 	t.ReducedMotion = t.ReducedMotion || c.ReducedMotion
 

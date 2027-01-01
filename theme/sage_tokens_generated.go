@@ -3,98 +3,98 @@
 package theme
 
 const (
-	roleAccent                   = "#acc8b7" // accent
-	roleAccentSecondary          = "#8fb9a8" // accent.secondary
-	roleAnnotationGuide          = "#3c4d44" // annotation.guide
-	roleBorder                   = "#6b8575" // border
-	roleBorderPassive            = "#3c4d44" // border.passive
-	roleDiffAdd                  = "#a6cd82" // diff.add
-	roleDiffAddBg                = "#253225" // diff.add.bg
-	roleDiffAddEmphBg            = "#2c3a29" // diff.add.emph.bg
-	roleDiffDelete               = "#f18c96" // diff.delete
-	roleDiffDeleteBg             = "#312828" // diff.delete.bg
-	roleDiffDeleteEmphBg         = "#3b2d2d" // diff.delete.emph.bg
-	roleFileExecutable           = "#a6cd82" // file.executable
-	roleFocus                    = "#c4b2d9" // focus
-	roleGitFileAhead             = "#a6cd82" // git.file.ahead
-	roleGitFileBehind            = "#e8c88b" // git.file.behind
-	roleGitFileBranch            = "#95b5d3" // git.file.branch
-	roleGitFileConflicted        = "#f18c96" // git.file.conflicted
-	roleGitFileDeleted           = "#f18c96" // git.file.deleted
-	roleGitFileModified          = "#e8c88b" // git.file.modified
-	roleGitFileRenamed           = "#8cc5cc" // git.file.renamed
-	roleGitFileStaged            = "#a6cd82" // git.file.staged
-	roleGitFileStashed           = "#d7dfd9" // git.file.stashed
-	roleGitFileTypechanged       = "#c4b2d9" // git.file.typechanged
-	roleGitFileUntracked         = "#95b5d3" // git.file.untracked
-	roleGitSummaryAddedLines     = "#a6cd82" // git.summary.added_lines
-	roleGitSummaryBranch         = "#a3b1a7" // git.summary.branch
-	roleGitSummaryChangedFiles   = "#a3b1a7" // git.summary.changed_files
-	roleGitSummaryRemovedLines   = "#f18c96" // git.summary.removed_lines
-	roleGitSummaryUntrackedFiles = "#e8c88b" // git.summary.untracked_files
-	roleHeading                  = "#acc8b7" // heading
-	roleKeyhint                  = "#acc8b7" // keyhint
-	roleLink                     = "#acc8b7" // link
-	roleMarkupCode               = "#b7cb91" // markup.code
-	roleMarkupHeading            = "#acc8b7" // markup.heading
-	roleMarkupLink               = "#95b5d3" // markup.link
-	roleMarkupLinkDestination    = "#a3b1a7" // markup.link.destination
-	roleMarkupList               = "#e8c88b" // markup.list
-	roleMarkupQuote              = "#9cab9f" // markup.quote
-	roleMarkupStrong             = "#d89dae" // markup.strong
-	roleMarkupTableHeader        = "#dda783" // markup.table.header
-	roleMatch                    = "#d89dae" // match
-	roleSelectionBg              = "#26352d" // selection.bg
-	roleSelectionFg              = "#eef1ee" // selection.fg
-	roleStatusError              = "#f18c96" // status.error
-	roleStatusIdle               = "#a3b1a7" // status.idle
-	roleStatusInfo               = "#8cc5cc" // status.info
-	roleStatusSuccess            = "#a6cd82" // status.success
-	roleStatusWarning            = "#e8c88b" // status.warning
-	roleSurface                  = "#0d1513" // surface
-	roleSurfaceRaised            = "#17231e" // surface.raised
-	roleSyntaxAnnotation         = "#8cc5cc" // syntax.annotation
-	roleSyntaxBooleanFalse       = "#c4b2d9" // syntax.boolean.false
-	roleSyntaxBooleanTrue        = "#95b5d3" // syntax.boolean.true
-	roleSyntaxComment            = "#9cab9f" // syntax.comment
-	roleSyntaxConstant           = "#6fa3dc" // syntax.constant
-	roleSyntaxEscape             = "#e8c88b" // syntax.escape
-	roleSyntaxExit               = "#dda783" // syntax.exit
-	roleSyntaxFunction           = "#8cc5cc" // syntax.function
-	roleSyntaxInterpolation      = "#e8c88b" // syntax.interpolation
-	roleSyntaxKeyword            = "#acc8b7" // syntax.keyword
-	roleSyntaxLifetime           = "#b7bde3" // syntax.lifetime
-	roleSyntaxMember             = "#8fb9a8" // syntax.member
-	roleSyntaxNull               = "#b2bdb5" // syntax.null
-	roleSyntaxNumber             = "#52b096" // syntax.number
-	roleSyntaxOperator           = "#d7dfd9" // syntax.operator
-	roleSyntaxReceiver           = "#acc8b7" // syntax.receiver
-	roleSyntaxSection            = "#acc8b7" // syntax.section
-	roleSyntaxSpecial            = "#d7dfd9" // syntax.special
-	roleSyntaxString             = "#b7cb91" // syntax.string
-	roleSyntaxSymbol             = "#b7cb91" // syntax.symbol
-	roleSyntaxType               = "#b7bde3" // syntax.type
-	roleSyntaxVariable           = "#d7dfd9" // syntax.variable
-	roleSyntaxVariableReference  = "#8fb9a8" // syntax.variable.reference
-	roleTabActiveBg              = "#c4b2d9" // tab.active.bg
-	roleTabActiveFg              = "#0d1513" // tab.active.fg
-	roleTabInactiveBg            = "#0d1513" // tab.inactive.bg
-	roleTabInactiveFg            = "#a3b1a7" // tab.inactive.fg
-	roleText                     = "#d7dfd9" // text
-	roleTextInverse              = "#0d1513" // text.inverse
-	roleTextMuted                = "#a3b1a7" // text.muted
-	roleTextSubtle               = "#909f95" // text.subtle
+	roleAccent                   = "accent"
+	roleAccentSecondary          = "accent.secondary"
+	roleAnnotationGuide          = "annotation.guide"
+	roleBorder                   = "border"
+	roleBorderPassive            = "border.passive"
+	roleDiffAdd                  = "diff.add"
+	roleDiffAddBg                = "diff.add.bg"
+	roleDiffAddEmphBg            = "diff.add.emph.bg"
+	roleDiffDelete               = "diff.delete"
+	roleDiffDeleteBg             = "diff.delete.bg"
+	roleDiffDeleteEmphBg         = "diff.delete.emph.bg"
+	roleFileExecutable           = "file.executable"
+	roleFocus                    = "focus"
+	roleGitFileAhead             = "git.file.ahead"
+	roleGitFileBehind            = "git.file.behind"
+	roleGitFileBranch            = "git.file.branch"
+	roleGitFileConflicted        = "git.file.conflicted"
+	roleGitFileDeleted           = "git.file.deleted"
+	roleGitFileModified          = "git.file.modified"
+	roleGitFileRenamed           = "git.file.renamed"
+	roleGitFileStaged            = "git.file.staged"
+	roleGitFileStashed           = "git.file.stashed"
+	roleGitFileTypechanged       = "git.file.typechanged"
+	roleGitFileUntracked         = "git.file.untracked"
+	roleGitSummaryAddedLines     = "git.summary.added_lines"
+	roleGitSummaryBranch         = "git.summary.branch"
+	roleGitSummaryChangedFiles   = "git.summary.changed_files"
+	roleGitSummaryRemovedLines   = "git.summary.removed_lines"
+	roleGitSummaryUntrackedFiles = "git.summary.untracked_files"
+	roleHeading                  = "heading"
+	roleKeyhint                  = "keyhint"
+	roleLink                     = "link"
+	roleMarkupCode               = "markup.code"
+	roleMarkupHeading            = "markup.heading"
+	roleMarkupLink               = "markup.link"
+	roleMarkupLinkDestination    = "markup.link.destination"
+	roleMarkupList               = "markup.list"
+	roleMarkupQuote              = "markup.quote"
+	roleMarkupStrong             = "markup.strong"
+	roleMarkupTableHeader        = "markup.table.header"
+	roleMatch                    = "match"
+	roleSelectionBg              = "selection.bg"
+	roleSelectionFg              = "selection.fg"
+	roleStatusError              = "status.error"
+	roleStatusIdle               = "status.idle"
+	roleStatusInfo               = "status.info"
+	roleStatusSuccess            = "status.success"
+	roleStatusWarning            = "status.warning"
+	roleSurface                  = "surface"
+	roleSurfaceRaised            = "surface.raised"
+	roleSyntaxAnnotation         = "syntax.annotation"
+	roleSyntaxBooleanFalse       = "syntax.boolean.false"
+	roleSyntaxBooleanTrue        = "syntax.boolean.true"
+	roleSyntaxComment            = "syntax.comment"
+	roleSyntaxConstant           = "syntax.constant"
+	roleSyntaxEscape             = "syntax.escape"
+	roleSyntaxExit               = "syntax.exit"
+	roleSyntaxFunction           = "syntax.function"
+	roleSyntaxInterpolation      = "syntax.interpolation"
+	roleSyntaxKeyword            = "syntax.keyword"
+	roleSyntaxLifetime           = "syntax.lifetime"
+	roleSyntaxMember             = "syntax.member"
+	roleSyntaxNull               = "syntax.null"
+	roleSyntaxNumber             = "syntax.number"
+	roleSyntaxOperator           = "syntax.operator"
+	roleSyntaxReceiver           = "syntax.receiver"
+	roleSyntaxSection            = "syntax.section"
+	roleSyntaxSpecial            = "syntax.special"
+	roleSyntaxString             = "syntax.string"
+	roleSyntaxSymbol             = "syntax.symbol"
+	roleSyntaxType               = "syntax.type"
+	roleSyntaxVariable           = "syntax.variable"
+	roleSyntaxVariableReference  = "syntax.variable.reference"
+	roleTabActiveBg              = "tab.active.bg"
+	roleTabActiveFg              = "tab.active.fg"
+	roleTabInactiveBg            = "tab.inactive.bg"
+	roleTabInactiveFg            = "tab.inactive.fg"
+	roleText                     = "text"
+	roleTextInverse              = "text.inverse"
+	roleTextMuted                = "text.muted"
+	roleTextSubtle               = "text.subtle"
 )
 
 const (
-	swatchAmber     = "#e8c88b" // amber
-	swatchBlue      = "#95b5d3" // blue
-	swatchCopper    = "#dda783" // copper
-	swatchCyan      = "#8cc5cc" // cyan
-	swatchDustyRose = "#d89dae" // dusty_rose
-	swatchLavender  = "#c4b2d9" // lavender
-	swatchLichen    = "#b7cb91" // lichen
-	swatchMuted     = "#a3b1a7" // muted
+	swatchAmber     = "amber"
+	swatchBlue      = "blue"
+	swatchCopper    = "copper"
+	swatchCyan      = "cyan"
+	swatchDustyRose = "dusty_rose"
+	swatchLavender  = "lavender"
+	swatchLichen    = "lichen"
+	swatchMuted     = "muted"
 )
 
 const (
@@ -118,3 +118,99 @@ const (
 	stateSeverityTrace            = roleTextSubtle      // severity.trace
 	stateSeverityFatalBold        = true                // severity.fatal.bold
 )
+
+var defaultDarkPalette = PaletteConfig{
+	Roles: map[string]string{
+		roleAccent:                   "#acc8b7",
+		roleAccentSecondary:          "#8fb9a8",
+		roleAnnotationGuide:          "#3c4d44",
+		roleBorder:                   "#6b8575",
+		roleBorderPassive:            "#3c4d44",
+		roleDiffAdd:                  "#a6cd82",
+		roleDiffAddBg:                "#253225",
+		roleDiffAddEmphBg:            "#2c3a29",
+		roleDiffDelete:               "#f18c96",
+		roleDiffDeleteBg:             "#312828",
+		roleDiffDeleteEmphBg:         "#3b2d2d",
+		roleFileExecutable:           "#a6cd82",
+		roleFocus:                    "#c4b2d9",
+		roleGitFileAhead:             "#a6cd82",
+		roleGitFileBehind:            "#e8c88b",
+		roleGitFileBranch:            "#95b5d3",
+		roleGitFileConflicted:        "#f18c96",
+		roleGitFileDeleted:           "#f18c96",
+		roleGitFileModified:          "#e8c88b",
+		roleGitFileRenamed:           "#8cc5cc",
+		roleGitFileStaged:            "#a6cd82",
+		roleGitFileStashed:           "#d7dfd9",
+		roleGitFileTypechanged:       "#c4b2d9",
+		roleGitFileUntracked:         "#95b5d3",
+		roleGitSummaryAddedLines:     "#a6cd82",
+		roleGitSummaryBranch:         "#a3b1a7",
+		roleGitSummaryChangedFiles:   "#a3b1a7",
+		roleGitSummaryRemovedLines:   "#f18c96",
+		roleGitSummaryUntrackedFiles: "#e8c88b",
+		roleHeading:                  "#acc8b7",
+		roleKeyhint:                  "#acc8b7",
+		roleLink:                     "#acc8b7",
+		roleMarkupCode:               "#b7cb91",
+		roleMarkupHeading:            "#acc8b7",
+		roleMarkupLink:               "#95b5d3",
+		roleMarkupLinkDestination:    "#a3b1a7",
+		roleMarkupList:               "#e8c88b",
+		roleMarkupQuote:              "#9cab9f",
+		roleMarkupStrong:             "#d89dae",
+		roleMarkupTableHeader:        "#dda783",
+		roleMatch:                    "#d89dae",
+		roleSelectionBg:              "#26352d",
+		roleSelectionFg:              "#eef1ee",
+		roleStatusError:              "#f18c96",
+		roleStatusIdle:               "#a3b1a7",
+		roleStatusInfo:               "#8cc5cc",
+		roleStatusSuccess:            "#a6cd82",
+		roleStatusWarning:            "#e8c88b",
+		roleSurface:                  "#0d1513",
+		roleSurfaceRaised:            "#17231e",
+		roleSyntaxAnnotation:         "#8cc5cc",
+		roleSyntaxBooleanFalse:       "#c4b2d9",
+		roleSyntaxBooleanTrue:        "#95b5d3",
+		roleSyntaxComment:            "#9cab9f",
+		roleSyntaxConstant:           "#6fa3dc",
+		roleSyntaxEscape:             "#e8c88b",
+		roleSyntaxExit:               "#dda783",
+		roleSyntaxFunction:           "#8cc5cc",
+		roleSyntaxInterpolation:      "#e8c88b",
+		roleSyntaxKeyword:            "#acc8b7",
+		roleSyntaxLifetime:           "#b7bde3",
+		roleSyntaxMember:             "#8fb9a8",
+		roleSyntaxNull:               "#b2bdb5",
+		roleSyntaxNumber:             "#52b096",
+		roleSyntaxOperator:           "#d7dfd9",
+		roleSyntaxReceiver:           "#acc8b7",
+		roleSyntaxSection:            "#acc8b7",
+		roleSyntaxSpecial:            "#d7dfd9",
+		roleSyntaxString:             "#b7cb91",
+		roleSyntaxSymbol:             "#b7cb91",
+		roleSyntaxType:               "#b7bde3",
+		roleSyntaxVariable:           "#d7dfd9",
+		roleSyntaxVariableReference:  "#8fb9a8",
+		roleTabActiveBg:              "#c4b2d9",
+		roleTabActiveFg:              "#0d1513",
+		roleTabInactiveBg:            "#0d1513",
+		roleTabInactiveFg:            "#a3b1a7",
+		roleText:                     "#d7dfd9",
+		roleTextInverse:              "#0d1513",
+		roleTextMuted:                "#a3b1a7",
+		roleTextSubtle:               "#909f95",
+	},
+	Swatches: map[string]string{
+		swatchAmber:     "#e8c88b",
+		swatchBlue:      "#95b5d3",
+		swatchCopper:    "#dda783",
+		swatchCyan:      "#8cc5cc",
+		swatchDustyRose: "#d89dae",
+		swatchLavender:  "#c4b2d9",
+		swatchLichen:    "#b7cb91",
+		swatchMuted:     "#a3b1a7",
+	},
+}
