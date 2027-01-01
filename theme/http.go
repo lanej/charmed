@@ -25,15 +25,15 @@ type LexicalColors struct {
 	Exit color.Color
 }
 
-func httpColors(mode Mode) (HTTPColors, SyntaxColors) {
+func httpColors(mode Mode, p PaletteConfig) (HTTPColors, SyntaxColors) {
 	var values []color.Color
 
 	switch mode {
+	case Dark:
+		return HTTPColors{p.swatch(swatchCyan), p.swatch(swatchAmber), p.swatch(swatchLavender), p.swatch(swatchDustyRose), p.swatch(swatchMuted), p.swatch(swatchBlue)},
+			SyntaxColors{Keyword: p.role(roleSyntaxKeyword), String: p.role(roleSyntaxString), Number: p.role(roleSyntaxNumber), Name: p.role(roleSyntaxMember), Comment: p.role(roleSyntaxComment)}
 	case Light:
 		values = colors("#365e70", "#725a20", "#65517f", "#7b4252", "#526176", "#365b78")
-	case Dark:
-		return HTTPColors{hex(swatchCyan), hex(swatchAmber), hex(swatchLavender), hex(swatchDustyRose), hex(swatchMuted), hex(swatchBlue)},
-			SyntaxColors{Keyword: hex(roleSyntaxKeyword), String: hex(roleSyntaxString), Number: hex(roleSyntaxNumber), Name: hex(roleSyntaxMember), Comment: hex(roleSyntaxComment)}
 	case Contrast:
 		values = colors("#b7dfea", "#f4dfa6", "#d9c8f0", "#f3c6d0", "#b0bdcf", "#c1d9f5")
 	case Mono:

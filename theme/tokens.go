@@ -1,6 +1,12 @@
 package theme
 
-import "charm.land/lipgloss/v2"
+import (
+	"image/color"
+
+	"charm.land/lipgloss/v2"
+)
+
+type passiveFrameColors struct{ base, ink color.Color }
 
 // Spacing is measured in terminal cells, not pixels. Horizontal and vertical
 // application remain explicit because character cells are taller than wide.
@@ -24,14 +30,14 @@ func (t Theme) FrameBorder() lipgloss.Border {
 }
 
 // BorderStyle distinguishes passive frames from focus without changing allocation.
-// PassiveBorderColor wins when set. Otherwise Sage's unchanged Border uses the
-// shared passive color, while other themes and custom Border values retain Border.
+// PassiveBorderColor wins when set. A preset's passive ink follows its original
+// Border; replacing Border also replaces the implicit passive ink.
 func (t Theme) BorderStyle(focused bool) lipgloss.Style {
 	foreground := t.PassiveBorderColor
 	if foreground == nil {
 		foreground = t.Border
-		if t.Mode == Dark && sameColor(t.Border, hex(roleBorder)) {
-			foreground = hex(roleBorderPassive)
+		if t.passiveFrame.ink != nil && sameColor(t.Border, t.passiveFrame.base) {
+			foreground = t.passiveFrame.ink
 		}
 	}
 

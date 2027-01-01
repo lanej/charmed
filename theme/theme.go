@@ -22,6 +22,7 @@ type MarkupColors struct{ Heading, Link, LinkDestination, Strong, Code, List, Qu
 
 // Theme is a value: a preview can change its theme without mutating other sessions.
 type Theme struct {
+	passiveFrame                                                 passiveFrameColors
 	Mode                                                         Mode
 	ASCII                                                        bool
 	ReducedMotion                                                bool
@@ -98,14 +99,14 @@ func New(mode Mode) Theme {
 		t.DimLink = t.Muted
 		t.Sequential = colors("#202020", "#505050", "#808080", "#b0b0b0", "#eeeeee")
 	default:
-		return sageMidnight()
+		return darkPalette(PaletteConfig{})
 	}
 
 	t.FocusBorder, t.SelectionForeground = t.Accent, t.Foreground
 	t.Link = t.Accent
-	t.Permissions = permissionColors(t.Mode)
-	t.HTTP, t.Syntax = httpColors(t.Mode)
-	t.Diff = diffColors(t.Mode)
+	t.Permissions = permissionColors(t.Mode, PaletteConfig{})
+	t.HTTP, t.Syntax = httpColors(t.Mode, PaletteConfig{})
+	t.Diff = diffColors(t.Mode, PaletteConfig{})
 
 	return t
 }

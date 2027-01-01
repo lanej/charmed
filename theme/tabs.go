@@ -8,9 +8,9 @@ type TabColors struct {
 	InactiveForeground, InactiveBackground color.Color
 }
 
-func sageTabs() TabColors {
+func darkTabs(p PaletteConfig) TabColors {
 	return TabColors{
-		ActiveForeground: hex(roleTabActiveFg), ActiveBackground: hex(roleTabActiveBg),
-		InactiveForeground: hex(roleTabInactiveFg), InactiveBackground: hex(roleTabInactiveBg),
+		ActiveForeground: p.role(roleTabActiveFg), ActiveBackground: p.role(roleTabActiveBg),
+		InactiveForeground: p.role(roleTabInactiveFg), InactiveBackground: p.role(roleTabInactiveBg),
 	}
 }
