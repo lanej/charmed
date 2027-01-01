@@ -143,11 +143,11 @@ Construct from a validated diagram with its complete trace, then forward navigat
 go run ./examples/catalog diagram/trace-replay
 ```
 
-[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/diagram_trace_replay.go) · [Implementation](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/diagram/trace_replay.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
+[Example source](https://github.com/lanej/charmed/blob/a298c307f34b15d5a983584d19f82b8f49e16ce8/docs/snippets/diagram_trace_replay.go) · [Implementation](https://github.com/lanej/charmed/blob/a298c307f34b15d5a983584d19f82b8f49e16ce8/diagram/trace_replay.go) · [Set up a checkout](https://lanej.io/charmed/getting-started.html)
 
 ### Reusable component
 
-[Trace replay dependency graph](https://lanej.io/charmed/dependencies.html#component-diagram%2Ftrace-replay) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/diagram/trace_replay.go#L21)
+[Trace replay dependency graph](https://lanej.io/charmed/dependencies.html#component-diagram%2Ftrace-replay) · Partial map · [Source declaration](https://github.com/lanej/charmed/blob/a298c307f34b15d5a983584d19f82b8f49e16ce8/diagram/trace_replay.go#L21)
 
 - [State diagram](https://lanej.io/charmed/dependencies.html#component-diagram%2Fstate-diagram) · composes · diagram
 
@@ -156,7 +156,7 @@ Consumer usage uses
 - [Trace replay](https://lanej.io/charmed/dependencies.html#component-diagram%2Ftrace-replay) · primary demonstration
 - [State diagram](https://lanej.io/charmed/dependencies.html#component-diagram%2Fstate-diagram) · graph data
 
-[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/docs/snippets/diagram_trace_replay.go#L9)
+[Example source](https://github.com/lanej/charmed/blob/a298c307f34b15d5a983584d19f82b8f49e16ce8/docs/snippets/diagram_trace_replay.go#L9)
 
 Interactive fixture uses
 
@@ -164,4 +164,4 @@ Interactive fixture uses
 - [Trace replay](https://lanej.io/charmed/dependencies.html#component-diagram%2Ftrace-replay) · trace inspection
 - [Radio group](https://lanej.io/charmed/dependencies.html#component-input%2Fradio-group) · history-window controls
 
-[Example source](https://github.com/lanej/charmed/blob/cf4e1bc9a5ed60ecac2bd9a05e8fe8d37d71ad65/story/diagrams.go#L12)
+[Example source](https://github.com/lanej/charmed/blob/a298c307f34b15d5a983584d19f82b8f49e16ce8/story/diagrams.go#L12)
